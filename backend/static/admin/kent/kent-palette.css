@@ -1,0 +1,311 @@
+/* Admin-only semantic palette; root inheritance includes portal menus. */
+html:root {
+  --admin-background: #F7F3EC;
+  --admin-surface: #FFFCF7;
+  --admin-surface-secondary: #EEE6DA;
+  --admin-text: #2B241F;
+  --admin-text-muted: #6D6055;
+  --admin-border-subtle: #D9CBBB;
+  --admin-control-background: #FFFCF7;
+  --admin-control-border: #8C7C6D;
+  --admin-primary: #4A3528;
+  --admin-on-primary: #F4EEE4;
+  --admin-primary-hover: #37261D;
+  --admin-selection-background: #EEE6DA;
+  --admin-selection-text: #2B241F;
+  --admin-focus: #765D34;
+  --admin-icon-accent: #876733;
+  --admin-decoration: #B59A6A;
+  --admin-sidebar-background: #201B17;
+  --admin-sidebar-text: #F4EEE4;
+  --admin-sidebar-text-muted: #C2B6A7;
+  --admin-sidebar-border: #4A3A2D;
+  --admin-sidebar-hover-background: #342C25;
+  --admin-sidebar-hover-text: #F4EEE4;
+  --admin-sidebar-active-background: #D8C3A5;
+  --admin-sidebar-active-text: #2B241F;
+  --admin-sidebar-focus: #D8C3A5;
+  --admin-success-background: #E8EBDD;
+  --admin-success-text: #3F5A39;
+  --admin-warning-background: #F4E7CE;
+  --admin-warning-text: #75561F;
+  --admin-error-background: #F5E1DA;
+  --admin-error-text: #8E3E32;
+  --admin-shadow: 0 4px 14px rgba(43, 36, 31, 0.05);
+}
+html:root.dark {
+  --admin-background: #1C1916;
+  --admin-surface: #28231E;
+  --admin-surface-secondary: #342C25;
+  --admin-text: #F4EEE4;
+  --admin-text-muted: #C2B6A7;
+  --admin-border-subtle: #51463B;
+  --admin-control-background: #211C18;
+  --admin-control-border: #8D7D6B;
+  --admin-primary: #D8C3A5;
+  --admin-on-primary: #2B241F;
+  --admin-primary-hover: #E4D1B4;
+  --admin-selection-background: #3A3027;
+  --admin-selection-text: #F4EEE4;
+  --admin-focus: #D8C3A5;
+  --admin-icon-accent: #C4A878;
+  --admin-decoration: #C4A878;
+  --admin-sidebar-background: #C8BBA8;
+  --admin-sidebar-text: #2B241F;
+  --admin-sidebar-text-muted: #55483D;
+  --admin-sidebar-border: #A39076;
+  --admin-sidebar-hover-background: #B8A991;
+  --admin-sidebar-hover-text: #2B241F;
+  --admin-sidebar-active-background: #4A3528;
+  --admin-sidebar-active-text: #F4EEE4;
+  --admin-sidebar-focus: #4A3528;
+  --admin-success-background: #30382A;
+  --admin-success-text: #A5AE8B;
+  --admin-warning-background: #44351F;
+  --admin-warning-text: #E1C78F;
+  --admin-error-background: #462B27;
+  --admin-error-text: #EAB4A8;
+  --admin-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+/* Compatibility aliases for existing Kent components and Unfold utilities. */
+html:root {
+  color-scheme: light;
+  --kent-bg: var(--admin-background);
+  --kent-panel: var(--admin-surface);
+  --kent-ink: var(--admin-text);
+  --kent-muted: var(--admin-text-muted);
+  --kent-walnut: var(--admin-primary);
+  --kent-olive: var(--admin-success-text);
+  --kent-olive-bg: var(--admin-success-background);
+  --kent-gold: var(--admin-icon-accent);
+  --kent-button-ink: var(--admin-on-primary);
+  --kent-nav-bg: var(--admin-sidebar-background);
+  --kent-nav-ink: var(--admin-sidebar-text);
+  --kent-nav-muted: var(--admin-sidebar-text-muted);
+  --kent-nav-hover: var(--admin-sidebar-hover-background);
+  --kent-nav-active: var(--admin-sidebar-active-background);
+  --kent-nav-accent: var(--admin-sidebar-active-text);
+  --kent-nav-line: var(--admin-sidebar-border);
+  --kent-field: var(--admin-control-background);
+  --kent-panel-head: var(--admin-surface-secondary);
+  --kent-line: var(--admin-border-subtle);
+  --kent-border-control: var(--admin-control-border);
+  --kent-hover: var(--admin-surface-secondary);
+  --kent-shadow: var(--admin-shadow);
+  --color-base-50: #F7F3EC;
+  --color-base-100: #EEE6DA;
+  --color-base-200: #DDD2C3;
+  --color-base-300: #C2B6A7;
+  --color-base-400: #8D7E70;
+  --color-base-500: #6D6055;
+  --color-base-600: #6D6055;
+  --color-base-700: #4A3528;
+  --color-base-800: #28231E;
+  --color-base-900: #2B241F;
+  --color-base-950: #1C1916;
+  --color-primary-50: #F7F3EC;
+  --color-primary-100: #EEE6DA;
+  --color-primary-200: #D8C3A5;
+  --color-primary-300: #C4A878;
+  --color-primary-400: #B59A6A;
+  --color-primary-500: #4A3528;
+  --color-primary-600: #4A3528;
+  --color-primary-700: #2B241F;
+  --color-font-default-light: #2B241F;
+  --color-font-important-light: #2B241F;
+  --color-font-subtle-light: #6D6055;
+}
+html:root.dark {
+  color-scheme: dark;
+  --kent-bg: var(--admin-background);
+  --kent-panel: var(--admin-surface);
+  --kent-ink: var(--admin-text);
+  --kent-muted: var(--admin-text-muted);
+  --kent-walnut: var(--admin-primary);
+  --kent-olive: var(--admin-success-text);
+  --kent-olive-bg: var(--admin-success-background);
+  --kent-gold: var(--admin-icon-accent);
+  --kent-button-ink: var(--admin-on-primary);
+  --kent-nav-bg: var(--admin-sidebar-background);
+  --kent-nav-ink: var(--admin-sidebar-text);
+  --kent-nav-muted: var(--admin-sidebar-text-muted);
+  --kent-nav-hover: var(--admin-sidebar-hover-background);
+  --kent-nav-active: var(--admin-sidebar-active-background);
+  --kent-nav-accent: var(--admin-sidebar-active-text);
+  --kent-nav-line: var(--admin-sidebar-border);
+  --kent-shadow: var(--admin-shadow);
+  --color-base-50: #F4EEE4;
+  --color-base-100: #F4EEE4;
+  --color-base-200: #D8C3A5;
+  --color-base-300: #C2B6A7;
+  --color-base-400: #C2B6A7;
+  --color-base-500: #9E9080;
+  --color-base-600: #796B5A;
+  --color-base-700: #50463B;
+  --color-base-800: #352B24;
+  --color-base-900: #2B241F;
+  --color-base-950: #241D18;
+  --color-primary-400: #D8C3A5;
+  --color-primary-500: #D8C3A5;
+  --color-primary-600: #D8C3A5;
+  --color-primary-700: #C4A878;
+  --color-font-default-dark: #F4EEE4;
+  --color-font-important-dark: #F4EEE4;
+  --color-font-subtle-dark: #C2B6A7;
+}
+html:root body, html:root #main, html:root #main > div:first-child {
+  background: var(--kent-bg);
+  color: var(--kent-ink);
+}
+html:root #main > div:first-child { border-color: var(--kent-line); }
+html:root .kent-card,
+html:root #content form fieldset.module {
+  background: var(--kent-panel);
+  border: 1px solid var(--kent-line);
+  border-radius: 14px;
+  box-shadow: var(--kent-shadow);
+}
+html:root .kent-panel-head,
+html:root #content form fieldset.module > h2,
+html:root #content form fieldset.module > details > summary > h2 {
+  background: var(--kent-panel-head);
+  color: var(--kent-ink);
+}
+/* Navigation contrasts with the page in both modes, including the mobile drawer. */
+html:root #nav-sidebar, html:root #nav-sidebar-inner {
+  color-scheme: dark;
+  background: var(--kent-nav-bg) !important;
+  border-color: var(--kent-nav-line);
+  color: var(--kent-nav-ink);
+}
+html:root.dark #nav-sidebar, html:root.dark #nav-sidebar-inner {
+  color-scheme: light;
+}
+html:root #nav-sidebar-apps a,
+html:root #nav-sidebar-apps .material-symbols-outlined,
+html:root #nav-sidebar-apps h2 { color: var(--kent-nav-ink) !important; }
+html:root #nav-sidebar-apps h2 { color: var(--kent-nav-muted) !important; font-size: 0.875rem; letter-spacing: .02em; }
+html:root #nav-sidebar-apps a { margin-block: 3px; }
+html:root #nav-sidebar-apps a:hover { background: var(--kent-nav-hover) !important; }
+html:root #nav-sidebar-apps a.active {
+  background: var(--kent-nav-active) !important;
+  border-inline-start: 2px solid var(--kent-nav-accent);
+  color: var(--kent-nav-ink) !important;
+}
+html:root #nav-sidebar-apps a.active .material-symbols-outlined { color: var(--kent-nav-accent) !important; }
+html:root #nav-sidebar-apps hr,
+html:root #nav-sidebar-inner > div:last-child { border-color: var(--kent-nav-line); }
+html:root #nav-sidebar-inner > div:last-child,
+html:root #nav-sidebar-inner > div:last-child > div,
+html:root #nav-sidebar-inner > div:last-child > div .text-important,
+html:root #nav-sidebar-inner > div:last-child > div .material-symbols-outlined,
+html:root #nav-sidebar-inner > div:first-child > .material-symbols-outlined {
+  color: var(--kent-nav-ink);
+}
+html:root #nav-sidebar-inner > div:last-child > div .text-subtle {
+  color: var(--kent-nav-muted);
+}
+html:root #nav-sidebar-inner > div:last-child > div:hover,
+html:root #nav-sidebar-inner > div:last-child > div[class~='bg-base-100'] {
+  background: var(--kent-nav-hover);
+}
+/* Account popovers retain the page palette, separate from the sidebar surface. */
+html:root #nav-sidebar-inner > div:last-child > nav {
+  background: var(--kent-panel);
+  color: var(--kent-ink);
+  border-color: var(--kent-line);
+}
+html:root .kent-theme-label {
+  color: var(--kent-olive);
+  background: var(--kent-olive-bg);
+  border: 1px solid color-mix(in srgb, var(--kent-olive) 18%, transparent);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+html:root .kent-header-preview, html:root .kent-header-search,
+html:root .kent-period-form, html:root .kent-order-search input,
+html:root .kent-order-search button, html:root .kent-filter-link,
+html:root .kent-language-switch {
+  border-color: var(--kent-border-control);
+  background: transparent;
+  color: var(--kent-ink);
+}
+html:root .kent-language-switch button[aria-pressed='true'] {
+  background: var(--kent-panel);
+  color: var(--kent-ink);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 8%);
+}
+/* Primary actions use the exact button colours in the supplied palette. */
+html:root .kent-btn-primary,
+html:root #main :is(button, input[type='submit'], a)[class~='bg-primary-600'] {
+  background: var(--kent-walnut);
+  color: var(--kent-button-ink);
+  border-color: var(--kent-walnut);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+}
+html:root .kent-btn-outline { color: var(--kent-walnut); border-color: var(--kent-border-control); background: transparent; }
+html:root .kent-btn-primary:hover { background: var(--admin-primary-hover); color: var(--admin-on-primary); }
+html:root .kent-btn-outline:hover, html:root .kent-edit-btn:hover,
+html:root .kent-header-preview:hover { background: var(--kent-hover); }
+html:root .kent-overview-rule span { background: var(--kent-line); }
+html:root .kent-overview-rule { color: var(--kent-muted); font-size: 0.9375rem; }
+html:root .kent-overview .kent-stat { min-height: 172px; padding-block: 27px 23px; gap: 13px; }
+html:root .kent-overview .kent-stat-value { letter-spacing: -.02em; font-weight: 600; }
+html:root .kent-overview .kent-stat-label { font-weight: 500; }
+html:root .kent-overview .kent-stat-icon { color: var(--kent-gold); font-weight: 300; }
+html:root .kent-overview .kent-stat:hover { border-color: var(--kent-border-control); }
+html:root .kent-overview-panel-head { padding-block: 19px; }
+html:root .kent-overview-panel-head h2 { font-size: 1.1875rem; font-weight: 600; }
+html:root .kent-table th, html:root #result_list thead th {
+  background: var(--kent-panel-head);
+  color: var(--kent-muted);
+  font-weight: 500;
+  border-color: var(--kent-line);
+}
+html:root .kent-table td { border-color: var(--kent-line); padding-block: 14px; }
+html:root #result_list { background: var(--kent-panel); color: var(--kent-ink); }
+html:root #result_list tbody tr { background: transparent; }
+html:root #result_list :is(td, th) { border-color: var(--kent-line); }
+html:root #result_list tbody tr:hover, html:root .kent-table tbody tr:hover { background: var(--kent-hover); }
+html:root .kent-table-scroll { padding-inline: 20px; }
+html:root .kent-overview .kent-badge-new,
+html:root .kent-overview .kent-badge-done,
+html:root .kent-badge-new, html:root .kent-badge-done {
+  color: var(--kent-olive);
+  background: var(--kent-olive-bg);
+}
+html:root .kent-badge-sent, html:root .kent-badge-low,
+html:root .kent-overview .kent-badge-sent {
+  color: var(--kent-walnut);
+  background: color-mix(in srgb, var(--kent-gold) 14%, var(--kent-panel));
+}
+/* Only destructive/error states retain a muted red, so meaning is preserved. */
+html:root .kent-badge-out { background: var(--admin-error-background); color: var(--admin-error-text); }
+html:root.dark .kent-badge-out { background: var(--admin-error-background); color: var(--admin-error-text); }
+html:root .kent-overview-attention li a {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--kent-bg) 40%, var(--kent-panel));
+  padding-block: 16px;
+}
+html:root .kent-overview-attention li + li { margin-top: 8px; }
+html:root .kent-overview-attention li a:hover { background: var(--kent-hover); }
+html:root .kent-overview-attention li .material-symbols-outlined { color: var(--kent-gold); font-weight: 300; }
+html:root .kent-overview-quick a { background: var(--kent-field); border-color: var(--kent-line); border-radius: 12px; }
+html:root .kent-overview-quick a:hover { background: var(--kent-hover); border-color: var(--kent-border-control); }
+html:root .kent-overview-quick strong { font-weight: 500; }
+html:root .kent-overview-details { background: transparent; box-shadow: none; }
+html:root .kent-overview-details summary { color: var(--kent-muted); font-weight: 500; }
+html:root #content :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='hidden']):not([type='file']), select, textarea) {
+  background-color: var(--kent-field);
+  color: var(--kent-ink);
+  border-color: var(--kent-border-control);
+  border-radius: 8px;
+}
+html:root :is(input, textarea)::placeholder { color: var(--kent-muted); opacity: 1; }
+html:root :is(input, select, textarea, button, a):focus-visible { outline: 2px solid var(--kent-gold); outline-offset: 3px; }
+html:root .kent-overview-task-list a { border-color: var(--kent-line); }
+@media (max-width: 640px) {
+  html:root .kent-overview .kent-stat { min-height: 155px; padding-block: 18px; }
+  html:root .kent-overview-panel-head { padding-block: 14px; }
+  html:root .kent-table-scroll { padding-inline: 10px; }
+}

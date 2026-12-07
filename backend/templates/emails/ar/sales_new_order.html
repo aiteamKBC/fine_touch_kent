@@ -1,0 +1,8 @@
+{% extends "emails/base.html" %}
+{% block title %}طلب شراء جديد{% endblock %}
+{% block content %}
+{% include "emails/_heading.html" with heading="طلب شراء جديد" %}
+{% include "emails/_order_items.html" %}
+{% include "emails/_rows.html" %}
+<p style="margin:0;"><a href="{{ admin_link }}" style="display:inline-block;padding:12px 24px;background:#1A1714;color:#F6F2EC;text-decoration:none;border-radius:2px;">فتح الطلب في لوحة التحكم</a></p>
+{% endblock %}

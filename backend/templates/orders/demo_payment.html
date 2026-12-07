@@ -1,0 +1,82 @@
+{% load i18n %}<!DOCTYPE html>
+{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
+<html lang="{{ LANG }}" dir="{{ RTL|yesno:'rtl,ltr' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{% translate "Test payment" %} · {{ order.reference }}</title>
+    <style>
+        :root { color-scheme: dark; }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+               background: #191612; color: #f5efe5; font: 16px/1.7 system-ui, "Segoe UI", Tahoma, sans-serif; }
+        main { width: min(520px, 100%); border: 1px solid #4b3d2d; border-radius: 12px; background: #221c16; overflow: hidden; }
+        .demo { padding: 10px 20px; background: #d8c19a; color: #201911; font-weight: 700; font-size: 14px; }
+        section { padding: 22px 24px; }
+        section + section { border-top: 1px solid #3a2f24; }
+        h1 { margin: 0 0 4px; font-size: 22px; }
+        .muted { color: #c9b9a4; font-size: 14px; margin: 0; }
+        ul { list-style: none; margin: 0; padding: 0; }
+        li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; }
+        .total { font-size: 20px; font-weight: 700; color: #d8c19a; }
+        .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+        label { display: block; font-size: 14px; color: #c9b9a4; margin-bottom: 4px; }
+        .field { width: 100%; padding: 10px 12px; border: 1px solid #4b3d2d; border-radius: 6px;
+                 background: #191612; color: #f5efe5; font: inherit; direction: ltr; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+        .actions { display: grid; gap: 10px; }
+        button { font: inherit; font-weight: 700; padding: 12px; border-radius: 6px; cursor: pointer; }
+        .pay { background: #d8c19a; color: #201911; border: 1px solid #e2cfac; }
+        .fail { background: transparent; color: #f5efe5; border: 1px solid #6b5843; }
+        button:focus-visible { outline: 2px solid #d2ae72; outline-offset: 2px; }
+        .done { color: #b7c49b; font-weight: 700; }
+        .policy { margin: 0; padding: 12px 14px; border: 1px solid #6b5843; border-radius: 8px;
+                  background: #2a221a; font-size: 14px; line-height: 1.8; }
+        .policy strong { display: block; color: #d8c19a; margin-bottom: 2px; }
+    </style>
+</head>
+<body>
+<main>
+    <p class="demo">{% translate "Test payment page — development only. No card is charged." %}</p>
+    <section>
+        <h1>{% translate "Pay online" %}</h1>
+        <p class="muted">{% translate "Order" context "purchase order" %} <span class="num">{{ order.reference }}</span></p>
+    </section>
+    <section>
+        <ul>
+            {% for item in items %}
+                <li><span>{{ item.product.name }}{% if item.finish %} — {{ item.finish.name }}{% endif %} × <span class="num">{{ item.qty }}</span></span><span class="num">{{ item.line_total }} {% translate "EGP" %}</span></li>
+            {% endfor %}
+            <li><span>{% translate "shipping fee" %}</span><span class="num">{{ order.shipping_fee }} {% translate "EGP" %}</span></li>
+            <li class="total"><span>{% translate "total" %}</span><span class="num">{{ order.total }} {% translate "EGP" %}</span></li>
+        </ul>
+    </section>
+    <section>
+        <p class="policy" role="note">
+            <strong>{% translate "Cancellation & refund policy" %}</strong>
+            {% blocktranslate with hours=site.cancel_free_hours percent=site.cancel_fee_percent|floatformat:"-2" %}You can cancel from your order page within {{ hours }} hours of ordering for a full refund. After that, {{ percent }}% of the order total is kept. An order cannot be cancelled once it has shipped.{% endblocktranslate %}
+        </p>
+    </section>
+    <section>
+        {% if order.payment_status == "PAID" %}
+            <p class="done">{% translate "This order is already paid." %}</p>
+        {% else %}
+            <form method="post">
+                <input type="hidden" name="token" value="{{ request.GET.token }}">
+                <label for="card">{% translate "Card number (test)" %}</label>
+                <input id="card" class="field" value="4987 6543 2109 8765" readonly>
+                <div class="row">
+                    <div><label for="exp">{% translate "Expiry" %}</label><input id="exp" class="field" value="12/30" readonly></div>
+                    <div><label for="cvv">CVV</label><input id="cvv" class="field" value="123" readonly></div>
+                </div>
+                <div class="actions" style="margin-top:18px">
+                    <button class="pay" name="outcome" value="success">{% translate "Pay" %} <span class="num">{{ order.total }}</span> {% translate "EGP" %}</button>
+                    <button class="fail" name="outcome" value="fail">{% translate "Simulate a declined card" %}</button>
+                </div>
+            </form>
+        {% endif %}
+    </section>
+</main>
+</body>
+</html>

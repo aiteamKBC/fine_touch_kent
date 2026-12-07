@@ -1,0 +1,18 @@
+<title>{{ title }}</title>
+<meta data-rh="true" name="description" content="{{ description }}">
+<meta data-rh="true" name="robots" content="{{ robots }}">
+<link data-rh="true" rel="canonical" href="{{ canonical }}">
+{% for code, href in alternates.items %}<link data-rh="true" rel="alternate" hreflang="{{ code }}" href="{{ href }}">{% endfor %}
+{% if alternates %}<link data-rh="true" rel="alternate" hreflang="x-default" href="{{ alternates.ar }}">{% endif %}
+<meta data-rh="true" property="og:type" content="website">
+<meta data-rh="true" property="og:site_name" content="Kent Fine Touch">
+<meta data-rh="true" property="og:title" content="{{ title }}">
+<meta data-rh="true" property="og:description" content="{{ description }}">
+<meta data-rh="true" property="og:url" content="{{ canonical }}">
+<meta data-rh="true" property="og:locale" content="{% if lang == 'ar' %}ar_EG{% else %}en_US{% endif %}">
+<meta data-rh="true" property="og:locale:alternate" content="{% if lang == 'ar' %}en_US{% else %}ar_EG{% endif %}">
+<meta data-rh="true" name="twitter:card" content="{% if image %}summary_large_image{% else %}summary{% endif %}">
+<meta data-rh="true" name="twitter:title" content="{{ title }}">
+<meta data-rh="true" name="twitter:description" content="{{ description }}">
+{% if image %}<meta data-rh="true" property="og:image" content="{{ image }}"><meta data-rh="true" name="twitter:image" content="{{ image }}">{% endif %}
+<script data-rh="true" type="application/ld+json">{{ schema_json|safe }}</script>

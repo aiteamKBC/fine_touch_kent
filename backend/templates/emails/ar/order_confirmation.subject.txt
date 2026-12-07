@@ -1,0 +1,1 @@
+{% if order.payment_method == "PAYMOB" %}تم تأكيد الدفع لطلبكم{% else %}تم استلام طلبكم{% endif %} — {{ order.reference }}

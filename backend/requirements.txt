@@ -1,0 +1,19 @@
+# Python 3.12 · Django 5.x (spec §4.2). Pinned; bump deliberately.
+Django==5.2.20
+djangorestframework==3.18.3
+django-unfold==0.110.1
+django-modeltranslation==0.20.6
+django-anymail[resend]==15.3
+requests==2.34.2  # Paymob Intention API (spec §12.1)
+anthropic==2.17.0  # “Ask Kent” chat assistant (apps/assistant)
+django-q2==1.11.1
+django-solo==2.8.0
+Pillow==13.0.0
+defusedxml==0.7.1
+django-imagekit==6.1.1
+django-cors-headers==4.9.0
+django-ratelimit==4.1.0
+django-environ==0.14.0
+django-axes==9.1.0
+psycopg[binary]==3.3.9
+gunicorn==27.0.1

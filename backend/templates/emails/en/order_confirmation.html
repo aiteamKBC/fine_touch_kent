@@ -1,0 +1,10 @@
+{% extends "emails/base.html" %}
+{% block title %}Thank you for your order{% endblock %}
+{% block content %}
+{% include "emails/_heading.html" with heading="Thank you for your order" %}
+<p style="margin:0 0 16px;">Dear {{ order.name }},</p>
+<p style="margin:0 0 16px;">{% if order.payment_method == "PAYMOB" %}We have received your online payment for order <strong style="white-space:nowrap;">{{ order.reference }}</strong>.{% else %}We have received your order <strong style="white-space:nowrap;">{{ order.reference }}</strong>; you will pay cash on delivery.{% endif %} We will contact you to confirm the delivery date.</p>
+{% include "emails/_order_items.html" %}
+{% include "emails/_rows.html" %}
+{% if site.whatsapp %}<p style="margin:0;">To reach us directly: <a href="https://wa.me/{{ site.whatsapp }}?text={{ order.reference|urlencode }}" style="color:#9C7A35;">WhatsApp</a></p>{% endif %}
+{% endblock %}

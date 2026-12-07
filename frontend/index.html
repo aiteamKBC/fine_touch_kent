@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#1E1915" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Kent Fine Touch — كنت فاين تاتش</title>
+    <script>
+      // Match the dark references by default, preserving an explicitly saved theme.
+      ;(function () {
+        var d = document.documentElement
+        try {
+          var t = localStorage.getItem('kent-theme')
+          d.dataset.theme = t === 'light' ? 'light' : 'dark'
+        } catch (e) {}
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute('content', d.dataset.theme === 'dark' ? '#1E1915' : '#F7F2EC')
+        var m = location.pathname.match(/^\/(ar|en)(\/|$)/)
+        if (m) {
+          d.lang = m[1]
+          d.dir = m[1] === 'ar' ? 'rtl' : 'ltr'
+        }
+      })()
+    </script>
+    <!-- Public deployment serves this build through Django's storefront view,
+         which inserts page-specific metadata before the HTML is sent. -->
+  </head>
+  <body class="bg-bg text-fg">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

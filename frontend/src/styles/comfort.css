@@ -1,0 +1,201 @@
+/* Calm, legible controls across both themes. Decorative display headings stay intact. */
+html:root {
+  /* Site typefaces live in tokens.css; roles and sizes in typography.css. */
+  --font-body: var(--font-kent-body);
+  --font-site: var(--font-kent-body);
+  --font-display: var(--font-kent-display);
+}
+html:root body {
+  font-family: var(--font-body);
+  line-height: 1.8;
+}
+html:root :is(input, select, textarea, button) {
+  font-family: var(--font-body);
+}
+html:root
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']), select, textarea) {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+html:root :is(.btn, .k-btn, .kh-button, .site-quote-btn, .reading-toggle) {
+  min-height: 48px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+html:root :is(.site-icon-button, .qty-stepper button, .kf-social a) {
+  min-width: 44px;
+  min-height: 44px;
+}
+html:root :is(.kh-text-link, .kh-logo-link, .kf-col li a, .kf-legal a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+}
+html:root
+  :is(
+    .kh-heading p,
+    .kh-promo p,
+    .kh-categories span,
+    .kh-materials article p,
+    .kh-services a,
+    .kh-overlay p
+  ) {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+html:root .kent-home {
+  font-size: 1.0625rem;
+}
+html:root .site-header .site-nav-link {
+  font-size: 1rem;
+  min-height: 44px;
+}
+html:root .site-header .site-mobile-menu {
+  background: var(--bg);
+}
+html.kent-large-reading:root #main p {
+  font-size: 1.25rem;
+  line-height: 1.9;
+}
+html:root :is(.kh-set, .shop-card, .product-card):hover img {
+  transform: none;
+}
+html:root .kh-section {
+  margin-block: 44px;
+}
+html:root .kh-promo {
+  height: auto;
+  min-height: 270px;
+}
+html:root .kh-promo > div {
+  padding-block: 28px;
+}
+html:root .kh-hero {
+  min-height: 330px;
+}
+html:root .kh-hero-copy {
+  width: min(48%, 640px);
+}
+html:root .kh-hero p {
+  max-width: 44ch;
+}
+html:root .kh-story-inner p {
+  max-width: 50ch;
+  line-height: 1.9;
+}
+html:root .kh-set-name {
+  background: linear-gradient(transparent, rgba(28, 25, 22, 0.95));
+}
+html:root .kh-contact .contact-label {
+  margin-bottom: 8px;
+}
+html:root .contact-grid {
+  gap: 18px 20px;
+}
+html:root .kh-contact .contact-card.is-home .contact-grid {
+  gap: 18px 20px;
+}
+html:root .kh-contact :is(input, textarea) {
+  min-height: 48px;
+}
+html:root .kh-contact textarea {
+  min-height: 130px;
+}
+html:root .field::placeholder {
+  color: var(--fg-muted);
+  opacity: 1;
+}
+html:root :focus-visible {
+  outline: 3px solid var(--gold-text);
+  outline-offset: 4px;
+}
+html:root .kent-footer :focus-visible {
+  outline-color: #d8c3a5;
+}
+html:root .kf-switches {
+  flex-wrap: wrap;
+  gap: 10px;
+  align-content: start;
+}
+.reading-toggle {
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 8px 12px;
+  white-space: normal;
+}
+.reading-toggle[aria-pressed='true'] {
+  background: #d8c3a5;
+  color: #2b241f;
+}
+html.kent-large-reading:root
+  :is(
+    .kent-home p,
+    .kh-text-link,
+    .kh-services a,
+    .kh-categories span,
+    .kh-promo p,
+    .kf-col li a,
+    .contact-label,
+    .field,
+    .k-btn,
+    .kh-button,
+    .btn,
+    .k-avail
+  ) {
+  font-size: 1.25rem;
+  line-height: 1.85;
+}
+html.kent-large-reading:root .kh-hero-copy {
+  width: min(55%, 700px);
+}
+html.kent-large-reading:root .kh-signature form {
+  display: block;
+}
+html.kent-large-reading:root .kh-signature button {
+  margin-top: 16px;
+}
+/* Avoid animated resizing or moving controls while reading. */
+html.theme-ready:root * {
+  transition-duration: 120ms;
+}
+@media (max-width: 1099px) {
+  html:root .kh-promos {
+    gap: 24px;
+  }
+}
+@media (max-width: 639px) {
+  html:root .kh-hero-copy,
+  html.kent-large-reading:root .kh-hero-copy {
+    width: 100%;
+  }
+  html:root .kh-section {
+    margin-block: 36px;
+  }
+  html:root .kh-promo {
+    grid-template-columns: 1fr;
+  }
+  html:root .kh-promo > img {
+    grid-row: 1;
+    aspect-ratio: 1.8;
+    height: auto;
+  }
+  html:root .kh-contact .contact-card.is-home .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html:root .kh-contact .contact-field {
+    grid-column: 1/-1;
+  }
+  html:root .kh-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root,
+  html:root * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

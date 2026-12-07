@@ -1,0 +1,309 @@
+/*
+ * Kent type system (2026-12-07): one layer, loaded last, that gives every text role its
+ * family, weight, size and leading. Families come from tokens.css and follow the language:
+ *   display  (--font-display) — page H1 and section H2 in the store only
+ *   interface (--font-body)   — everything else: names, prices, buttons, forms, dialogs
+ * Sizes are rem on a 100% root, so they follow the visitor's browser text size.
+ * Engraving previews (lib/nameplate.ts) and the logo image are untouched.
+ */
+:root {
+  --fs-hero: clamp(2.125rem, 1.5rem + 2vw, 3.25rem); /* 34 → 52px */
+  --fs-h1: clamp(2.125rem, 1.6rem + 1.6vw, 3rem); /* 34 → 48px */
+  --fs-h2: clamp(1.75rem, 1.45rem + 0.75vw, 2.125rem); /* 28 → 34px */
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.3vw, 1.375rem); /* 20 → 22px */
+  --fs-h4: 1.125rem; /* 18px */
+  --fs-h5: 1rem; /* 16px */
+  --fs-body: 1.0625rem; /* 17px */
+  --fs-ui: 1rem; /* 16px: buttons, menus, filters, labels, inputs */
+  --fs-small: 0.9375rem; /* 15px: secondary help only */
+  --fs-name: 1.25rem; /* 20px: product name in a card */
+  --fs-price: 1.25rem; /* 20px: card price */
+  --fs-price-lg: clamp(1.5rem, 1.3rem + 0.6vw, 1.75rem); /* 24 → 28px */
+  --fs-dialog-title: 1.5rem; /* 24px */
+}
+
+/* ------------------------------------------------------------------ base */
+html {
+  font-size: 100%;
+  /* Only the weights in use are loaded: heavier requests use the nearest real face. */
+  font-synthesis-weight: none;
+}
+html:root:root body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: var(--body-leading);
+}
+/* Text marked with another language takes that language's faces. Zero specificity, so a
+ * component's own family still wins. */
+:where(body [lang]) {
+  font-family: var(--font-body);
+}
+:where(h1, h2) :where([lang]) {
+  font-family: var(--font-display);
+}
+/* Arabic letters stay joined: no tracking on Arabic text (Latin inside keeps its own). */
+html:root:lang(ar) :not(:lang(en)) {
+  letter-spacing: normal;
+}
+
+/* ------------------------------------------------------------------ headings */
+/* Page title */
+html:root:root main h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: var(--display-weight);
+  line-height: var(--display-leading);
+  font-style: normal;
+  text-wrap: balance;
+}
+/* Hero titles may reach 52px. */
+html:root:root
+  main
+  :is(.kh-hero, .home-hero, .royal-hero, .collection-detail-hero, .new-arrival)
+  :is(h1, h2) {
+  font-size: var(--fs-hero);
+}
+/* Section title */
+html:root:root main h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--section-weight);
+  line-height: var(--heading-leading);
+  font-style: normal;
+  text-wrap: balance;
+}
+/* Sub-headings: interface face */
+html:root:root :is(h3, h4, h5, h6) {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: var(--ui-leading);
+  font-style: normal;
+}
+html:root:root main h3 {
+  font-size: var(--fs-h3);
+}
+html:root:root main h4 {
+  font-size: var(--fs-h4);
+}
+html:root:root main :is(h5, h6) {
+  font-size: var(--fs-h5);
+}
+
+/* Functional titles (H2 for document order, but interface type): dialogs, drawers,
+ * the assistant, summaries, form steps, filter panels, footer columns, catalogue spreads. */
+html:root:root
+  :is(
+    .kent-modal-title,
+    #cart-drawer-title,
+    .ka-head h2,
+    .kent-foot-col h2,
+    .kf-col-title,
+    main .cart-summary h2,
+    main .cart-empty h2,
+    main .order-items h2,
+    main .order-v2-card h2,
+    main .form-section h2,
+    main .form-section-title,
+    main .catalog-filters h2,
+    main .collection-piece-heading h2,
+    main .collection-personalize h2,
+    main .other-collections h2,
+    main .kc-leaf-head h2,
+    main .kc-solo h2
+  ) {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: var(--ui-leading);
+  font-style: normal;
+}
+html:root:root :is(.kent-modal-title, #cart-drawer-title) {
+  font-size: var(--fs-dialog-title);
+}
+html:root:root
+  :is(
+    main .cart-summary h2,
+    main .cart-empty h2,
+    main .order-items h2,
+    main .order-v2-card h2,
+    main .form-section h2,
+    main .form-section-title,
+    main .kc-leaf-head h2
+  ) {
+  font-size: var(--fs-h3);
+}
+html:root:root :is(.ka-head h2, main .catalog-filters h2, main .collection-piece-heading h2) {
+  font-size: var(--fs-h4);
+}
+html:root:root :is(main .collection-personalize h2, main .other-collections h2) {
+  font-size: var(--fs-h3);
+}
+html:root:root main .kc-solo h2 {
+  font-size: var(--fs-h2);
+}
+
+/* ------------------------------------------------------------------ product names */
+html:root:root
+  :is(
+    .set-title,
+    .kset-title,
+    .kh-set-title,
+    .kent-home .kh-latin,
+    .shop-card-title,
+    .product-card-name,
+    .kh-piece h3,
+    .collection-mini-grid h3,
+    .collection-feature-copy h3,
+    .k-side-title
+  ) {
+  font-family: var(--font-body);
+  font-size: var(--fs-name);
+  font-weight: 600;
+  line-height: var(--ui-leading);
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+html:root:root :is(.cart-line-name, .finish-tile-name, .kh-categories span) {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: var(--ui-leading);
+  font-style: normal;
+}
+html:root:root .set-card-feature .set-title {
+  font-size: var(--fs-h3);
+}
+/* English words in the footer were Cormorant italic: plain interface type now. */
+html:root:root .kf-col [lang='en'] {
+  font-family: var(--font-ui-en);
+  font-style: normal;
+  font-size: var(--fs-ui);
+}
+
+/* ------------------------------------------------------------------ prices */
+html:root:root
+  :is(.k-price strong, .set-price, .kset-price, .product-card-price, .signature-price dd) {
+  font-family: var(--font-body);
+  font-size: var(--fs-price);
+  font-weight: 600;
+  line-height: 1.4;
+  font-style: normal;
+}
+html:root:root :is(.k-price.is-large strong, .set-detail-price .k-price strong) {
+  font-size: var(--fs-price-lg);
+}
+html:root:root :is(.k-price small, .k-price .k-price-ask) {
+  font-family: var(--font-body);
+}
+html:root:root .num {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ------------------------------------------------------------------ text */
+html:root:root main p {
+  line-height: var(--body-leading);
+}
+html:root:root :is(.kent-home, .kent-home p) {
+  font-size: var(--fs-body);
+}
+/* Long text reads in a comfortable measure. */
+html:root:root main :is(.kh-story-inner p, .about-hero p, .catalog-heading p, .kc-head p) {
+  max-width: 68ch;
+}
+
+/* ------------------------------------------------------------------ controls */
+html:root:root
+  :is(
+    .btn,
+    .k-btn,
+    .kh-button,
+    .kset-btn,
+    .kset-corporate-btn,
+    .kc-button,
+    .site-quote-btn,
+    .kh-help-button,
+    .page-back-button
+  ) {
+  font-family: var(--font-body);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  line-height: var(--ui-leading);
+  font-style: normal;
+  white-space: normal;
+  text-align: center;
+}
+html:root:root :is(.site-nav-link, .sets-tabs button, .kset-tabs button, .kh-text-link) {
+  font-family: var(--font-body);
+  font-size: var(--fs-ui);
+  line-height: var(--ui-leading);
+}
+html:root:root :is(.kset-tabs button, .sets-tabs button) {
+  font-weight: 500;
+}
+html:root:root :is(.kset-tabs button, .sets-tabs button)[aria-pressed='true'] {
+  font-weight: 600;
+}
+html:root:root :is(input, select, textarea, button) {
+  font-family: var(--font-body);
+}
+html:root:root
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']), select, textarea),
+html:root:root button.kent-select-trigger {
+  font-size: var(--fs-ui);
+  font-weight: 400;
+  line-height: var(--ui-leading);
+}
+html:root:root .kent-select-option {
+  font-family: var(--font-body);
+  font-size: var(--fs-ui);
+}
+html:root:root :is(label, .field-label, .contact-label, .set-detail-label, .cart-col-label) {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+html:root:root :is(.field-label, .contact-label) {
+  font-size: var(--fs-ui);
+  line-height: var(--ui-leading);
+}
+/* Validation and status messages: interface type, never smaller than 15px. */
+html:root:root :is([role='alert'], .kent-select-error, .inquiry-success, .contact-message) {
+  font-family: var(--font-body);
+  font-size: max(var(--fs-small), 1em);
+  line-height: var(--ui-leading);
+}
+/* Phone, e-mail and other left-to-right values inside Arabic forms. */
+html:root:root:lang(ar) :is(input[type='tel'], input[type='email'], input[type='url']) {
+  direction: ltr;
+  text-align: right;
+}
+html:root:root:lang(ar)
+  :is(input[type='tel'], input[type='email'], input[type='url'])::placeholder {
+  direction: rtl;
+}
+
+/* ------------------------------------------------------------------ minimum sizes */
+/* Descriptions read at 17px; only eyebrows, counts and helper notes stay smaller. */
+html:root:root
+  main
+  p:not(.editorial-kicker, .results-count, .t-small, .kh-help-eyebrow, .kc-eyebrow, .t-eyebrow) {
+  font-size: var(--fs-body);
+}
+/* Actions, filters, field labels and purchase facts (size, availability): 16px. */
+html:root:root main :is(button, label, dt, dd, .k-avail, .filter-reset, .set-detail-album) {
+  font-size: var(--fs-ui);
+}
+/* Secondary help: 15px, never below. */
+html:root:root
+  main
+  :is(
+    small,
+    .results-count,
+    .page-crumb,
+    .page-crumb a,
+    .kset-crumb,
+    .product-collection-label,
+    .signature-hint,
+    .signature-product,
+    .kc-counter
+  ) {
+  font-size: var(--fs-small);
+}

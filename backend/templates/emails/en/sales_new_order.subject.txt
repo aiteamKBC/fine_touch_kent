@@ -1,0 +1,1 @@
+New order — {{ order.reference }} — {{ order.get_payment_method_display }} — {{ order.name }}

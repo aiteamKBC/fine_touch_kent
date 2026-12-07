@@ -1,0 +1,1 @@
+رسالة تواصل جديدة — {{ subject_label }} — {{ contact.name }}

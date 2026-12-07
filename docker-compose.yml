@@ -1,0 +1,3 @@
+# Production stack: nginx, backend, worker, db, frontend-build, certbot (spec §19.2).
+# Built in Phase 8 — Deployment. Intentionally empty until then.
+services: {}

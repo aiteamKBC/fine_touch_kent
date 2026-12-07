@@ -1,0 +1,4 @@
+{% autoescape off %}{% for line in lines %}- {{ line.name }} × {{ line.qty }}{% if line.details %} ({{ line.details }}){% endif %}: {{ line.line_total }}
+{% endfor %}
+{% for label, value in totals %}{{ label }}: {{ value }}
+{% endfor %}{% endautoescape %}

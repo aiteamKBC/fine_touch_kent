@@ -1,0 +1,8 @@
+{% autoescape off %}طلب شراء جديد
+
+{% include "emails/_order_items.txt" %}
+{% for label, value in rows %}{% if value %}{{ label }}: {{ value }}
+{% endif %}{% endfor %}
+فتح الطلب في لوحة التحكم:
+{{ admin_link }}
+{% endautoescape %}

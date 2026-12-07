@@ -1,0 +1,8 @@
+{% autoescape off %}New order
+
+{% include "emails/_order_items.txt" %}
+{% for label, value in rows %}{% if value %}{{ label }}: {{ value }}
+{% endif %}{% endfor %}
+Open in the admin:
+{{ admin_link }}
+{% endautoescape %}

@@ -1,0 +1,9 @@
+{% extends "emails/base.html" %}
+{% block title %}تم استلام طلبكم{% endblock %}
+{% block content %}
+{% include "emails/_heading.html" with heading="تم استلام طلبكم" %}
+<p style="margin:0 0 16px;">حضرة {{ quote.name }}،</p>
+<p style="margin:0 0 16px;">نشكركم على اهتمامكم بمنتجات كنت فاين تاتش. رقم طلبكم <strong style="white-space:nowrap;">{{ quote.reference }}</strong>، وسيتواصل معكم أحد مستشارينا خلال يوم عمل واحد.</p>
+{% include "emails/_rows.html" %}
+{% if site.whatsapp %}<p style="margin:0;">للتواصل المباشر: <a href="https://wa.me/{{ site.whatsapp }}?text={{ quote.reference|urlencode }}" style="color:#9C7A35;">واتساب</a></p>{% endif %}
+{% endblock %}

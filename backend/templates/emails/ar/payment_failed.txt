@@ -1,0 +1,10 @@
+{% autoescape off %}حضرة {{ order.name }}،
+
+لم تكتمل عملية الدفع الإلكتروني لطلبكم رقم {{ order.reference }}، ولم يتم خصم أي مبلغ. يمكنكم إعادة المحاولة من الرابط التالي:
+{{ retry_url }}
+
+{% include "emails/_order_items.txt" %}{% if site.whatsapp %}
+واتساب: https://wa.me/{{ site.whatsapp }}{% endif %}
+
+{{ site.company_name }}
+{% endautoescape %}

@@ -1,0 +1,10 @@
+{% autoescape off %}Dear {{ quote.name }},
+
+Thank you for your interest in Kent Fine Touch. Your reference is {{ quote.reference }}. One of our advisors will contact you within one business day.
+
+{% for label, value in rows %}{% if value %}{{ label }}: {{ value }}
+{% endif %}{% endfor %}{% if site.whatsapp %}
+WhatsApp: https://wa.me/{{ site.whatsapp }}{% endif %}
+
+{{ site.company_name }}
+{% endautoescape %}

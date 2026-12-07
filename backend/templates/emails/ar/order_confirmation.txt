@@ -1,0 +1,11 @@
+{% autoescape off %}حضرة {{ order.name }}،
+
+{% if order.payment_method == "PAYMOB" %}تم استلام الدفع الإلكتروني لطلبكم رقم {{ order.reference }} بنجاح.{% else %}تم استلام طلبكم رقم {{ order.reference }}، والدفع نقدًا عند الاستلام.{% endif %} سنتواصل معكم لتأكيد موعد التوصيل.
+
+{% include "emails/_order_items.txt" %}
+{% for label, value in rows %}{% if value %}{{ label }}: {{ value }}
+{% endif %}{% endfor %}{% if site.whatsapp %}
+واتساب: https://wa.me/{{ site.whatsapp }}{% endif %}
+
+{{ site.company_name }}
+{% endautoescape %}

@@ -1,0 +1,1 @@
+{% if order.payment_method == "PAYMOB" %}Payment confirmed for your order{% else %}Your order has been received{% endif %} — {{ order.reference }}

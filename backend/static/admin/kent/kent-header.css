@@ -1,0 +1,151 @@
+/* Shared storefront styling, with admin navigation and controls. */
+html:root #main > .kent-topbar {
+  flex-shrink: 0;
+  height: auto;
+  padding: 0 clamp(16px, 2vw, 48px);
+  background: radial-gradient(ellipse at bottom left, #675238, transparent 55%), linear-gradient(110deg, #30271e, #1c1916 70%);
+  color: #f4eee4;
+  border-bottom: 1px solid #6d5940;
+  margin-bottom: 0;
+  container-type: inline-size;
+}
+html:root .kent-topbar-inner { width:100%; max-width:none; height:auto; padding:0; }
+html:root .kent-topbar-row { display:flex; align-items:center; gap:20px; width:100%; min-height:80px; }
+html:root .kent-topbar-brand { flex:none; padding-inline-end:24px; border-inline-end:1px solid rgb(233 217 192 / 22%); }
+html:root .kent-topbar-brand img { width:91px; height:auto; display:block; }
+html:root .kent-topbar-nav { display:flex; align-items:center; justify-content:space-evenly; gap:16px; flex:1; min-width:0; }
+html:root .kent-topbar-nav a { position:relative; padding:14px 0; font-size:0.875rem; font-weight:500; color:#f4eee4; white-space:nowrap; }
+html:root .kent-topbar-nav a::after { content:''; position:absolute; inset-inline:0; bottom:6px; height:1px; background:#d2ae72; transform:scaleX(0); }
+html:root .kent-topbar-nav a:hover::after, html:root .kent-topbar-nav a.is-active::after { transform:scaleX(1); }
+html:root .kent-header-tools { display:flex; align-items:center; flex:none; flex-wrap:nowrap; gap:8px; margin:0; }
+html:root .kent-topbar :is(.kent-header-icon,.kent-header-search) {
+  position:relative; display:grid; place-items:center; flex:none; width:44px; min-width:44px; height:44px; min-height:44px;
+  padding:0; margin:0; border:0; border-radius:5px; background:transparent; color:#f4eee4; cursor:pointer;
+}
+html:root .kent-topbar :is(.kent-header-icon,.kent-header-search):hover { background:rgb(247 243 236 / 10%); }
+html:root .kent-header-search-text { display:none; }
+html:root .kent-topbar .kent-language-switch { display:flex; align-items:center; flex:none; gap:0; border:0; background:transparent; margin:0; padding:0; }
+html:root .kent-topbar .kent-language-switch button { min-width:32px; min-height:44px; padding:0 4px; font-size:0.875rem; color:#f4eee4; background:transparent; box-shadow:none; }
+html:root .kent-topbar .kent-language-switch button + button::before { content:'/'; margin-inline-end:8px; color:#c2b6a7; }
+html:root .kent-topbar .kent-language-switch button[aria-pressed='true'] { color:#e2c99f; font-weight:700; }
+html:root .kent-topbar .kent-header-preview { display:inline-flex; align-items:center; justify-content:center; gap:8px; flex:none; min-height:48px; height:auto; padding:8px 20px; margin-inline-start:12px; border:1px solid #e2cfac; border-radius:5px; background:#d8c19a; color:#201911; font-size:0.875rem; font-weight:600; }
+html:root .kent-topbar .kent-header-preview:hover { background:#ead6b4; }
+html:root .kent-topbar :focus-visible { outline-color:#e2c99f!important; }
+html:root .kent-topbar .kent-sidebar-toggle { display:none; }
+html:root .kent-admin-page-heading { display:flex; align-items:center; gap:16px; padding:16px clamp(16px, 2vw, 48px); color:var(--kent-ink); }
+html:root .kent-admin-page-heading h1 { line-height:1.6; }
+html:root .kent-admin-page-heading > div:last-child { margin-inline-start:auto; }
+/* Use the available admin canvas instead of a narrow centered dashboard. */
+html:root #main > div:has(> #content) {
+  padding-inline: clamp(16px, 2vw, 48px);
+  padding-bottom: 32px;
+}
+html:root #main #content.container { width:100%; max-width:none; }
+html:root .kent-overview { padding:8px 0 24px; gap:24px; }
+html:root .kent-overview .kent-page-head { gap:24px; flex-wrap:wrap; margin-bottom:0; }
+html:root .kent-overview .kent-page-actions { flex-wrap:wrap; gap:12px; }
+html:root .kent-overview .kent-stat { min-height:160px; padding:24px 20px; }
+html:root .kent-overview-grid { gap:24px; margin-top:0; }
+html:root .kent-theme-label { display:none; }
+/* Notifications: a small panel listing what is waiting, each line a filtered list. */
+html:root .kent-notify {
+  position: relative;
+  flex-shrink: 0;
+}
+html:root .kent-notify > summary {
+  list-style: none;
+}
+html:root .kent-notify > summary::-webkit-details-marker {
+  display: none;
+}
+html:root .kent-notify-count {
+  position: absolute;
+  top: 3px;
+  inset-inline-end: 1px;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  border-radius: 99px;
+  background: #b5452f;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+html:root .kent-notify-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 60;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  border: 1px solid var(--kent-line);
+  border-radius: 12px;
+  background: var(--kent-panel, #fff);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 18%);
+}
+html:root .kent-notify-title {
+  padding: 6px 10px 8px;
+  font-size: 0.875rem;
+  color: var(--kent-muted);
+}
+html:root .kent-notify-panel a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--kent-ink);
+  font-size: 0.9375rem;
+}
+html:root .kent-notify-panel a:hover {
+  background: var(--kent-hover, var(--kent-panel-head));
+}
+html:root .kent-notify-panel a span:nth-child(2) {
+  flex: 1;
+}
+html:root .kent-notify-panel a b {
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #b5452f;
+  color: #fff;
+  font-size: 0.875rem;
+  text-align: center;
+}
+html:root .kent-notify-panel a.is-zero {
+  color: var(--kent-muted);
+}
+html:root .kent-notify-panel a.is-zero b {
+  background: var(--kent-line);
+  color: var(--kent-muted);
+}
+html:root .kent-notify-empty {
+  padding: 10px;
+  color: var(--kent-muted);
+}
+
+
+/* Respond to the actual space left beside the sidebar. */
+@container (max-width: 1150px) {
+  html:root .kent-topbar-row { flex-wrap:wrap; gap:12px; padding-block:10px; }
+  html:root .kent-topbar-nav { order:3; flex:1 1 100%; justify-content:space-between; overflow-x:auto; }
+  html:root .kent-header-tools { margin-inline-start:auto; }
+  html:root .kent-topbar .kent-sidebar-toggle { display:grid; }
+}
+@container (max-width: 620px) {
+  html:root .kent-topbar-brand { border:0; padding:0; }
+  html:root .kent-topbar-brand img { width:74px; }
+  html:root .kent-header-tools { order:2; flex:1 1 100%; justify-content:space-between; gap:2px; }
+  html:root .kent-topbar .kent-sidebar-toggle { margin-inline-start:auto; }
+  html:root .kent-topbar .kent-header-preview { padding:8px 12px; margin:0; }
+  html:root .kent-header-preview-text { display:none; }
+  html:root .kent-topbar-nav { gap:24px; }
+}
+@media (max-width:640px) {
+  html:root .kent-notify-panel { position:fixed; inset-inline:12px; top:150px; width:auto; max-height:calc(100dvh - 170px); overflow-y:auto; }
+  html:root .kent-admin-page-heading { flex-wrap:wrap; }
+}

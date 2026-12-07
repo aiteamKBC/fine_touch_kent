@@ -1,0 +1,70 @@
+{% extends 'admin/base_site.html' %}
+{% load i18n %}
+{% block title %}{% translate "Overview" %} | {{ site_title }}{% endblock %}
+{% block content %}
+<div class="kent-dash kent-overview">
+    <nav class="kent-overview-crumb" aria-label="{% translate 'Navigation' %}">{% translate "Admin panel" %} &nbsp; / &nbsp; {% translate "Overview" %}</nav>
+    <header class="kent-page-head">
+        <div class="kent-page-title"><h1>{% translate "Overview" %}</h1><p>{% translate "Orders and stock in one place" %}</p></div>
+        <div class="kent-page-actions">
+            <form method="get" class="kent-period-form">
+                <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+                <label class="sr-only" for="overview-period">{% translate "Period" %}</label>
+                <select name="period" id="overview-period" onchange="this.form.requestSubmit()">
+                    <option value="month" {% if kent_period == 'month' %}selected{% endif %}>{% translate "This month" %}</option>
+                    <option value="today" {% if kent_period == 'today' %}selected{% endif %}>{% translate "Today" %}</option>
+                    <option value="all" {% if kent_period == 'all' %}selected{% endif %}>{% translate "All time" %}</option>
+                </select>
+                <noscript><button type="submit">{% translate "Apply" %}</button></noscript>
+            </form>
+            {% if kent_add_set_url %}<a class="kent-btn kent-btn-primary" href="{{ kent_add_set_url }}"><span class="material-symbols-outlined" aria-hidden="true">add</span>{% translate "Add a set" %}</a>{% endif %}
+        </div>
+    </header>
+    <h2 class="kent-overview-rule">{% translate "Live overview" %}<span></span></h2>
+    <section class="kent-stats" aria-label="{% translate 'Overview' %}">
+        {% for stat in kent_overview_stats %}<a class="kent-card kent-stat" href="{{ stat.url }}"><span class="material-symbols-outlined kent-stat-icon" aria-hidden="true">{{ stat.icon }}</span><span class="kent-stat-label">{{ stat.label }}</span><strong class="kent-stat-value">{{ stat.value }}</strong><small>{{ stat.hint }}</small></a>{% endfor %}
+    </section>
+    {% if kent_delivery %}
+    <section class="kent-card kent-panel kent-delivery" aria-labelledby="kent-delivery-title">
+        <div class="kent-overview-panel-head">
+            <h2 id="kent-delivery-title">{% translate "Order delivery" %}</h2>
+            <p class="kent-delivery-summary">
+                <span>{% translate "Not delivered yet" %} <b>{{ kent_delivery.not_delivered }}</b></span>
+                <span>{% translate "Delivered" %} <b>{{ kent_delivery.delivered }}</b></span>
+            </p>
+        </div>
+        <ul class="kent-delivery-steps">
+            {% for row in kent_delivery.rows %}<li><a href="{{ row.url }}" class="kent-delivery-{{ row.tone }}"><strong>{{ row.value }}</strong><span>{{ row.label }}</span></a></li>{% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+    <div class="kent-overview-grid">
+        {% if kent_sales %}
+        <section class="kent-card kent-panel kent-overview-orders">
+            <div class="kent-overview-panel-head"><h2>{% translate "Latest orders" %}</h2><a class="kent-link" href="{{ kent_sales.url }}">{% translate "View all" %} <span aria-hidden="true">←</span></a></div>
+            <form method="get" class="kent-order-search">
+                <input type="hidden" name="period" value="{{ kent_period }}">
+                <label class="sr-only" for="overview-order-search">{% translate "Search orders" %}</label>
+                <input type="search" name="q" id="overview-order-search" value="{{ kent_order_query }}" placeholder="{% translate 'Search orders' %}…">
+                <button type="submit" aria-label="{% translate 'Search' %}"><span class="material-symbols-outlined" aria-hidden="true">search</span></button>
+                <a href="{{ kent_sales.url }}" class="kent-filter-link" aria-label="{% translate 'Filter' %}"><span class="material-symbols-outlined" aria-hidden="true">filter_alt</span></a>
+            </form>
+            <div class="kent-table-scroll"><table class="kent-table"><thead><tr><th>{% translate "Order no." %}</th><th>{% translate "Product" %}</th><th>{% translate "total" %}</th><th>{% translate "Status" %}</th></tr></thead><tbody>
+                {% for order in kent_sales.orders %}<tr><td class="kent-mono"><a href="{{ order.url }}">{{ order.reference }}</a></td><td>{{ order.product }}<small class="kent-order-fulfillment">{{ order.customer }}</small></td><td class="kent-mono">{{ order.total }}</td><td><span class="kent-badge kent-badge-{{ order.tone }}">{% if order.status %}{{ order.status }}{% endif %}</span><small class="kent-order-fulfillment">{{ order.fulfillment }}</small></td></tr>
+                {% empty %}<tr><td colspan="4" class="kent-empty">{% translate "No orders yet." %}</td></tr>{% endfor %}
+            </tbody></table></div>
+        </section>
+        {% endif %}
+        <section class="kent-card kent-panel kent-overview-attention">
+            <div class="kent-overview-panel-head"><h2>{% translate "Needs attention" %}</h2></div>
+            <ul>{% for item in kent_attention %}<li><a href="{{ item.url }}"><span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span><div><strong>{{ item.label }}</strong><small>{{ item.hint }}</small></div><span class="kent-badge kent-badge-{{ item.tone }}">{{ item.value }}</span></a></li>{% empty %}<li class="kent-empty">{% translate "Nothing needs attention." %}</li>{% endfor %}</ul>
+            {% if kent_stock_url %}<div class="kent-overview-stock"><a class="kent-btn kent-btn-outline" href="{{ kent_stock_url }}"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>{% translate "Review stock" %}</a></div>{% endif %}
+        </section>
+    </div>
+    <div class="kent-overview-bottom">
+        <section class="kent-card kent-panel"><div class="kent-overview-panel-head"><h2>{% translate "Quick actions" %}</h2></div><div class="kent-overview-quick">{% for item in kent_quick_actions %}<a href="{{ item.url }}"><span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span><strong>{{ item.title }}</strong></a>{% empty %}<p class="kent-empty">{% translate "No actions available." %}</p>{% endfor %}</div></section>
+        <section class="kent-card kent-panel"><div class="kent-overview-panel-head"><h2>{% translate "Latest store updates" %}</h2></div><ul class="kent-overview-updates">{% for item in kent_updates %}<li><span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span><div>{% if item.url %}<a href="{{ item.url }}"><strong>{{ item.title }}</strong></a>{% else %}<strong>{{ item.title }}</strong>{% endif %}<p>{{ item.text }}</p></div><time datetime="{{ item.time|date:'c' }}">{{ item.time|date:'d/m H:i' }}</time></li>{% empty %}<li class="kent-empty">{% translate "No updates yet." %}</li>{% endfor %}</ul></section>
+    </div>
+    {% if kent_tasks %}<details class="kent-card kent-overview-details"><summary>{% translate "Tasks to finish" %}</summary><div class="kent-overview-task-list">{% for task in kent_tasks %}<a href="{{ task.url }}"><strong>{{ task.title }}</strong><span>{{ task.text }}</span><b>{{ task.count }}</b></a>{% endfor %}</div></details>{% endif %}
+</div>
+{% endblock %}

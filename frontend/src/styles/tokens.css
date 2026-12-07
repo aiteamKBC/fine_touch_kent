@@ -1,0 +1,126 @@
+/*
+ * Kent design tokens (spec §6). Light is the default (client decision, 2026-12-05); index.html sets data-theme
+ * before first paint. Tailwind maps to these (bg-bg, text-fg, border-line, …).
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1e1915;
+  --surface: #29221d;
+  --surface-2: #2f2721;
+  --tile: #ece4d8;
+  --fg: #f3ece2;
+  --fg-muted: #bfb2a2;
+  --line: rgba(243, 236, 226, 0.12);
+  --line-strong: rgba(243, 236, 226, 0.26);
+  --gold: #c9a878;
+  --gold-soft: #dcc6a3;
+  --gold-text: #c9a878;
+  --olive: #a7ae8c;
+  --olive-bg: #383b2d;
+  --olive-btn: #d6be9a;
+  --olive-btn-fg: #1e1915;
+  --walnut: #4a3528;
+  --danger: #e06c5a;
+  --success: #93b08a;
+  /* Hero stage when no lifestyle photo exists yet (spec §9.1, §17). */
+  --stage-light: #f7f2ec;
+  --stage-mid: #ece4d8;
+  --btn-primary-bg: #d6be9a;
+  --btn-primary-fg: #1e1915;
+  --footer-bg: #171310;
+  --footer-fg: #f3ece2;
+  --footer-muted: #bfb2a2;
+  --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f2ec;
+  --surface: #f1eae2;
+  --surface-2: #ece3d9;
+  --tile: #efe7dd;
+  --fg: #2b211b;
+  --fg-muted: #6e6258;
+  --line: rgba(43, 33, 27, 0.12);
+  --line-strong: rgba(43, 33, 27, 0.26);
+  --gold: #bf9e6a;
+  --gold-soft: #d8c3a5;
+  /* Champagne is decorative; small accent text uses the readable brown. */
+  --gold-text: #533827;
+  --olive: #454e36;
+  --olive-bg: #e6e5d7;
+  --olive-btn: #454e36;
+  --olive-btn-fg: #f7f2ec;
+  --walnut: #533827;
+  --danger: #b3412f;
+  --success: #53583e;
+  --stage-light: #f7f2ec;
+  --stage-mid: #efe7dd;
+  --btn-primary-bg: #533827;
+  --btn-primary-fg: #f7f2ec;
+  --footer-bg: #33261f;
+  --footer-fg: #f3ece2;
+  --footer-muted: #cbbdad;
+  --shadow-modal: 0 30px 80px rgba(43, 33, 27, 0.18);
+}
+
+/* Site typefaces (type system 2026-12-07). Families follow the language of the text:
+ *   Arabic  — display (H1/H2 in the store): Noto Naskh Arabic 700/600
+ *             interface (everything else, admin too): Noto Sans Arabic 400/500/600
+ *   English — display: Lora 600 · interface: Inter 400/500/600
+ * Files are the official fonts, self-hosted as WOFF2 through Fontsource (styles/index.css).
+ * Engraving previews keep their own customer-selected typefaces (lib/nameplate.ts). */
+:root {
+  --font-display-ar: 'Noto Naskh Arabic', 'Noto Sans Arabic', serif;
+  --font-ui-ar: 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+  --font-display-en: 'Lora', Georgia, serif;
+  --font-ui-en: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+/* The role stacks every component reads (--font-display, --font-body …) follow lang. */
+:root,
+[lang='ar'] {
+  --font-kent-display: var(--font-display-ar);
+  --font-kent-body: var(--font-ui-ar);
+  --font-display: var(--font-display-ar);
+  --font-body: var(--font-ui-ar);
+  --font-site: var(--font-ui-ar);
+  --font-ui: var(--font-ui-ar);
+  --font-latin: var(--font-ui-en);
+}
+[lang='en'] {
+  --font-kent-display: var(--font-display-en);
+  --font-kent-body: var(--font-ui-en);
+  --font-display: var(--font-display-en);
+  --font-body: var(--font-ui-en);
+  --font-site: var(--font-ui-en);
+  --font-ui: var(--font-ui-en);
+}
+/* Main headings use the heading face even where a section did not ask for it. Placed here,
+ * first in the cascade, so any component that sets its own heading font still wins. */
+:is(h1, h2) {
+  font-family: var(--font-display);
+}
+
+/* Language affects rhythm, never the site's typeface (spec §6.2). */
+:lang(en) {
+  --display-weight: 600;
+  --section-weight: 600;
+  --display-leading: 1.2;
+  --heading-leading: 1.3;
+  --body-leading: 1.65;
+  --ui-leading: 1.45;
+  --eyebrow-tracking: 0.18em;
+  --eyebrow-transform: uppercase;
+}
+
+:lang(ar) {
+  --display-weight: 700;
+  --section-weight: 600;
+  --display-leading: 1.45;
+  --heading-leading: 1.45;
+  --body-leading: 1.8;
+  --ui-leading: 1.5;
+  --eyebrow-tracking: 0;
+  --eyebrow-transform: none;
+}

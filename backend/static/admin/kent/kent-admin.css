@@ -1,0 +1,659 @@
+/*
+ * Kent admin skin (approved admin designs 21–24), layered on django-unfold.
+ * Colours come from UNFOLD["COLORS"] (settings); this file adds the type, the header tools,
+ * the overview dashboard and the catalog's list/form details. Unfold's own Tailwind build only
+ * ships the classes its templates use, so everything custom here is plain CSS.
+ */
+
+:root {
+  --font-sans: 'Noto Sans Arabic', 'Inter', Tahoma, Arial, sans-serif;
+  --kent-panel: #fbf8f4;
+  --kent-panel-head: #efe6da;
+  --kent-line: #e4d9cb;
+  --kent-ink: #29211c;
+  --kent-muted: #6b5d50;
+  --kent-walnut: #533827;
+  --kent-gold: #bf9e6a;
+  --kent-olive: #4d5a3a;
+  --kent-olive-bg: #e6e8d8;
+  --kent-field: #fffdfa;
+}
+html.dark {
+  --kent-panel: #241d18;
+  --kent-panel-head: #2f2620;
+  --kent-line: #3b322b;
+  --kent-ink: #f1e9de;
+  --kent-muted: #a89886;
+  --kent-walnut: #d6be9a;
+  --kent-olive: #b7c49b;
+  --kent-olive-bg: #2f3326;
+  --kent-field: #1f1915;
+}
+
+body,
+.font-sans {
+  font-family: var(--font-sans);
+}
+body {
+  font-size: 1rem;
+}
+
+/* Ivory canvas, as in the designs */
+#main,
+#main > div:first-child {
+  background-color: var(--color-base-50);
+}
+html.dark #main,
+html.dark #main > div:first-child {
+  background-color: var(--color-base-900);
+}
+
+/* Sidebar: active entry on beige, like the designs */
+#nav-sidebar a.active {
+  background-color: var(--kent-panel-head);
+  color: var(--kent-ink);
+  font-weight: 600;
+}
+
+/* ───────── Header tools (search · theme · notifications · preview) ───────── */
+.kent-header-tools {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-inline-end: 12px;
+}
+.kent-header-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 1 340px;
+  min-width: 0;
+  height: 40px;
+  margin-inline-end: 8px;
+  padding-inline: 14px;
+  border: 1px solid var(--kent-line);
+  border-radius: 8px;
+  background: var(--kent-panel);
+  color: var(--kent-muted);
+  font-size: 0.875rem;
+  cursor: text;
+}
+.kent-header-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  color: var(--kent-ink);
+}
+.kent-header-icon:hover {
+  background: var(--kent-panel-head);
+}
+.kent-dot {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: #c47a2c;
+}
+.kent-header-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 16px;
+  border-radius: 8px;
+  background: var(--kent-walnut);
+  color: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+}
+html.dark .kent-header-preview {
+  color: #1b1512;
+}
+.kent-header-preview:hover {
+  filter: brightness(1.1);
+}
+.kent-header-search .material-symbols-outlined,
+.kent-header-icon .material-symbols-outlined,
+.kent-header-preview .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+/* ───────── Shared bits ───────── */
+.kent-card {
+  border: 1px solid var(--kent-line);
+  border-radius: 10px;
+  background: var(--kent-panel);
+}
+.kent-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding-inline: 18px;
+  border-radius: 8px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.kent-btn .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+.kent-btn-primary {
+  background: var(--kent-walnut);
+  color: #fff;
+}
+html.dark .kent-btn-primary {
+  color: #1b1512;
+}
+.kent-btn-primary:hover {
+  filter: brightness(1.1);
+}
+.kent-btn-outline {
+  border: 1px solid var(--kent-ink);
+  color: var(--kent-ink);
+}
+.kent-btn-outline:hover {
+  background: var(--kent-panel-head);
+}
+.kent-btn-sm {
+  height: 34px;
+  padding-inline: 14px;
+  font-size: 0.875rem;
+}
+.kent-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.18);
+  font-size: 0.875rem;
+}
+.kent-icon-tile {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 8px;
+  background: var(--kent-panel-head);
+  color: var(--kent-muted);
+  font-size: 1.5rem;
+}
+.kent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding-inline: 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.kent-badge-new,
+.kent-badge-done,
+.kent-badge-sent {
+  background: var(--kent-olive-bg);
+  color: var(--kent-olive);
+}
+.kent-badge-new::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: currentColor;
+}
+.kent-badge-done::before {
+  content: '✓';
+}
+.kent-badge-muted {
+  background: var(--kent-panel-head);
+  color: var(--kent-muted);
+}
+.kent-flip {
+  transform: scaleX(1);
+}
+[dir='ltr'] .kent-flip {
+  transform: scaleX(-1);
+}
+.kent-empty {
+  padding: 20px;
+  color: var(--kent-muted);
+}
+
+/* ───────── Overview (design 23) ───────── */
+.kent-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-block: 8px 24px;
+  color: var(--kent-ink);
+}
+.kent-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.kent-page-title {
+  padding-inline-start: 16px;
+  border-inline-start: 3px solid var(--kent-gold);
+}
+.kent-page-title h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--kent-ink);
+}
+.kent-page-title p {
+  margin-top: 2px;
+  color: var(--kent-muted);
+  font-size: 1rem;
+}
+.kent-page-actions {
+  display: flex;
+  gap: 12px;
+}
+.kent-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kent-stat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'icon label' 'icon value';
+  column-gap: 16px;
+  align-items: center;
+  text-align: start;
+  padding: 22px;
+  transition: border-color 0.15s;
+}
+.kent-stat:hover {
+  border-color: var(--kent-gold);
+}
+.kent-stat .kent-icon-tile {
+  grid-area: icon;
+}
+.kent-stat-label {
+  grid-area: label;
+}
+.kent-stat-value {
+  grid-area: value;
+}
+.kent-stat-label {
+  font-size: 1rem;
+  font-weight: 500;
+}
+.kent-stat-value {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.kent-dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.kent-panel {
+  overflow: hidden;
+}
+.kent-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background: var(--kent-panel-head);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--kent-ink);
+}
+.kent-panel-head .material-symbols-outlined {
+  font-size: 1.625rem;
+  color: var(--kent-muted);
+}
+.kent-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.kent-table th {
+  padding: 10px 16px;
+  background: color-mix(in srgb, var(--kent-panel-head) 60%, transparent);
+  color: var(--kent-muted);
+  font-weight: 500;
+  text-align: start;
+}
+.kent-table td {
+  padding: 12px 16px;
+  border-top: 1px solid var(--kent-line);
+}
+.kent-mono {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.kent-more {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 32px;
+  border: 1px solid var(--kent-line);
+  border-radius: 7px;
+  background: var(--kent-field);
+}
+.kent-tasks ul {
+  display: flex;
+  flex-direction: column;
+}
+.kent-tasks li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+}
+.kent-tasks li + li {
+  border-top: 1px solid var(--kent-line);
+}
+.kent-tasks li > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.kent-tasks strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.kent-tasks li > div span {
+  color: var(--kent-muted);
+}
+.kent-dash-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.85fr);
+  gap: 16px;
+}
+.kent-shortcut {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 16px;
+}
+.kent-shortcut img {
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.kent-shortcut h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 8px 2px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.kent-shortcut p {
+  margin: 0 8px 14px;
+  color: var(--kent-muted);
+}
+.kent-shortcut .kent-btn {
+  margin: auto 8px 0;
+}
+.kent-content-status dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+}
+.kent-content-status dl > div + div {
+  border-top: 1px solid var(--kent-line);
+}
+.kent-content-status dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+}
+.kent-content-status dd {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.kent-ok {
+  color: var(--kent-olive);
+}
+
+@media (max-width: 1279px) {
+  .kent-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kent-dash-grid,
+  .kent-dash-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 639px) {
+  .kent-stats {
+    grid-template-columns: 1fr;
+  }
+  .kent-header-search span:last-child,
+  .kent-header-preview {
+    display: none;
+  }
+}
+
+/* ───────── Catalog lists (designs 21–22) ───────── */
+.kent-thumb {
+  display: block;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #ede4d8;
+}
+html.dark .kent-thumb {
+  background: #e9e0d4;
+}
+#result_list td {
+  vertical-align: middle;
+}
+.kent-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--kent-ink);
+}
+.kent-star {
+  color: var(--kent-gold);
+}
+.kent-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding-inline: 14px;
+  border: 1px solid var(--kent-line);
+  border-radius: 7px;
+  background: var(--kent-field);
+  color: var(--kent-ink);
+  font-weight: 500;
+}
+.kent-edit-btn:hover {
+  border-color: var(--kent-gold);
+}
+.kent-edit-btn .material-symbols-outlined {
+  font-size: 1.0625rem;
+}
+
+/* ───────── Forms (designs 22 & 24): each fieldset is a card with a beige title bar ───────── */
+#content form fieldset.module {
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 1px solid var(--kent-line);
+  border-radius: 10px;
+  background: var(--kent-panel);
+}
+#content form fieldset.module > h2,
+#content form fieldset.module > details > summary > h2 {
+  height: 50px;
+  margin: 0;
+  padding-inline: 18px;
+  border-radius: 0;
+  background: var(--kent-panel-head);
+  font-size: 1.0625rem;
+}
+#content form fieldset.module > details[open] > summary {
+  margin-bottom: 0;
+}
+/* the card already frames the rows */
+#content form fieldset.module .form-rows {
+  border: 0;
+  border-radius: 0;
+}
+#content form fieldset.module > .leading-relaxed {
+  margin: 12px 18px 0;
+}
+/* Unfold places the collapse chevron with a physical `right` and gives it direction: ltr,
+   so logical properties don't help: flip it by the page direction */
+#content form fieldset.module details > summary::after {
+  top: 16px;
+  right: 18px;
+}
+html[dir='rtl'] #content form fieldset.module details > summary::after {
+  right: auto;
+  left: 18px;
+}
+.kent-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: flex-start;
+}
+.kent-summary dl {
+  display: grid;
+  gap: 10px;
+  min-width: 220px;
+}
+.kent-summary dt {
+  color: var(--kent-muted);
+  font-size: 0.875rem;
+}
+.kent-summary dd {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--kent-ink);
+}
+.kent-used-in {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kent-used-in li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--kent-line);
+  border-radius: 8px;
+  background: var(--kent-field);
+}
+.kent-used-in a {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--kent-ink);
+}
+.kent-hint {
+  margin-top: 8px;
+  color: var(--kent-muted);
+  font-size: 0.875rem;
+}
+.kent-piece-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kent-piece-cell a {
+  color: var(--kent-muted);
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kent-stat {
+    transition: none;
+  }
+}
+
+/* Unfold's status labels: 11px suits Latin caps, not Arabic; published uses the designs' olive */
+html[lang='ar'] .text-\[11px\].uppercase {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.bg-green-100.text-green-700 {
+  background-color: var(--kent-olive-bg);
+  color: var(--kent-olive);
+}
+
+/* Stock and payment badges (Prices & stock, overview) */
+.kent-badge-low {
+  background: #f6e7c8;
+  color: #7a4f12;
+}
+.kent-badge-out {
+  background: #f5dcd6;
+  color: #8a2f1d;
+}
+html.dark .kent-badge-low {
+  background: #3d301c;
+  color: #e8c98a;
+}
+html.dark .kent-badge-out {
+  background: #3e231d;
+  color: #f0b3a5;
+}
+.kent-panel-foot {
+  padding: 4px 20px 18px;
+}
+.kent-link {
+  color: var(--kent-walnut);
+  text-decoration: underline;
+  font-weight: 500;
+}
+/* Prices & stock: compact in-place inputs */
+.kent-language-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 3px;
+  margin-inline-end: 16px;
+  padding: 3px;
+  border: 1px solid #b99b6c;
+  border-radius: 7px;
+}
+.kent-language-switch button {
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.kent-language-switch button[aria-pressed='true'] {
+  background: #dfc59d;
+  color: #241b13;
+}
+.kent-language-switch button:focus-visible {
+  outline: 2px solid #b99b6c;
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .kent-language-switch { margin-inline-end: 6px; }
+  .kent-language-switch button { padding-inline: 6px; }
+}
+.model-pricestock #result_list input[type='number'],
+.model-pricestock #result_list input[type='text'] {
+  max-width: 130px;
+}

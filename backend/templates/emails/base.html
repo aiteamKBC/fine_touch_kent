@@ -1,0 +1,26 @@
+{% load static %}<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{% block title %}{% endblock %}</title>
+</head>
+<body style="margin:0;padding:0;background:#F6F2EC;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F2EC;">
+  <tr><td align="center" style="padding:32px 16px;">
+    <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#FFFFFF;border:1px solid #E6DED2;">
+      <tr><td align="center" style="background:#0E0D0C;padding:28px 24px;">
+        <img src="{{ site_url }}{% static 'brand/kent-logo-on-dark.png' %}" width="116" height="80" alt="Kent Fine Touch" style="display:block;border:0;width:116px;height:80px;font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:.12em;color:#C9A45C;">
+      </td></tr>
+      <tr><td dir="{{ dir }}" style="padding:40px 40px 32px;font-family:{% if lang == 'ar' %}'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif{% else %}Inter,'Helvetica Neue',Arial,sans-serif{% endif %};font-size:15px;line-height:1.8;color:#1A1714;text-align:{% if lang == 'ar' %}right{% else %}left{% endif %};">
+        {% block content %}{% endblock %}
+      </td></tr>
+      <tr><td dir="{{ dir }}" style="padding:20px 40px 28px;border-top:1px solid #EFE8DE;font-family:Tahoma,Arial,sans-serif;font-size:12px;line-height:1.7;color:#6B6259;text-align:{% if lang == 'ar' %}right{% else %}left{% endif %};">
+        {{ site.company_name }}{% if site.phone %} · {{ site.phone }}{% endif %}{% if site.public_email %} · {{ site.public_email }}{% endif %}
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

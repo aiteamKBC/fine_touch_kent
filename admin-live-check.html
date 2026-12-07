@@ -1,0 +1,1327 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"  x-data="theme()" x-bind="themeBindings" x-cloak>
+    <head>
+        <title> نظرة عامة | Kent Fine Touch</title>
+
+        <link href="/static/unfold/fonts/inter/styles.css" rel="stylesheet">
+        <link href="/static/unfold/fonts/material-symbols/styles.css" rel="stylesheet">
+
+        
+            <link href="/static/admin/kent/kent-admin.css" rel="stylesheet">
+        
+
+        
+            <link rel="icon" href="/static/brand/kent-icon.png" type="image/png" >
+        
+
+        <link href="/static/unfold/css/styles.css" rel="stylesheet">
+
+        <script src="/static/unfold/js/alpine/alpine.anchor.js" defer></script>
+        <script src="/static/unfold/js/alpine/alpine.persist.js" defer></script>
+        <script src="/static/unfold/js/alpine/alpine.sort.js" defer></script>
+        <script src="/static/unfold/js/alpine/alpine.focus.js" defer></script>
+        <script src="/static/unfold/js/alpine/alpine.resize.js" defer></script>
+        <script src="/static/unfold/js/alpine/alpine.js" defer></script>
+        <script src="/static/unfold/js/htmx/htmx.js"></script>
+        <script src="/static/unfold/js/chart/chart.js"></script>
+
+        
+
+        <link rel="stylesheet" href="/static/admin/kent/kent-overview.css"><link rel="stylesheet" href="/static/admin/kent/kent-palette.css"><link rel="stylesheet" href="/static/admin/kent/kent-comfort.css"><script src="/static/admin/kent/kent-comfort.js" defer></script>
+
+        <script>try { if (!localStorage.getItem('adminTheme')) localStorage.setItem('adminTheme', JSON.stringify('light')); } catch (e) {}</script>
+
+        <script src="/static/unfold/js/app.js"></script>
+
+        
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+
+        
+            <meta name="robots" content="NONE,NOARCHIVE">
+        
+    </head>
+
+    <body class="antialiased bg-base-50 font-sans text-font-default-light text-sm dark:bg-base-900 dark:text-font-default-dark " data-admin-utc-offset="7200" x-data="{  }" x-init="activeTab = '';">
+        
+            <style id="unfold-theme-colors">
+                :root {
+                    
+
+                    
+                        
+                            --color-base-50: rgb(250, 246, 241);
+                        
+                            --color-base-100: rgb(241, 233, 222);
+                        
+                            --color-base-200: rgb(228, 217, 203);
+                        
+                            --color-base-300: rgb(205, 191, 174);
+                        
+                            --color-base-400: rgb(168, 152, 134);
+                        
+                            --color-base-500: rgb(134, 118, 100);
+                        
+                            --color-base-600: rgb(107, 93, 80);
+                        
+                            --color-base-700: rgb(84, 72, 61);
+                        
+                            --color-base-800: rgb(59, 50, 43);
+                        
+                            --color-base-900: rgb(41, 33, 28);
+                        
+                            --color-base-950: rgb(27, 21, 18);
+                        
+                    
+                        
+                            --color-primary-50: rgb(248, 242, 236);
+                        
+                            --color-primary-100: rgb(239, 226, 212);
+                        
+                            --color-primary-200: rgb(221, 195, 168);
+                        
+                            --color-primary-300: rgb(196, 159, 123);
+                        
+                            --color-primary-400: rgb(167, 124, 87);
+                        
+                            --color-primary-500: rgb(138, 96, 63);
+                        
+                            --color-primary-600: rgb(83, 56, 39);
+                        
+                            --color-primary-700: rgb(71, 48, 31);
+                        
+                            --color-primary-800: rgb(58, 40, 25);
+                        
+                            --color-primary-900: rgb(46, 32, 20);
+                        
+                            --color-primary-950: rgb(29, 20, 12);
+                        
+                    
+                        
+                            --color-font-subtle-light: var(--color-base-500);
+                        
+                            --color-font-subtle-dark: var(--color-base-400);
+                        
+                            --color-font-default-light: var(--color-base-700);
+                        
+                            --color-font-default-dark: var(--color-base-300);
+                        
+                            --color-font-important-light: var(--color-base-900);
+                        
+                            --color-font-important-dark: var(--color-base-100);
+                        
+                    
+                }
+            </style>
+        
+
+        
+    <div id="page" class="flex max-w-full min-h-screen ">
+        
+            
+                
+
+<div class="relative z-60" x-bind:class="{'select-none': resizing}" x-on:mousemove.window="if (resizing) { sidebarWidth = Math.min(max, Math.max(min, getComputedStyle($el).direction === 'rtl' ? document.getElementById('nav-sidebar').getBoundingClientRect().right - $event.clientX : $event.clientX)); localStorage.setItem('sidebarWidth', sidebarWidth); }" x-on:mouseup.window="resizing = false" x-data="{ min: 220, max: 360, resizing: false }">
+    <div class="fixed xl:relative " x-show="sidebarOpen" x-bind:style="`width: ${sidebarWidth}px`">
+        <div class="bg-base-50 relative z-30 dark:bg-base-900">
+            <div id="nav-sidebar" class="bg-base-50 border-e border-base-200 bottom-0 fixed max-h-screen top-0  dark:border-base-800 dark:bg-base-900 " x-bind:style="`width: ${sidebarWidth}px`">
+                
+                    
+
+<nav id="nav-sidebar-inner" class="bg-base-50 flex flex-col min-h-screen dark:text-font-default-dark dark:bg-base-950/20 ">
+    
+
+<div class="border-b border-base-200 flex gap-3 items-center h-[65px] mb-4 dark:border-base-800 px-3 ">
+    <div class="bg-transparent flex font-semibold gap-3 grow min-w-0 h-[64px] items-center px-3 "
+         
+    >
+        
+            
+
+<a href="/admin/">
+    
+        <img src="/static/brand/kent-logo-on-dark.png" alt="الرئيسية" class="h-8 hidden me-4 dark:block"/>
+
+        <img src="/static/brand/kent-logo-on-dark.png" alt="الرئيسية" class="block h-8 me-4 dark:hidden" />
+    
+</a>
+
+        
+
+        
+    </div>
+
+    <span class="material-symbols-outlined block cursor-pointer h-[18px] xl:hidden! hover:text-base-700 dark:hover:text-base-200" x-on:click="sidebarToggle()">
+        close
+    </span>
+
+    
+
+
+
+</div>
+
+
+    
+
+
+
+
+    
+        
+
+
+    <div id="nav-sidebar-apps" class="h-0 grow overflow-auto scrollbar-default-hover">
+        
+            
+                
+
+                <div class="hidden mb-1.5 has-[ol]:has-[li]:block" >
+                    
+
+                    
+
+                    <ol class="flex flex-col px-6" >
+                        
+                            
+                                <li >
+                                    <a href="/admin/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 bg-base-100 font-semibold text-primary-600 dark:bg-white/[.06] dark:text-primary-500 active" >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                home
+                                            </span>
+                                        
+
+                                        <span>نظرة عامة</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                    </ol>
+                </div>
+            
+        
+            
+                
+
+                <div class="hidden mb-1.5 has-[ol]:has-[li]:block" >
+                    
+
+                    
+                        <h2 class="font-semibold flex flex-row group items-center mb-1 mx-3 py-1.5 px-3 select-none text-font-important-light text-sm dark:text-font-important-dark " >
+                            الكتالوج
+
+                            
+
+
+
+
+                            
+                        </h2>
+                    
+
+                    <ol class="flex flex-col px-6" >
+                        
+                            
+                                <li >
+                                    <a href="/admin/catalog/deskset/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                layers
+                                            </span>
+                                        
+
+                                        <span>الأطقم</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/catalog/piece/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                deployed_code
+                                            </span>
+                                        
+
+                                        <span>القطع</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/catalog/collection/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                palette
+                                            </span>
+                                        
+
+                                        <span>المجموعات والتشطيبات</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/catalog/pricestock/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                sell
+                                            </span>
+                                        
+
+                                        <span>الأسعار والمخزون</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                    </ol>
+                </div>
+            
+        
+            
+                
+
+                <div class="hidden mb-1.5 has-[ol]:has-[li]:block" >
+                    
+
+                    
+
+                    <ol class="flex flex-col px-6" >
+                        
+                            
+                                <li >
+                                    <a href="/admin/leads/quoterequest/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                chat_bubble
+                                            </span>
+                                        
+
+                                        <span>الطلبات والاستفسارات</span>
+
+                                        
+
+
+    
+        
+
+        
+            <span class="sidebar-badge font-semibold h-[18px] leading-[18px] ms-2 px-1 relative rounded-xs text-center text-[11px] whitespace-nowrap uppercase min-w-[18px]
+             
+             
+                 
+                     bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-400
+                 
+             
+             
+            ">
+    2
+</span>
+
+        
+    
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/orders/order/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                shopping_bag
+                                            </span>
+                                        
+
+                                        <span>طلبات الشراء</span>
+
+                                        
+
+
+    
+        
+
+        
+            <span class="sidebar-badge font-semibold h-[18px] leading-[18px] ms-2 px-1 relative rounded-xs text-center text-[11px] whitespace-nowrap uppercase min-w-[18px]
+             
+             
+                 
+                     bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-400
+                 
+             
+             
+            ">
+    4
+</span>
+
+        
+    
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/core/homesection/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                web
+                                            </span>
+                                        
+
+                                        <span>الصفحة الرئيسية</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/core/page/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                article
+                                            </span>
+                                        
+
+                                        <span>محتوى الموقع</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/core/sitesettings/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                settings
+                                            </span>
+                                        
+
+                                        <span>الإعدادات</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/auth/user/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                group
+                                            </span>
+                                        
+
+                                        <span>الفريق والصلاحيات</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                    </ol>
+                </div>
+            
+        
+            
+                
+
+                <div class="hidden mb-1.5 has-[ol]:has-[li]:block" x-data="{navigationOpen: false}">
+                    
+
+                    
+                        <h2 class="font-semibold flex flex-row group items-center mb-1 mx-3 py-1.5 px-3 select-none text-font-important-light text-sm dark:text-font-important-dark cursor-pointer hover:text-primary-600 dark:hover:text-primary-500" x-on:click="navigationOpen = !navigationOpen">
+                            النظام
+
+                            
+
+
+
+
+                            
+                                <span class="material-symbols-outlined ml-auto transition-transform group-hover:text-primary-600 dark:group-hover:text-primary-500 rtl:ml-0 rtl:mr-auto rtl:-scale-x-100" x-bind:class="{'rotate-90 rtl:-rotate-90': navigationOpen}">
+                                    chevron_right
+                                </span>
+                            
+                        </h2>
+                    
+
+                    <ol class="flex flex-col px-6" x-show="navigationOpen">
+                        
+                            
+                                <li >
+                                    <a href="/admin/django_q/failure/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                error
+                                            </span>
+                                        
+
+                                        <span>المهام الفاشلة</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                            
+                                <li >
+                                    <a href="/admin/axes/accessattempt/" class="cursor-pointer flex h-[38px] items-center -mx-3 px-3 rounded-default hover:text-primary-600 dark:hover:text-primary-500 " >
+                                        
+                                            <span class="material-symbols-outlined md-18 mr-3 w-[18px] rtl:mr-0 rtl:ml-3">
+                                                lock
+                                            </span>
+                                        
+
+                                        <span>حظر تسجيل الدخول</span>
+
+                                        
+
+
+
+
+                                        
+                                    </a>
+
+                                    
+                                </li>
+                            
+                        
+                    </ol>
+                </div>
+            
+        
+    </div>
+
+    
+
+
+
+
+
+    
+
+    <div class="border-t border-base-200 px-6 py-3 relative dark:border-base-800" x-data="{ openUserLinks: false }">
+    <nav class="absolute bg-white border border-base-200 flex flex-col leading-none py-1 rounded-default shadow-lg bottom-[73px] left-3 right-3 z-50 dark:bg-base-800 dark:border-base-700" x-cloak x-show="openUserLinks" x-transition x-on:click.outside="openUserLinks = false">
+        
+
+
+    <div class="@container border-b border-base-200 flex flex-row gap-1 mb-1 pb-1 px-2 dark:border-base-700">
+        <a class="cursor-pointer flex flex-row gap-2 grow px-2 py-1.5 rounded-default hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200 @max-[240px]:justify-center"
+           x-on:click="switchTheme('light')"
+           x-bind:class="adminTheme == 'light'  && 'text-primary-600 dark:text-primary-500 dark:hover:text-primary-500! hover:text-primary-600!'">
+            <span class="material-symbols-outlined">light_mode</span>
+            <span class="leading-none self-center @max-[240px]:hidden">فاتح</span>
+        </a>
+
+        <a class="cursor-pointer flex flex-row gap-2  grow leading-none -ms-1 px-2 py-1.5 rounded-default hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200 @max-[240px]:justify-center"
+           x-on:click="switchTheme('dark')"
+           x-bind:class="adminTheme == 'dark' && 'text-primary-600 dark:text-primary-500 dark:hover:text-primary-500! hover:text-primary-600!'">
+            <span class="material-symbols-outlined">dark_mode</span>
+            <span class="leading-none self-center @max-[240px]:hidden">داكن</span>
+        </a>
+
+        <a class="cursor-pointer flex flex-row gap-2 grow -me-1 px-2 py-1.5 rounded-default hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200 @max-[240px]:justify-center"
+           x-on:click="switchTheme('auto')"
+           x-bind:class="adminTheme == 'auto' && 'text-primary-600 dark:text-primary-500 dark:hover:text-primary-500! hover:text-primary-600!'">
+            <span class="material-symbols-outlined">computer</span>
+            <span class="leading-none self-center @max-[240px]:hidden">النظام</span>
+        </a>
+    </div>
+
+
+
+        
+
+
+
+
+
+
+    
+        
+            <form action="/i18n/setlang/" method="post" class="flex w-full">
+    <input type="hidden" name="csrfmiddlewaretoken" value="PHnSomAx8WzJKvemCXNikWD1hqKkkPLUVL8IxZ1KFeyZvApxCFoPbc3jf7fCxOY6">
+
+    <input name="next" type="hidden" value="">
+    <input name="language" type="hidden" value="ar">
+
+    <button type="submit" class="block cursor-pointer flex flex-row grow items-center gap-1 mx-1 px-3 py-2 rounded-default text-start hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200 text-primary-600 dark:text-primary-500 dark:hover:text-primary-500! hover:text-primary-600!">
+        
+
+        العربيّة <span class="ms-auto uppercase font-semibold text-xs text-subtle">ar</span>
+    </button>
+</form>
+
+        
+            <form action="/i18n/setlang/" method="post" class="flex w-full">
+    <input type="hidden" name="csrfmiddlewaretoken" value="PHnSomAx8WzJKvemCXNikWD1hqKkkPLUVL8IxZ1KFeyZvApxCFoPbc3jf7fCxOY6">
+
+    <input name="next" type="hidden" value="">
+    <input name="language" type="hidden" value="en">
+
+    <button type="submit" class="block cursor-pointer flex flex-row grow items-center gap-1 mx-1 px-3 py-2 rounded-default text-start hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200 ">
+        
+
+        English <span class="ms-auto uppercase font-semibold text-xs text-subtle">en</span>
+    </button>
+</form>
+
+        
+    
+
+    <div class="border-t border-base-200 mt-1 pt-1 dark:border-base-700"></div>
+
+
+
+        
+
+        
+
+
+    <a href="/" class="mx-1 px-3 py-2 rounded-default hover:bg-base-100 hover:text-base-700 dark:hover:bg-base-700 dark:hover:text-base-200">
+        عرض الموقع
+    </a>
+
+
+
+    
+
+
+<div class="border-t border-base-200 mt-1 pt-1 dark:border-base-700">
+    <form id="logout-form" method="post" action="/admin/logout/" class="mx-1">
+        <input type="hidden" name="csrfmiddlewaretoken" value="PHnSomAx8WzJKvemCXNikWD1hqKkkPLUVL8IxZ1KFeyZvApxCFoPbc3jf7fCxOY6">
+
+        <button type="submit" class="bg-none flex cursor-pointer items-center px-3 py-1.5 text-start text-red-700 rounded-default w-full hover:bg-red-100 dark:hover:bg-red-500/20 dark:text-red-400 dark:hover:text-red-400">
+            تسجيل الخروج <span class="ml-auto material-symbols-outlined text-red-700 dark:text-red-400 rtl:ml-0 rtl:mr-auto rtl:-scale-x-100">logout</span>
+        </button>
+    </form>
+</div>
+
+    </nav>
+
+    <div class="cursor-pointer flex flex-row gap-3 items-center min-h-[64px] -mx-6 -my-3 px-6 py-3 hover:bg-base-100 dark:hover:bg-base-800"
+         x-on:click="if (!$event.target.closest('a')) { openUserLinks = !openUserLinks }"
+         x-bind:class="{'bg-base-100 dark:bg-base-800': openUserLinks}">
+        
+    <div class="bg-base-200 bg-cover bg-no-repeat bg-center font-semibold flex items-center justify-center relative select-none text-important dark:bg-base-700 after:absolute after:inset-0 after:inset-ring after:inset-ring-base-800/10 dark:after:inset-ring-base-200/10
+                
+                    h-[38px] min-w-[38px] w-[38px]
+                
+                rounded-default after:rounded-default"
+         >
+        
+            K
+        
+
+        
+    </div>
+
+
+
+        <div class="flex flex-col select-none min-w-0">
+            <div class="font-semibold text-important tracking-tight truncate">
+                kent_local_preview
+            </div>
+
+            
+        </div>
+
+        <span class="material-symbols-outlined ml-auto select-none text-font-default-light dark:text-font-default-dark rtl:ml-0 rtl:mr-auto">
+            unfold_more
+        </span>
+    </div>
+</div>
+
+</nav>
+
+                
+
+                <div class="absolute bottom-0 cursor-col-resize flex group items-center justify-center end-[-3px] top-0 resize w-[7px]" x-on:mousedown="resizing = true">
+                    <div class="h-full w-[3px] transition-colors group-hover:bg-base-300 group-hover:dark:bg-base-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            
+        
+
+        <div id="main" class="bg-white flex flex-col grow min-w-0 dark:bg-base-900 ">
+            
+    <div class="bg-white border-b border-base-200 mb-4 px-4 z-40 dark:bg-base-900 dark:border-base-800 dark:text-font-default-dark ">
+        <div class="container flex items-center h-16 mx-auto py-4 ">
+            <div id="header-inner" class="flex items-center relative w-full">
+                <div class="flex items-center w-full">
+                    
+                    <form action="/i18n/setlang/" method="post" class="kent-language-switch" aria-label="Language / اللغة">
+                        <input type="hidden" name="csrfmiddlewaretoken" value="PHnSomAx8WzJKvemCXNikWD1hqKkkPLUVL8IxZ1KFeyZvApxCFoPbc3jf7fCxOY6">
+                        <input type="hidden" name="next" value="/admin/">
+                        <button type="submit" name="language" value="ar" lang="ar" aria-pressed="true">العربية</button>
+                        <button type="submit" name="language" value="en" lang="en" aria-pressed="false">English</button>
+                    </form>
+                    
+                        
+
+<div class="flex flex-row grow font-semibold items-center min-w-0 me-3">
+    
+        <span class="cursor-pointer flex flex-row items-center">
+            <span class="material-symbols-outlined rtl:-scale-x-100" x-on:click="sidebarToggle()">
+                dock_to_right
+            </span>
+        </span>
+
+        <span class="block bg-base-200 h-5 mx-3 w-px dark:bg-base-700"></span>
+    
+
+    
+        
+
+
+
+    
+
+    <h1 class="overflow-hidden leading-5 text-important flex items-center whitespace-nowrap xl:text-base">
+        <span class="align-middle inline-block leading-5 min-w-0 truncate tracking-tight">
+        إدارة الموقع
+        </span >
+
+
+        
+    </h1>
+</div>
+
+                        
+                            
+                            <div class="kent-header-tools">
+                                <span class="kent-theme-label"><span x-show="adminTheme !== 'dark'">الوضع الفاتح</span><span x-show="adminTheme === 'dark'">الوضع الداكن</span></span>
+                                <button type="button" class="kent-reading-toggle" aria-pressed="false">قراءة أوضح</button>
+                                <button type="button" class="kent-header-search" x-on:click="$dispatch('opencommand')">
+                                    <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                                    <span>ابحث في لوحة الإدارة</span>
+                                </button>
+                                <button type="button" class="kent-header-icon" title="فاتح / داكن"
+                                        x-on:click="adminTheme = (adminTheme === 'dark' || (adminTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'light' : 'dark'">
+                                    <span class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+                                    <span class="sr-only">فاتح / داكن</span>
+                                </button>
+                                <a class="kent-header-icon" href="/admin/leads/quoterequest/?status__exact=NEW"
+                                   title="طلبات جديدة">
+                                    <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+                                    <span class="kent-dot" aria-hidden="true"></span>
+                                    <span class="sr-only">طلبان جديدان</span>
+                                </a>
+                                <a class="kent-header-preview" href="/admin/" aria-current="page">إدارة</a>
+                                <a class="kent-header-preview" href="http://localhost:5173/ar">
+                                    <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+                                    عميل
+                                </a>
+                            </div>
+                        
+                        
+
+
+    <div class="flex flex-row gap-3 items-center ml-auto">
+        
+
+        
+
+
+
+
+        
+    </div>
+
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+            
+                
+            
+
+            <div class="@container px-4 pb-4 grow">
+                <div id="content" class="container mx-auto colM ">
+                    
+
+                    
+<div class="kent-dash kent-overview">
+    <nav class="kent-overview-crumb" aria-label="شريط التنقل">لوحة الإدارة &nbsp; / &nbsp; نظرة عامة</nav>
+    <header class="kent-page-head">
+        <div class="kent-page-title"><h1>نظرة عامة</h1><p>متابعة الطلبات والمخزون في مكان واحد</p></div>
+        <div class="kent-page-actions">
+            <form method="get" class="kent-period-form">
+                <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+                <label class="sr-only" for="overview-period">الفترة</label>
+                <select name="period" id="overview-period" onchange="this.form.requestSubmit()">
+                    <option value="month" selected>هذا الشهر</option>
+                    <option value="today" >اليوم</option>
+                    <option value="all" >كل الفترات</option>
+                </select>
+                <noscript><button type="submit">تطبيق</button></noscript>
+            </form>
+            <a class="kent-btn kent-btn-primary" href="/admin/catalog/deskset/add/"><span class="material-symbols-outlined" aria-hidden="true">add</span>إضافة طقم</a>
+        </div>
+    </header>
+    <h2 class="kent-overview-rule">ملخص البيانات<span></span></h2>
+    <section class="kent-stats" aria-label="نظرة عامة">
+        <a class="kent-card kent-stat" href="/admin/orders/order/"><span class="material-symbols-outlined kent-stat-icon" aria-hidden="true">shopping_bag</span><span class="kent-stat-label">طلبات الشراء</span><strong class="kent-stat-value">9</strong><small>إجمالي طلبات الشراء في الفترة المحددة</small></a><a class="kent-card kent-stat" href="/admin/orders/order/"><span class="material-symbols-outlined kent-stat-icon" aria-hidden="true">payments</span><span class="kent-stat-label">المبيعات</span><strong class="kent-stat-value">42,550 ج.م</strong><small>قيمة طلبات الشراء في الفترة المحددة</small></a><a class="kent-card kent-stat" href="/admin/leads/quoterequest/?status__exact=NEW"><span class="material-symbols-outlined kent-stat-icon" aria-hidden="true">chat_bubble</span><span class="kent-stat-label">طلبات تسعير جديدة</span><strong class="kent-stat-value">2</strong><small>بانتظار المراجعة والرد</small></a><a class="kent-card kent-stat" href="/admin/catalog/pricestock/?stock=low"><span class="material-symbols-outlined kent-stat-icon" aria-hidden="true">inventory_2</span><span class="kent-stat-label">منتجات تحتاج متابعة</span><strong class="kent-stat-value">8</strong><small>قطع تحتاج إلى إعادة توفر</small></a>
+    </section>
+    <div class="kent-overview-grid">
+        
+        <section class="kent-card kent-panel kent-overview-orders">
+            <div class="kent-overview-panel-head"><h2>أحدث الطلبات</h2><a class="kent-link" href="/admin/orders/order/">عرض الكل <span aria-hidden="true">←</span></a></div>
+            <form method="get" class="kent-order-search">
+                <input type="hidden" name="period" value="month">
+                <label class="sr-only" for="overview-order-search">بحث في الطلبات</label>
+                <input type="search" name="q" id="overview-order-search" value="" placeholder="بحث في الطلبات…">
+                <button type="submit" aria-label="بحث"><span class="material-symbols-outlined" aria-hidden="true">search</span></button>
+                <a href="/admin/orders/order/" class="kent-filter-link" aria-label="تصفية"><span class="material-symbols-outlined" aria-hidden="true">filter_alt</span></a>
+            </form>
+            <div class="kent-table-scroll"><table class="kent-table"><thead><tr><th>رقم الطلب</th><th>منتج</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody>
+                <tr><td class="kent-mono"><a href="/admin/orders/order/10/change/">KO-2026-000010</a></td><td>طقم ليندا ١٤ قطعة, حامل أقلام فيلورا<small class="kent-order-fulfillment">عميل تجريبي</small></td><td class="kent-mono">10,050 ج.م</td><td><span class="kent-badge kent-badge-new">في الانتظار</span><small class="kent-order-fulfillment">جديد</small></td></tr>
+                <tr><td class="kent-mono"><a href="/admin/orders/order/3/change/">KO-2026-000003</a></td><td>دسك باد فيلورا, لوحة اسم ليندا الذهبية<small class="kent-order-fulfillment">اختبار كنت</small></td><td class="kent-mono">2,800 ج.م</td><td><span class="kent-badge kent-badge-new">في الانتظار</span><small class="kent-order-fulfillment">جديد</small></td></tr>
+                <tr><td class="kent-mono"><a href="/admin/orders/order/2/change/">KO-2026-000002</a></td><td>دسك باد فيلورا, لوحة اسم ليندا الذهبية<small class="kent-order-fulfillment">اختبار كنت</small></td><td class="kent-mono">2,800 ج.م</td><td><span class="kent-badge kent-badge-new">في الانتظار</span><small class="kent-order-fulfillment">جديد</small></td></tr>
+                <tr><td class="kent-mono"><a href="/admin/orders/order/1/change/">KO-2026-000001</a></td><td>دسك باد فيلورا, لوحة اسم ليندا الذهبية<small class="kent-order-fulfillment">اختبار كنت</small></td><td class="kent-mono">2,800 ج.م</td><td><span class="kent-badge kent-badge-new">في الانتظار</span><small class="kent-order-fulfillment">جديد</small></td></tr>
+                <tr><td class="kent-mono"><a href="/admin/orders/order/11/change/">KO-2026-000011</a></td><td>طقم فيلورا الكامل, حامل أقلام فيلورا<small class="kent-order-fulfillment">أحمد فؤاد</small></td><td class="kent-mono">9,750 ج.م</td><td><span class="kent-badge kent-badge-done">مدفوع</span><small class="kent-order-fulfillment">تم الشحن</small></td></tr>
+                
+            </tbody></table></div>
+        </section>
+        
+        <section class="kent-card kent-panel kent-overview-attention">
+            <div class="kent-overview-panel-head"><h2>يحتاج متابعة</h2></div>
+            <ul><li><a href="/admin/leads/quoterequest/?status__exact=NEW"><span class="material-symbols-outlined" aria-hidden="true">chat_bubble</span><div><strong>طلبات تسعير جديدة</strong><small>بانتظار المراجعة والرد</small></div><span class="kent-badge kent-badge-new">2</span></a></li><li><a href="/admin/catalog/pricestock/?stock=low"><span class="material-symbols-outlined" aria-hidden="true">inventory_2</span><div><strong>مخزون منخفض</strong><small>قطع تحتاج إلى إعادة توفر</small></div><span class="kent-badge kent-badge-sent">8</span></a></li><li><a href="/admin/catalog/pricestock/?stock=low"><span class="material-symbols-outlined" aria-hidden="true">layers</span><div><strong>حامل اسم فيلورا مع قلم</strong><small>غير متوفر حاليًا في المخزون</small></div><span class="kent-badge kent-badge-out">نفد المخزون</span></a></li></ul>
+            <div class="kent-overview-stock"><a class="kent-btn kent-btn-outline" href="/admin/catalog/pricestock/?stock=low"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>مراجعة المخزون</a></div>
+        </section>
+    </div>
+    <div class="kent-overview-bottom">
+        <section class="kent-card kent-panel"><div class="kent-overview-panel-head"><h2>إجراءات سريعة</h2></div><div class="kent-overview-quick"><a href="/admin/catalog/piece/add/"><span class="material-symbols-outlined" aria-hidden="true">deployed_code</span><strong>إضافة قطعة</strong></a><a href="/admin/core/homesection/"><span class="material-symbols-outlined" aria-hidden="true">view_agenda</span><strong>تعديل الصفحة الرئيسية</strong></a><a href="/admin/catalog/finish/"><span class="material-symbols-outlined" aria-hidden="true">palette</span><strong>إدارة التشطيبات</strong></a></div></section>
+        <section class="kent-card kent-panel"><div class="kent-overview-panel-head"><h2>آخر تحديثات المتجر</h2></div><ul class="kent-overview-updates"><li class="kent-empty">لا توجد تحديثات بعد.</li></ul></section>
+    </div>
+    <details class="kent-card kent-overview-details"><summary>مهام للإكمال</summary><div class="kent-overview-task-list"><a href="/admin/catalog/pricestock/?stock=low"><strong>المخزون</strong><span>أطقم وقطع نفدت أو على وشك النفاد</span><b>8</b></a><a href="/admin/catalog/piece/?missing=images"><strong>صور المنتجات</strong><span>ارفع الصور النهائية للقطع الجديدة</span><b>0</b></a><a href="/admin/catalog/piece/?missing=measurements"><strong>مقاسات القطع</strong><span>سجّل مقاسات كل قطعة</span><b>8</b></a><a href="/admin/catalog/piece/?missing=english"><strong>ترجمة المحتوى</strong><span>كمّل ترجمة النصوص (EN)</span><b>0</b></a></div></details>
+</div>
+
+
+                    
+                </div>
+            </div>
+
+            
+        </div>
+    </div>
+
+
+        <div id="modal-overlay" class="backdrop-blur-xs bg-base-900/20 bottom-0 fixed left-0 mr-1 right-0 top-0 z-60 dark:bg-base-900/80"
+     x-cloak
+     x-transition.opacity.duration.25ms
+     x-transition:leave.duration.0ms
+     x-show="openModal || shortcutsOpen || filterModalOpen || openCommandResults"
+     x-on:keydown.escape.window="openModal = shortcutsOpen = filterModalOpen = openCommandResults = false">
+</div>
+
+<div class="flex flex-col fixed inset-0 p-4 lg:p-32 z-[1000]"
+     x-cloak
+     x-show="openModal"
+     x-transition:enter
+     x-trap.noautofocus.noscroll="openModal"
+     x-on:keydown.escape.window="openModal = false">
+    <div id="modal-content" class="bg-white dark:bg-base-800 flex flex-col max-w-2xl min-h-0 mx-auto overflow-hidden rounded-default shadow-lg w-full" x-bind:class="modalContentClasses" x-on:click.outside="openModal = false"></div>
+</div>
+
+
+        
+
+
+    <div class="flex flex-col fixed inset-0 p-4 lg:p-32 z-[1000]" x-data="searchCommand()" x-show="openCommandResults" x-transition x-transition:leave.duration.0ms x-cloak x-on:opencommand.window="handleOpen()" x-on:keydown.window="handleShortcut($event)" x-trap.noautofocus.noscroll="openCommandResults">
+        <div class="bg-base-50 dark:bg-base-800 flex flex-col max-w-3xl min-h-0 mx-auto overflow-hidden rounded-default shadow-lg w-full" x-on:click.outside="handleOutsideClick()">
+            <div class="flex flex-row items-center px-4 w-full">
+                <button type="submit" id="command-submit" class="group flex items-center focus:outline-hidden">
+                    <span class="block material-symbols-outlined text-xl text-base-400 dark:text-base-500 group-[.htmx-request]:hidden">
+                        search
+                    </span>
+
+                    <span class="hidden material-symbols-outlined text-xl text-base-400 dark:text-base-500 group-[.htmx-request]:block animate-spin">
+                        progress_activity
+                    </span>
+                </button>
+
+                <input
+                    autocomplete="off"
+                    type="search"
+                    placeholder="اكتب للبحث"
+                    class="[&::-webkit-search-cancel-button]:hidden font-medium grow px-2 py-4 placeholder-text-subtle text-important focus:outline-hidden"
+                    name="s"
+                    id="search-input-command"
+                    x-ref="searchInputCommand"
+                    hx-indicator="#command-submit"
+                    x-on:keydown.escape.prevent="handleClear()"
+                    x-on:keydown.arrow-down.prevent="nextItem()"
+                    x-on:keydown.arrow-up.prevent="prevItem()"
+                    x-on:keydown.meta.enter.prevent="selectItem(false, true)"
+                    x-on:keydown.ctrl.enter.prevent="selectItem(false, true)"
+                    x-on:keydown.meta.k.prevent="handleOpen()"
+                    x-on:keydown.ctrl.k.prevent="handleOpen()"
+                    x-on:keydown.enter.prevent="if (!$event.metaKey && !$event.ctrlKey) selectItem(false, false)"
+                    hx-get="/admin/search/"
+                    hx-trigger="keyup changed delay:500ms"
+                    hx-select="#command-results-list"
+                    hx-select-oob="#command-results-note"
+                    hx-target="#command-results">
+
+                <span class="material-symbols-outlined text-icon-action" x-on:click="handleClear()">
+                    close
+                </span>
+            </div>
+
+            <div class="bg-white border border-b-0 border-base-200 flex flex-col grow -mx-px min-h-0 rounded-default dark:border-base-700 dark:bg-white/[.04]">
+                <div class="grow h-full overflow-y-auto scrollbar-default" x-on:htmx:after-swap="handleContentLoaded($event)">
+                    <div id="command-results"></div>
+
+                    
+                </div>
+
+                
+
+<div class="border-base-200 flex flex-row gap-3 h-[52px] min-h-[52px] items-center px-4 py-2.5 text-subtle text-xs dark:border-base-700" x-bind:class="{'border-t': items !== undefined && items.length > 0}">
+    <div class="flex flex-row gap-2 items-center">
+        <div>
+            تنقّل
+        </div>
+
+        <div class="flex flex-row gap-1 items-center">
+            <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            arrow_downward_alt
+        </span>
+    
+
+    
+</kbd>
+
+            <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            arrow_upward_alt
+        </span>
+    
+
+    
+</kbd>
+
+        </div>
+    </div>
+
+    <div class="flex flex-row gap-2 items-center">
+        <div>
+            اختيار
+        </div>
+
+        <div class="flex flex-row gap-1 items-center">
+            <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            keyboard_return
+        </span>
+    
+
+    
+</kbd>
+
+        </div>
+    </div>
+
+    <div class="flex flex-row gap-2 items-center">
+        <div>
+            تفريغ
+        </div>
+
+        <div class="flex flex-row gap-1 items-center">
+            <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            esc
+        </span>
+    
+</kbd>
+
+        </div>
+    </div>
+
+    <div id="command-results-note" class="ml-auto"></div>
+</div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+        
+
+
+    <div class="flex flex-col fixed inset-0 p-4 lg:p-32 z-[1000]" x-show="shortcutsOpen" x-transition x-transition:leave.duration.0ms x-cloak x-trap.noautofocus.noscroll="shortcutsOpen" x-on:keydown.escape.window="shortcutsOpen = false">
+        <div class="bg-white dark:bg-base-800 flex flex-col max-w-3xl min-h-0 mx-auto overflow-hidden rounded-default shadow-lg w-full" x-on:click.outside="shortcutsOpen = false">
+            <div class="border-b border-base-200 flex flex-col gap-2 px-4 py-3 dark:border-base-700">
+                <h1 class="font-semibold text-base text-important tracking-tight">
+                    الاختصارات المتاحة
+                </h1>
+            </div>
+
+            <div class="flex flex-col gap-4 p-4 overflow-y-auto scrollbar-default">
+                <div>
+                    <h2 class="font-semibold mb-2 text-important">
+                        اختصارات عامة
+                    </h2>
+
+                    <ul class="border border-base-200 rounded-default shadow-xs dark:border-base-700 *:border-b *:border-base-200 *:last:border-b-0 *:flex *:flex-row *:justify-between *:items-center *:gap-2 *:px-3 *:py-2 *:last:border-b-0 dark:*:border-base-700">
+                        <li>
+                            <span>فتح أداة الأوامر</span>
+
+                            <span>
+                                
+                                    <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            keyboard_control_key
+        </span>
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            k
+        </span>
+    
+</kbd>
+
+                                
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>فتح قائمة الاختصارات</span>
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            shift
+        </span>
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            ?
+        </span>
+    
+</kbd>
+
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>إظهار/إخفاء القائمة الجانبية</span>
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            [
+        </span>
+    
+</kbd>
+
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>تبديل الوضع الفاتح/الداكن</span>
+                            <span>
+                                
+                                    <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            keyboard_control_key
+        </span>
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            e
+        </span>
+    
+</kbd>
+
+                                
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="font-semibold mb-2 text-important">
+                        اختصارات القوائم
+                    </h2>
+
+                    <ul class="border border-base-200 rounded-default shadow-xs dark:border-base-700 *:border-b *:border-base-200 *:last:border-b-0 *:flex *:flex-row *:justify-between *:items-center *:gap-2 *:px-3 *:py-2 *:last:border-b-0 dark:*:border-base-700">
+                        <li>
+                            <span>إظهار/إخفاء الفلاتر</span>
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            f
+        </span>
+    
+</kbd>
+
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>إنشاء سجل جديد</span>
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            c
+        </span>
+    
+</kbd>
+
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="font-semibold mb-2 text-important">
+                        اختصارات أداة الأوامر
+                    </h2>
+
+                    <ul class="border border-base-200 rounded-default shadow-xs dark:border-base-700 *:border-b *:border-base-200 *:last:border-b-0 *:flex *:flex-row *:justify-between *:items-center *:gap-2 *:px-3 *:py-2 *:last:border-b-0 dark:*:border-base-700">
+                        <li>
+                            <span>
+                                تنقّل
+                            </span>
+
+                            <span class="flex flex-row items-center gap-2">
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            arrow_downward_alt
+        </span>
+    
+
+    
+</kbd>
+
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            arrow_upward_alt
+        </span>
+    
+
+    
+</kbd>
+
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>
+                                فتح المحدد
+                            </span>
+
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            keyboard_return
+        </span>
+    
+
+    
+</kbd>
+
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>
+                                فتح المحدد في تبويب جديد
+                            </span>
+
+                            <span>
+                                
+                                    <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+        <span class="material-symbols-outlined block leading-[18px] text-[14px]">
+            keyboard_control_keykeyboard_return
+        </span>
+    
+
+    
+</kbd>
+
+                                
+                            </span>
+                        </li>
+
+                        <li>
+                            <span>
+                                تفريغ
+                            </span>
+
+                            <span>
+                                <kbd class="bg-base-50 border border-base-200 flex flex-row items-center font-sans h-[20px] min-w-[20px] justify-center text-xs text-subtle rounded-xs px-1 uppercase whitespace-nowrap dark:bg-white/[.04] dark:border-base-700">
+    
+
+    
+        <span class="block font-medium leading-[18px]">
+            esc
+        </span>
+    
+</kbd>
+
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    </body>
+</html>

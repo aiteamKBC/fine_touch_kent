@@ -1,0 +1,225 @@
+html:root {
+  --select-bg: #fffcf7;
+  --select-field: #fffcf7;
+  --select-fg: #2b241f;
+  --select-border: #b7a691;
+  --select-chosen: #eee6da;
+  --select-chosen-fg: #4a3528;
+  --select-shadow: 0 14px 32px rgb(57 40 26 / 15%);
+}
+html:root[data-theme='dark'] {
+  --select-bg: #28231e;
+  --select-field: #28231e;
+  --select-fg: #f4eee4;
+  --select-border: #8d7d6b;
+  --select-chosen: #433629;
+  --select-chosen-fg: #d8c3a5;
+  --select-shadow: 0 14px 32px rgb(0 0 0 / 28%);
+}
+.kent-select {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  vertical-align: middle;
+}
+/* Keep native values, FormData, form reset and constraint validation operational. */
+html:root select.kent-select-native {
+  position: absolute !important;
+  width: 1px !important;
+  min-width: 0 !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+html:root button.kent-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  height: auto;
+  background-image: none;
+  color: var(--select-fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: none;
+}
+button:where(.kent-select-trigger) {
+  /* The box itself has no weight of its own: a dropdown in a form (class “field”) takes the
+   * same corners, stroke and background as the text fields beside it; a dropdown on its own
+   * keeps this look. */
+  padding: 12px 18px;
+  border: 1.5px solid var(--select-border);
+  border-radius: 12px;
+  background-color: var(--select-field);
+}
+.kent-select-trigger > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kent-select-trigger > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  transition: transform 160ms ease;
+}
+.kent-select-trigger[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+html:root .kent-select-trigger:focus-visible {
+  outline: 3px solid var(--select-chosen-fg);
+  outline-offset: 3px;
+}
+html:root .kent-select-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+html:root .kent-select-trigger[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+html:root .kent-select-panel {
+  position: fixed;
+  z-index: 1000;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--select-bg);
+  color: var(--select-fg);
+  border: 1px solid var(--select-border);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: var(--select-shadow);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  scrollbar-width: thin;
+  scrollbar-color: var(--select-border) transparent;
+}
+.kent-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 50px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.kent-select-option > span {
+  flex: 1;
+  min-width: 0;
+}
+.kent-select-option svg {
+  flex: none;
+}
+.kent-select-option svg.is-hidden {
+  visibility: hidden;
+}
+.kent-select-option.is-selected {
+  background: var(--select-chosen);
+  color: var(--select-chosen-fg);
+  font-weight: 500;
+}
+.kent-select-option.is-active {
+  outline: 1px solid var(--select-border);
+  outline-offset: -2px;
+}
+.kent-select-option.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.kent-select-error {
+  color: var(--danger);
+  font-size: 0.9375rem;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+html:root .sets-selects {
+  gap: 16px;
+}
+html:root .sets-select {
+  min-width: 220px;
+  background: none;
+}
+html:root .sets-select::after {
+  display: none;
+}
+html:root .sets-select > span.sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  clip-path: none;
+  overflow: visible;
+  white-space: normal;
+  display: block;
+  color: var(--fg-muted);
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+/* Action menus share the same surface, rhythm and selected-state treatment. */
+html:root .k-dropdown-panel {
+  background: var(--select-bg);
+  color: var(--select-fg);
+  border: 1px solid var(--select-border);
+  border-radius: 14px;
+  box-shadow: var(--select-shadow);
+  padding: 6px;
+  max-width: calc(100vw - 24px);
+}
+html:root .k-menu {
+  background: transparent;
+  padding: 0;
+}
+html:root .k-menu-item {
+  min-height: 48px;
+  padding: 12px 16px;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--select-fg);
+  border-radius: 9px;
+}
+html:root .k-menu-item:hover,
+html:root .k-menu-item:focus-visible,
+html:root .k-menu-item[aria-checked='true'],
+html:root .k-menu-item[aria-current='page'] {
+  background: var(--select-chosen);
+  color: var(--select-chosen-fg);
+}
+html:root .k-menu-item[role='radio'] {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+html.kent-large-reading:root .kent-select-trigger,
+html.kent-large-reading:root .kent-select-panel {
+  font-size: 1.25rem;
+}
+@media (max-width: 639px) {
+  html:root .sets-select {
+    min-width: 0;
+    width: 100%;
+  }
+  html:root .sets-selects {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kent-select-trigger > svg {
+    transition: none;
+  }
+}

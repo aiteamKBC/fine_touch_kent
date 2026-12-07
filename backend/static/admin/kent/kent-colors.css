@@ -1,0 +1,62 @@
+/* Final colour-only integration with Unfold. Loaded only by admin/base_site.html.
+ * Do not put layout or typography here: existing page geometry is preserved. */
+html:root #main > .kent-topbar {
+  background: var(--admin-background);
+  color: var(--admin-text);
+  border-color: var(--admin-border-subtle);
+}
+html:root .kent-topbar :is(.kent-topbar-nav a, .kent-header-icon, .kent-header-search, .kent-language-switch button) { color: var(--admin-text); }
+html:root .kent-topbar-brand { border-color: var(--admin-border-subtle); }
+html:root .kent-topbar-nav a::after { background: var(--admin-decoration); }
+html:root .kent-topbar :is(.kent-header-icon,.kent-header-search):hover { background: var(--admin-surface-secondary); }
+html:root .kent-topbar .kent-language-switch button + button::before { color: var(--admin-text-muted); }
+html:root .kent-topbar .kent-language-switch button[aria-pressed='true'] { background: var(--admin-selection-background); color: var(--admin-selection-text); }
+html:root .kent-topbar .kent-header-preview,
+html:root .kent-btn-outline { background: var(--admin-surface); color: var(--admin-text); border-color: var(--admin-control-border); }
+html:root .kent-topbar .kent-header-preview:hover { background: var(--admin-surface-secondary); }
+html:root .kent-topbar-brand .kent-logo-dark { display: none; }
+html:root.dark .kent-topbar-brand .kent-logo-light { display: none; }
+html:root.dark .kent-topbar-brand .kent-logo-dark { display: block; }
+html:root .kent-notify-count, html:root .kent-notify-panel a b,
+html:root .kent-notify-panel a.is-zero b { background: var(--admin-selection-background); color: var(--admin-selection-text); }
+html:root #nav-sidebar-apps a:hover,
+html:root #nav-sidebar-apps a:hover .material-symbols-outlined { color: var(--admin-sidebar-hover-text) !important; }
+html:root #nav-sidebar-apps a.active,
+html:root #nav-sidebar-apps a.active .material-symbols-outlined { color: var(--admin-sidebar-active-text) !important; }
+html:root #nav-sidebar-apps a.active:hover { background: var(--admin-sidebar-active-background) !important; }
+html:root #nav-sidebar-apps .sidebar-badge { background: var(--admin-sidebar-active-background); color: var(--admin-sidebar-active-text); }
+html:root :focus-visible, html:root .kent-topbar :focus-visible { outline-color: var(--admin-focus) !important; }
+html:root #nav-sidebar :focus-visible { outline-color: var(--admin-sidebar-focus) !important; }
+html:root .kent-badge-new, html:root .kent-badge-low, html:root .kent-badge-sent,
+html:root .kent-overview :is(.kent-badge-new,.kent-badge-low,.kent-badge-sent) { background: var(--admin-warning-background); color: var(--admin-warning-text); }
+html:root .kent-badge-done, html:root .kent-overview .kent-badge-done { background: var(--admin-success-background); color: var(--admin-success-text); }
+html:root .kent-badge-out, html:root.dark .kent-badge-out { background: var(--admin-error-background); color: var(--admin-error-text); }
+html:root .kent-badge-muted { background: var(--admin-surface-secondary); color: var(--admin-text-muted); }
+html:root .kent-table th, html:root #result_list thead th { color: var(--admin-text); }
+html:root .kent-overview-quick a { border-color: var(--admin-control-border); }
+/* Unfold surfaces include command dialogs, filter drawers and portal popovers. */
+html:root .bg-white { background-color: var(--admin-surface); }
+html:root .bg-base-50 { background-color: var(--admin-surface); }
+html:root .bg-base-100 { background-color: var(--admin-surface-secondary); }
+html:root.dark .dark\:bg-base-800 { background-color: var(--admin-surface); }
+html:root.dark .dark\:bg-base-900 { background-color: var(--admin-background); }
+html:root :is(.border-base-200,.border-base-300) { border-color: var(--admin-border-subtle); }
+html:root.dark :is(.dark\:border-base-700,.dark\:border-base-800) { border-color: var(--admin-border-subtle); }
+html:root #result_list tr.selected { background: var(--admin-selection-background); color: var(--admin-selection-text); }
+html:root :is(.select2-dropdown,.select2-selection,.calendar,.clockbox,.selector-available,.selector-chosen) { background: var(--admin-control-background); color: var(--admin-text); border-color: var(--admin-control-border); }
+html:root .select2-container--admin-autocomplete .select2-selection__rendered { color: var(--admin-text); }
+html:root .select2-container--admin-autocomplete .select2-results__option--highlighted[aria-selected],
+html:root .select2-results__option[aria-selected='true'] { background: var(--admin-selection-background); color: var(--admin-selection-text); }
+html:root .select2-search__field { background: var(--admin-control-background); color: var(--admin-text); border-color: var(--admin-control-border); }
+html:root #main :is(button,input[type='submit'],a)[class~='bg-primary-600']:hover,
+html:root .kent-btn-primary:hover { background: var(--admin-primary-hover); color: var(--admin-on-primary); border-color: var(--admin-primary-hover); }
+html:root :is(button,input,select,textarea):disabled { background: var(--admin-surface-secondary); color: var(--admin-text-muted); opacity: 1; }
+html:root :is(input[type='checkbox'],input[type='radio']) { accent-color: var(--admin-primary); }
+html:root option { background: var(--admin-control-background); color: var(--admin-text); }
+html:root ::selection { background: var(--admin-selection-background); color: var(--admin-selection-text); }
+/* Existing status messages and list-display badges keep their original meaning. */
+html:root .bg-green-100 { background: var(--admin-success-background); color: var(--admin-success-text); }
+html:root :is(.bg-orange-100,.bg-yellow-100) { background: var(--admin-warning-background); color: var(--admin-warning-text); }
+html:root .bg-red-100 { background: var(--admin-error-background); color: var(--admin-error-text); }
+html:root .errorlist { color: var(--admin-error-text); }
+html:root #nav-sidebar-apps .sidebar-badge { background: var(--admin-sidebar-active-background); color: var(--admin-sidebar-active-text); }

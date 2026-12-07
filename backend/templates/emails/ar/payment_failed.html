@@ -1,0 +1,10 @@
+{% extends "emails/base.html" %}
+{% block title %}لم تكتمل عملية الدفع{% endblock %}
+{% block content %}
+{% include "emails/_heading.html" with heading="لم تكتمل عملية الدفع" %}
+<p style="margin:0 0 16px;">حضرة {{ order.name }}،</p>
+<p style="margin:0 0 16px;">لم تكتمل عملية الدفع الإلكتروني لطلبكم رقم <strong style="white-space:nowrap;">{{ order.reference }}</strong>، ولم يتم خصم أي مبلغ. يمكنكم إعادة المحاولة من الرابط التالي.</p>
+<p style="margin:0 0 24px;"><a href="{{ retry_url }}" style="display:inline-block;padding:12px 24px;background:#1A1714;color:#F6F2EC;text-decoration:none;border-radius:2px;">إعادة محاولة الدفع</a></p>
+{% include "emails/_order_items.html" %}
+{% if site.whatsapp %}<p style="margin:0;">للمساعدة: <a href="https://wa.me/{{ site.whatsapp }}?text={{ order.reference|urlencode }}" style="color:#9C7A35;">واتساب</a></p>{% endif %}
+{% endblock %}

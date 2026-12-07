@@ -1,0 +1,2456 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kent-fine-touch\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: apps/assistant/apps.py:9
+msgid "Ask Kent assistant"
+msgstr ""
+
+#: apps/catalog/admin.py:113 apps/catalog/admin.py:699
+msgid "pieces"
+msgstr "القطع"
+
+#: apps/catalog/admin.py:117
+msgid "products"
+msgstr "المنتجات"
+
+#: apps/catalog/admin.py:160
+msgid "Images"
+msgstr "الصور"
+
+#: apps/catalog/admin.py:167 apps/core/admin.py:396
+msgid "preview"
+msgstr "معاينة"
+
+#: apps/catalog/admin.py:180
+msgid "Finishes & images"
+msgstr "التشطيبات والصور"
+
+#: apps/catalog/admin.py:189 apps/catalog/models.py:348
+msgid "Set components"
+msgstr "مكونات الطقم"
+
+#: apps/catalog/admin.py:197 apps/core/models.py:449
+msgid "Photo"
+msgstr "الصورة"
+
+#: apps/catalog/admin.py:207
+msgid "Edit piece"
+msgstr "تعديل القطعة"
+
+#: apps/catalog/admin.py:210 apps/orders/models.py:209
+msgid "unit price"
+msgstr "سعر القطعة"
+
+#: apps/catalog/admin.py:214
+msgid "measurements"
+msgstr "المقاسات"
+
+#: apps/catalog/admin.py:230
+msgid "The default finish must be one of the product's finishes."
+msgstr "التشطيب الافتراضي لازم يكون من تشطيبات المنتج."
+
+#: apps/catalog/admin.py:236
+msgid "copy review"
+msgstr "مراجعة النصوص"
+
+#: apps/catalog/admin.py:240
+msgid "Needs copy review"
+msgstr "يحتاج مراجعة النصوص"
+
+#: apps/catalog/admin.py:240
+msgid "Reviewed"
+msgstr "تمت المراجعة"
+
+#: apps/catalog/admin.py:253
+msgid "missing"
+msgstr "بيانات ناقصة"
+
+#: apps/catalog/admin.py:258
+msgid "Photos"
+msgstr "الصور"
+
+#: apps/catalog/admin.py:260
+msgid "English translation"
+msgstr "الترجمة الإنجليزية"
+
+#: apps/catalog/admin.py:270
+msgid "publish status"
+msgstr "حالة النشر"
+
+#: apps/catalog/admin.py:286
+msgid "Price on request"
+msgstr "السعر عند الطلب"
+
+#: apps/catalog/admin.py:287 apps/core/dashboard.py:119
+#: templates/orders/demo_payment.html:46
+msgid "EGP"
+msgstr "ج.م"
+
+#: apps/catalog/admin.py:288
+msgid "hidden"
+msgstr "مخفي"
+
+#: apps/catalog/admin.py:317 apps/catalog/admin.py:339
+msgid "Made to order"
+msgstr "حسب الطلب"
+
+#: apps/catalog/admin.py:320 apps/catalog/admin.py:338
+#: apps/catalog/test_admin_catalog.py:199
+msgid "Out of stock"
+msgstr "نفد المخزون"
+
+#: apps/catalog/admin.py:325 apps/catalog/admin.py:336
+msgid "In stock"
+msgstr "متوفر"
+
+#: apps/catalog/admin.py:331 apps/catalog/admin.py:427
+#: apps/catalog/admin.py:713
+msgid "stock"
+msgstr "المخزون"
+
+#: apps/catalog/admin.py:337
+msgid "Needs restocking (%(n)s or fewer)"
+msgstr "يحتاج إعادة تزويد (%(n)s أو أقل)"
+
+#: apps/catalog/admin.py:353 apps/catalog/admin.py:866
+msgid "type"
+msgstr "النوع"
+
+#: apps/catalog/admin.py:357 apps/catalog/models.py:298
+#: apps/catalog/test_admin_catalog.py:172
+msgid "Sets"
+msgstr "الأطقم"
+
+#: apps/catalog/admin.py:357 apps/catalog/models.py:316
+#: config/settings/base.py:295
+msgid "Pieces"
+msgstr "القطع"
+
+#: apps/catalog/admin.py:412 apps/catalog/models.py:28
+#: apps/catalog/models.py:65
+msgid "name"
+msgstr "الاسم"
+
+#: apps/catalog/admin.py:414 apps/catalog/models.py:35
+#: apps/catalog/models.py:210
+msgid "featured"
+msgstr "مميز"
+
+#: apps/catalog/admin.py:419 apps/catalog/models.py:145
+#: apps/leads/models.py:102
+msgid "collection"
+msgstr "المجموعة"
+
+#: apps/catalog/admin.py:423
+msgid "price"
+msgstr "السعر"
+
+#: apps/catalog/admin.py:432
+msgid "visibility"
+msgstr "الظهور"
+
+#: apps/catalog/admin.py:437 apps/catalog/admin.py:274
+#: apps/catalog/admin.py:434
+msgid "Published"
+msgstr "منشور"
+
+#: apps/catalog/admin.py:437 apps/catalog/admin.py:274
+#: apps/catalog/admin.py:434
+msgid "Draft"
+msgstr "مسودة"
+
+#: apps/catalog/admin.py:439 apps/catalog/admin.py:870
+msgid "action"
+msgstr "إجراء"
+
+#: apps/catalog/admin.py:448 apps/catalog/admin.py:876
+#: apps/core/dashboard.py:236
+msgid "Edit"
+msgstr "تعديل"
+
+#: apps/catalog/admin.py:451
+msgid "copy"
+msgstr "النصوص"
+
+#: apps/catalog/admin.py:453 apps/catalog/admin.py:451
+msgid "Review"
+msgstr "مراجعة"
+
+#: apps/catalog/admin.py:457
+msgid "Save as draft"
+msgstr "حفظ كمسودة"
+
+#: apps/catalog/admin.py:462
+msgid "Saved as a draft: it is hidden from the site."
+msgstr "اتحفظ كمسودة: مش ظاهر على الموقع."
+
+#: apps/catalog/admin.py:464
+msgid "Publish / hide"
+msgstr "نشر / إخفاء"
+
+#: apps/catalog/admin.py:473
+msgid "“%(name)s” is now published."
+msgstr "«%(name)s» اتنشر."
+
+#: apps/catalog/admin.py:475
+msgid "“%(name)s” is now a draft."
+msgstr "«%(name)s» بقى مسودة."
+
+#: apps/catalog/admin.py:480
+#: unfold/templates/admin/change_form_object_tools.html:12
+msgid "View on site"
+msgstr "عرض على الموقع"
+
+#: apps/catalog/admin.py:571
+msgid "Pricing & Toggles"
+msgstr "السعر والخيارات"
+
+#: apps/catalog/admin.py:632 apps/catalog/admin.py:751
+msgid "Basic data"
+msgstr "البيانات الأساسية"
+
+#: apps/catalog/admin.py:643 apps/catalog/admin.py:703
+msgid "Set summary"
+msgstr "ملخص الطقم"
+
+#: apps/catalog/admin.py:645
+msgid "Price & visibility"
+msgstr "السعر والظهور"
+
+#: apps/catalog/admin.py:656 apps/catalog/models.py:91
+#: config/settings/base.py:415
+msgid "Finishes"
+msgstr "التشطيبات"
+
+#: apps/catalog/admin.py:657 apps/catalog/admin.py:784
+msgid "Translation"
+msgstr "الترجمة"
+
+#: apps/catalog/admin.py:659 apps/catalog/admin.py:785
+msgid "Search engines"
+msgstr "محركات البحث"
+
+#: apps/catalog/admin.py:706
+msgid "Save the set to see its summary."
+msgstr "احفظ الطقم علشان يظهر ملخصه."
+
+#: apps/catalog/admin.py:709
+msgid "Total pieces"
+msgstr "إجمالي القطع"
+
+#: apps/catalog/admin.py:710 apps/catalog/models.py:45
+msgid "Collection"
+msgstr "المجموعة"
+
+#: apps/catalog/admin.py:712
+msgid "Set price"
+msgstr "سعر الطقم"
+
+#: apps/catalog/admin.py:762 apps/catalog/admin.py:259
+msgid "Measurements"
+msgstr "المقاسات"
+
+#: apps/catalog/admin.py:765
+msgid "Measurements of the piece itself."
+msgstr "مقاسات القطعة نفسها."
+
+#: apps/catalog/admin.py:769
+msgid "Price & controls"
+msgstr "السعر والتحكم"
+
+#: apps/catalog/admin.py:778 apps/catalog/admin.py:795
+msgid "Used in sets"
+msgstr "مستخدمة في الأطقم"
+
+#: apps/catalog/admin.py:779 apps/catalog/admin.py:711
+#: apps/catalog/models.py:90
+msgid "Finish"
+msgstr "التشطيب"
+
+#: apps/catalog/admin.py:781
+msgid "Visibility"
+msgstr "الظهور"
+
+#: apps/catalog/admin.py:806
+msgid "Not part of any set yet."
+msgstr "لسه مش ضمن أي طقم."
+
+#: apps/catalog/admin.py:822
+msgid "Changes to this piece apply to the sets that use it."
+msgstr "أي تعديل في القطعة دي بيسري على الأطقم اللي فيها."
+
+#: apps/catalog/admin.py:84 apps/catalog/admin.py:525
+#: apps/catalog/test_admin_catalog.py:175
+msgid "General"
+msgstr "البيانات الأساسية"
+
+#: apps/catalog/admin.py:868 apps/catalog/models.py:297
+msgid "Set"
+msgstr "طقم"
+
+#: apps/catalog/admin.py:868 apps/catalog/models.py:315
+msgid "Piece"
+msgstr "قطعة"
+
+#: apps/catalog/admin.py:90 apps/catalog/admin.py:541 apps/core/admin.py:63
+msgid "Arabic"
+msgstr "العربية"
+
+#: apps/catalog/admin.py:91 apps/catalog/admin.py:556 apps/core/admin.py:75
+msgid "English"
+msgstr "الإنجليزية"
+
+#: apps/catalog/admin.py:93 apps/catalog/admin.py:578 apps/core/admin.py:232
+msgid "SEO"
+msgstr "تحسين محركات البحث"
+
+#: apps/catalog/apps.py:9 config/settings/base.py:291
+msgid "Catalog"
+msgstr "الكتالوج"
+
+#: apps/catalog/models.py:10
+msgid "Use a 6-digit hex colour, e.g. #8A5A36."
+msgstr "استخدم لون hex من 6 خانات، مثلًا ‎#8A5A36."
+
+#: apps/catalog/models.py:101
+msgid "Rectangular"
+msgstr "مستطيل"
+
+#: apps/catalog/models.py:102
+msgid "Square"
+msgstr "مربع"
+
+#: apps/catalog/models.py:103
+msgid "Round"
+msgstr "دائري"
+
+#: apps/catalog/models.py:104
+msgid "Oval"
+msgstr "بيضاوي"
+
+#: apps/catalog/models.py:121
+msgid "product code"
+msgstr "كود المنتج"
+
+#: apps/catalog/models.py:121
+msgid "Internal SKU."
+msgstr "كود داخلي (SKU)."
+
+#: apps/catalog/models.py:125
+msgid "card subtitle"
+msgstr "سطر الكارت"
+
+#: apps/catalog/models.py:128
+msgid ""
+"Short line under the collection name on set cards, e.g. “14-piece set”."
+msgstr "سطر قصير تحت اسم المجموعة في كروت الأطقم، مثلًا «طقم ١٤ قطعة»."
+
+#: apps/catalog/models.py:131
+msgid "card title (Latin)"
+msgstr "عنوان البطاقة (لاتيني)"
+
+#: apps/catalog/models.py:134
+msgid ""
+"Title on set cards, e.g. “Leyenda 14”. Empty = the collection's Latin name."
+msgstr ""
+"العنوان الظاهر على بطاقة الطقم، مثل «Leyenda 14». فارغ = الاسم اللاتيني "
+"للمجموعة."
+
+#: apps/catalog/models.py:137
+msgid "card photo"
+msgstr "صورة البطاقة"
+
+#: apps/catalog/models.py:140
+msgid ""
+"Styled photo for set cards (about 3:2). Empty = the product's main photo."
+msgstr ""
+"صورة مُنسّقة لبطاقة الطقم (نسبة 3:2 تقريبًا). فارغ = الصورة الرئيسية للمنتج."
+
+#: apps/catalog/models.py:142
+msgid "short description"
+msgstr "وصف مختصر"
+
+#: apps/catalog/models.py:143
+msgid "description"
+msgstr "الوصف"
+
+#: apps/catalog/models.py:151
+msgid "product type"
+msgstr "نوع المنتج"
+
+#: apps/catalog/models.py:153
+msgid "materials"
+msgstr "الخامات"
+
+#: apps/catalog/models.py:155
+msgid "dimensions"
+msgstr "الأبعاد"
+
+#: apps/catalog/models.py:157
+msgid "Free text. Leave empty to build it from the measurements below."
+msgstr "نص حر. سيبه فاضي علشان يتكوّن من المقاسات اللي تحت."
+
+#: apps/catalog/models.py:160
+msgid "shape"
+msgstr "الشكل"
+
+#: apps/catalog/models.py:161
+msgid "length (cm)"
+msgstr "الطول (سم)"
+
+#: apps/catalog/models.py:162
+msgid "width (cm)"
+msgstr "العرض (سم)"
+
+#: apps/catalog/models.py:163
+msgid "height (cm)"
+msgstr "الارتفاع (سم)"
+
+#: apps/catalog/models.py:164
+msgid "diameter (cm)"
+msgstr "القطر (سم)"
+
+#: apps/catalog/models.py:165
+msgid "care"
+msgstr "العناية"
+
+#: apps/catalog/models.py:167
+msgid "finishes"
+msgstr "التشطيبات"
+
+#: apps/catalog/models.py:175
+msgid "default finish"
+msgstr "التشطيب الافتراضي"
+
+#: apps/catalog/models.py:180
+msgid "price (EGP)"
+msgstr "السعر (ج.م)"
+
+#: apps/catalog/models.py:182
+msgid "show price"
+msgstr "إظهار السعر"
+
+#: apps/catalog/models.py:184
+msgid "purchasable"
+msgstr "متاح للشراء"
+
+#: apps/catalog/models.py:186
+msgid "Direct purchase in Egypt. Requires “show price” and a price."
+msgstr "شراء مباشر داخل مصر. محتاج «إظهار السعر» وسعر محدد."
+
+#: apps/catalog/models.py:188
+msgid "personalizable"
+msgstr "قابل للتخصيص"
+
+#: apps/catalog/models.py:192
+msgid "track stock"
+msgstr "تتبع المخزون"
+
+#: apps/catalog/models.py:194
+msgid "Off = made to order: always available."
+msgstr "غير مفعّل = حسب الطلب: متاح دائمًا."
+
+#: apps/catalog/models.py:196
+msgid "in stock"
+msgstr "الكمية المتوفرة"
+
+#: apps/catalog/models.py:197
+msgid "full set"
+msgstr "طقم كامل"
+
+#: apps/catalog/models.py:198
+msgid "piece count"
+msgstr "عدد القطع"
+
+#: apps/catalog/models.py:203
+msgid "related products"
+msgstr "منتجات مرتبطة"
+
+#: apps/catalog/models.py:204
+msgid "“Completes the set”. Empty = other pieces of the same collection."
+msgstr "«يكمّل الطقم». فاضي = باقي قطع نفس المجموعة."
+
+#: apps/catalog/models.py:214 apps/leads/models.py:57 apps/leads/models.py:191
+msgid "internal notes"
+msgstr "ملاحظات داخلية"
+
+#: apps/catalog/models.py:220 templates/admin/index.html:52
+msgid "Product"
+msgstr "منتج"
+
+#: apps/catalog/models.py:221
+msgid "Products"
+msgstr "المنتجات"
+
+#: apps/catalog/models.py:238
+msgid "A purchasable product needs “show price” turned on and a price set."
+msgstr "المنتج المتاح للشراء محتاج تفعيل «إظهار السعر» وتحديد سعر."
+
+#: apps/catalog/models.py:244
+msgid "Price must be greater than zero."
+msgstr "السعر لازم يكون أكبر من صفر."
+
+#: apps/catalog/models.py:267
+msgid "cm"
+msgstr "سم"
+
+#: apps/catalog/models.py:27 apps/catalog/models.py:64
+#: apps/catalog/models.py:80
+msgid "slug"
+msgstr "الرابط المختصر"
+
+#: apps/catalog/models.py:29
+msgid "descriptor"
+msgstr "الوصف المختصر"
+
+#: apps/catalog/models.py:30
+msgid "story"
+msgstr "الحكاية"
+
+#: apps/catalog/models.py:306
+msgid "Price & stock"
+msgstr "السعر والمخزون"
+
+#: apps/catalog/models.py:307 apps/core/admin.py:170
+#: config/settings/base.py:305
+msgid "Prices & stock"
+msgstr "الأسعار والمخزون"
+
+#: apps/catalog/models.py:31
+msgid "hero image"
+msgstr "الصورة الرئيسية"
+
+#: apps/catalog/models.py:32
+msgid "cover image"
+msgstr "صورة الغلاف"
+
+#: apps/catalog/models.py:323
+msgid "set"
+msgstr "الطقم"
+
+#: apps/catalog/models.py:33 apps/catalog/models.py:66
+#: apps/catalog/models.py:86
+msgid "order"
+msgstr "الترتيب"
+
+#: apps/catalog/models.py:330
+msgid "piece"
+msgstr "القطعة"
+
+#: apps/catalog/models.py:338 apps/catalog/models.py:371
+#: apps/leads/models.py:110
+msgid "finish"
+msgstr "التشطيب"
+
+#: apps/catalog/models.py:341
+msgid "quantity in set"
+msgstr "الكمية في الطقم"
+
+#: apps/catalog/models.py:347
+msgid "Set component"
+msgstr "مكوّن الطقم"
+
+#: apps/catalog/models.py:35
+msgid "Lead card on Home (e.g. Leyenda)."
+msgstr "الكارت الرئيسي في الصفحة الرئيسية (مثل ليندا)."
+
+#: apps/catalog/models.py:356
+msgid "A set cannot contain itself."
+msgstr "الطقم مينفعش يحتوي نفسه."
+
+#: apps/catalog/models.py:358
+msgid "Choose a single piece, not a set."
+msgstr "اختار قطعة منفردة، مش طقم."
+
+#: apps/catalog/models.py:363 apps/leads/models.py:94
+#: apps/orders/models.py:198
+msgid "product"
+msgstr "المنتج"
+
+#: apps/catalog/models.py:37 apps/catalog/models.py:208
+#: apps/orders/models.py:32
+msgid "active"
+msgstr "نشط"
+
+#: apps/catalog/models.py:372
+msgid "Empty = applies to all finishes."
+msgstr "فاضي = لكل التشطيبات."
+
+#: apps/catalog/models.py:374 apps/core/models.py:294
+msgid "image"
+msgstr "الصورة"
+
+#: apps/catalog/models.py:375 apps/core/models.py:295
+msgid "alt text"
+msgstr "النص البديل"
+
+#: apps/catalog/models.py:377
+msgid "primary"
+msgstr "أساسية"
+
+#: apps/catalog/models.py:38 apps/catalog/models.py:211
+#: apps/core/models.py:253
+msgid "SEO title"
+msgstr "عنوان SEO"
+
+#: apps/catalog/models.py:381
+msgid "Product image"
+msgstr "صورة منتج"
+
+#: apps/catalog/models.py:382
+msgid "Product images"
+msgstr "صور المنتجات"
+
+#: apps/catalog/models.py:39 apps/catalog/models.py:212
+#: apps/core/models.py:254
+msgid "SEO description"
+msgstr "وصف SEO"
+
+#: apps/catalog/models.py:46 config/settings/base.py:413
+msgid "Collections"
+msgstr "المجموعات"
+
+#: apps/catalog/models.py:70
+msgid "Product type"
+msgstr "نوع المنتج"
+
+#: apps/catalog/models.py:71 config/settings/base.py:417
+msgid "Product types"
+msgstr "أنواع المنتجات"
+
+#: apps/catalog/models.py:82
+msgid "swatch colour"
+msgstr "لون العيّنة"
+
+#: apps/catalog/models.py:84
+msgid "swatch image"
+msgstr "صورة العيّنة"
+
+#: apps/catalog/models.py:84
+msgid "Optional texture."
+msgstr "ملمس اختياري."
+
+#: apps/catalog/test_admin_catalog.py:173 config/settings/base.py:287
+#: templates/admin/index.html:3
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#: apps/catalog/test_admin_catalog.py:176
+#: unfold/mixins/formfield_model_admin.py:75
+#: unfold/mixins/formfield_model_admin.py:56
+msgid "Select value"
+msgstr "اختر"
+
+#: apps/core/admin.py:119
+msgid "role"
+msgstr "الدور"
+
+#: apps/core/admin.py:122
+msgid "Superuser"
+msgstr "مدير عام"
+
+#: apps/core/admin.py:141
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:35
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:39
+msgid "Heading"
+msgstr "عنوان"
+
+#: apps/core/admin.py:145
+msgid "Set grid"
+msgstr "شبكة الأطقم"
+
+#: apps/core/admin.py:149
+msgid "Corporate banner"
+msgstr "شريط الجهات"
+
+#: apps/core/admin.py:161
+msgid "Order of the sets"
+msgstr "ترتيب الأطقم"
+
+#: apps/core/admin.py:165
+msgid "Drag the sets into place in"
+msgstr "اسحب الأطقم لترتيبها في"
+
+#: apps/core/admin.py:167
+msgid "Catalog → Sets"
+msgstr "الكتالوج ← الأطقم"
+
+#: apps/core/admin.py:168
+msgid "Prices, purchase and stock are in"
+msgstr "الأسعار والشراء والمخزون في"
+
+#: apps/core/admin.py:178
+msgid "Company"
+msgstr "الشركة"
+
+#: apps/core/admin.py:190 apps/core/models.py:204
+msgid "Contact"
+msgstr "التواصل"
+
+#: apps/core/admin.py:207
+msgid "Social"
+msgstr "السوشيال ميديا"
+
+#: apps/core/admin.py:211
+msgid "Shipping & pricing"
+msgstr "الشحن والتسعير"
+
+#: apps/core/admin.py:266 apps/leads/models.py:51 apps/leads/models.py:185
+msgid "status"
+msgstr "الحالة"
+
+#: apps/core/admin.py:268 apps/core/admin.py:266
+msgid "Uploaded"
+msgstr "مرفوعة"
+
+#: apps/core/admin.py:268 apps/core/admin.py:266
+msgid "Placeholder"
+msgstr "مؤقتة"
+
+#: apps/core/admin.py:295 apps/core/models.py:399 apps/core/models.py:400
+msgid "Catalogue"
+msgstr "الكتالوج"
+
+#: apps/core/admin.py:299
+msgid ""
+"Empty texts keep the approved design wording. The section sits on the home "
+"page after “Complete your desk”; its order can also be changed in Home "
+"sections."
+msgstr ""
+"النصوص الفارغة تُظهر صياغة التصميم المعتمد. يظهر القسم في الصفحة الرئيسية "
+"بعد «قطع تكمل مكتبكم»، ويمكن تغيير ترتيبه أيضًا من أقسام الصفحة الرئيسية."
+
+#: apps/core/admin.py:336
+msgid "Images & PDF"
+msgstr "الصور وملف PDF"
+
+#: apps/core/admin.py:358 apps/core/models.py:434 config/settings/base.py:459
+msgid "Catalogue pages"
+msgstr "صفحات الكتالوج"
+
+#: apps/core/admin.py:365
+msgid "Edit the catalogue pages"
+msgstr "تعديل صفحات الكتالوج"
+
+#: apps/core/admin.py:368 apps/core/admin.py:464
+msgid "View the catalogue on the site"
+msgstr "عرض الكتالوج على الموقع"
+
+#: apps/core/admin.py:371
+msgid "Current book photo"
+msgstr "صورة الكتاب الحالية"
+
+#: apps/core/admin.py:380
+msgid "Current cover"
+msgstr "الغلاف الحالي"
+
+#: apps/core/admin.py:383
+msgid "The Kent logo cover with the catalogue title."
+msgstr "غلاف بشعار كنت وعنوان الكتالوج."
+
+#: apps/core/admin.py:392
+msgid "Detail photos (up to 4 look best)"
+msgstr "صور التفاصيل (الأفضل حتى 4 صور)"
+
+#: apps/core/admin.py:418 apps/core/models.py:258
+msgid "Page"
+msgstr "صفحة"
+
+#: apps/core/admin.py:421
+msgid "Photos & link"
+msgstr "الصور والرابط"
+
+#: apps/core/admin.py:439
+msgid "Current main photo"
+msgstr "الصورة الرئيسية الحالية"
+
+#: apps/core/admin.py:443 apps/core/models.py:456
+msgid "Detail photos"
+msgstr "صور التفاصيل"
+
+#: apps/core/admin.py:448
+msgid "Add pages from the current sets"
+msgstr "إضافة صفحات من الأطقم الحالية"
+
+#: apps/core/admin.py:457
+msgid "%(count)s pages were added from the sets. Review the names and photos."
+msgstr "تمت إضافة %(count)s صفحة من الأطقم. راجِع الأسماء والصور."
+
+#: apps/core/admin.py:461
+msgid "Every published set already has a catalogue page."
+msgstr "كل الأطقم المنشورة لها صفحة في الكتالوج بالفعل."
+
+#: apps/core/admin.py:54 apps/core/models.py:143
+msgid "Section"
+msgstr "القسم"
+
+#: apps/core/admin.py:57
+msgid ""
+"Empty fields keep the design defaults. Items replace the default links, "
+"service cards, categories, materials or FAQ for this section. Product "
+"selections override automatic featured products; product ordering follows "
+"the catalog."
+msgstr ""
+"اترك الحقول فارغة للاحتفاظ بالتصميم الافتراضي. عناصر القسم تستبدل روابط "
+"التنقل أو بانرات المؤسسات أو الخدمات أو التصنيفات أو الخامات أو الأسئلة "
+"الشائعة. اختيار منتجات يحدد ما يظهر في هذا القسم بدل الاختيار التلقائي، حسب "
+"ترتيب الكتالوج. لن تظهر المنتجات غير المنشورة."
+
+#: apps/core/admin.py:86
+msgid "Images & links"
+msgstr "الصور والروابط والمنتجات"
+
+#: apps/core/apps.py:12
+msgid "Core"
+msgstr "الموقع"
+
+#: apps/core/dashboard.py:174
+msgid "Stock"
+msgstr "المخزون"
+
+#: apps/core/dashboard.py:175
+msgid "Sets and pieces out of stock or about to run out"
+msgstr "أطقم وقطع نفدت أو على وشك النفاد"
+
+#: apps/core/dashboard.py:181
+msgid "Product photos"
+msgstr "صور المنتجات"
+
+#: apps/core/dashboard.py:182
+msgid "Upload the final photos for new pieces"
+msgstr "ارفع الصور النهائية للقطع الجديدة"
+
+#: apps/core/dashboard.py:188
+msgid "Piece measurements"
+msgstr "مقاسات القطع"
+
+#: apps/core/dashboard.py:189
+msgid "Enter the measurements of every piece"
+msgstr "سجّل مقاسات كل قطعة"
+
+#: apps/core/dashboard.py:195
+msgid "Content translation"
+msgstr "ترجمة المحتوى"
+
+#: apps/core/dashboard.py:196
+msgid "Finish translating the texts (EN)"
+msgstr "كمّل ترجمة النصوص (EN)"
+
+#: apps/core/dashboard.py:209 templates/admin/index.html:20
+msgid "Add a set"
+msgstr "إضافة طقم"
+
+#: apps/core/dashboard.py:210
+msgid "A complete desk set (several pieces)"
+msgstr "طقم مكتب كامل (أكثر من قطعة)"
+
+#: apps/core/dashboard.py:214 apps/core/dashboard.py:225
+#: unfold/templates/unfold/helpers/app_list_default.html:42
+msgid "Add"
+msgstr "إضافة"
+
+#: apps/core/dashboard.py:220
+msgid "Add a piece"
+msgstr "إضافة قطعة"
+
+#: apps/core/dashboard.py:221
+msgid "A new piece in the catalog"
+msgstr "قطعة جديدة في الكتالوج"
+
+#: apps/core/dashboard.py:231
+msgid "Edit the home page"
+msgstr "تعديل الصفحة الرئيسية"
+
+#: apps/core/dashboard.py:232
+msgid "Update the home photo and sections"
+msgstr "حدّث صورة وأقسام الصفحة الرئيسية"
+
+#: apps/core/dashboard.py:318 config/settings/base.py:326
+msgid "Purchase orders"
+msgstr "طلبات الشراء"
+
+#: apps/core/dashboard.py:322
+msgid "Orders in the selected period"
+msgstr "إجمالي طلبات الشراء في الفترة المحددة"
+
+#: apps/core/dashboard.py:325
+msgid "Sales"
+msgstr "المبيعات"
+
+#: apps/core/dashboard.py:329
+msgid "Order value in the selected period"
+msgstr "قيمة طلبات الشراء في الفترة المحددة"
+
+#: apps/core/dashboard.py:339 apps/core/dashboard.py:54
+#: apps/core/templatetags/kent_admin.py:70
+msgid "New quote requests"
+msgstr "طلبات تسعير جديدة"
+
+#: apps/core/dashboard.py:343
+msgid "Awaiting review and reply"
+msgstr "بانتظار المراجعة والرد"
+
+#: apps/core/dashboard.py:354 apps/core/templatetags/kent_admin.py:91
+msgid "After-sales issues"
+msgstr "مشاكل ما بعد البيع"
+
+#: apps/core/dashboard.py:361
+msgid "Customers waiting for a reply"
+msgstr "عملاء في انتظار الرد"
+
+#: apps/core/dashboard.py:367 apps/core/templatetags/kent_admin.py:81
+msgid "New customer messages"
+msgstr "رسائل عملاء جديدة"
+
+#: apps/core/dashboard.py:371
+msgid "From the contact form"
+msgstr "من نموذج التواصل"
+
+#: apps/core/dashboard.py:381
+msgid "Low stock"
+msgstr "مخزون منخفض"
+
+#: apps/core/dashboard.py:385
+msgid "Products that need restocking"
+msgstr "قطع تحتاج إلى إعادة توفر"
+
+#: apps/core/dashboard.py:388
+msgid "Products needing attention"
+msgstr "منتجات تحتاج متابعة"
+
+#: apps/core/dashboard.py:397
+msgid "Currently unavailable in stock"
+msgstr "غير متوفر حاليًا في المخزون"
+
+#: apps/core/dashboard.py:424
+msgid "Manage finishes"
+msgstr "إدارة التشطيبات"
+
+#: apps/core/dashboard.py:60
+msgid "Corporate requests"
+msgstr "طلبات الشركات"
+
+#: apps/core/dashboard.py:73
+msgid "Orders today"
+msgstr "طلبات شراء اليوم"
+
+#: apps/core/dashboard.py:79
+msgid "Cash on delivery not collected"
+msgstr "دفع عند الاستلام لم يُحصّل"
+
+#: apps/core/models.py:100
+msgid "sets before “Load more”"
+msgstr "عدد الأطقم قبل «عرض المزيد»"
+
+#: apps/core/models.py:104
+msgid "show the corporate banner"
+msgstr "إظهار شريط الجهات"
+
+#: apps/core/models.py:105
+msgid "banner title"
+msgstr "عنوان الشريط"
+
+#: apps/core/models.py:106
+msgid "banner button"
+msgstr "زر الشريط"
+
+#: apps/core/models.py:108
+msgid "banner photo"
+msgstr "صورة الشريط"
+
+#: apps/core/models.py:111
+msgid "Optional background. Empty = the olive backdrop of the design."
+msgstr "خلفية اختيارية. فارغ = الخلفية الزيتونية في التصميم."
+
+#: apps/core/models.py:115 apps/core/models.py:116 apps/core/models.py:119
+msgid "Home page"
+msgstr "الصفحة الرئيسية"
+
+#: apps/core/models.py:128 templates/admin/index.html:6
+msgid "Navigation"
+msgstr "شريط التنقل"
+
+#: apps/core/models.py:129
+msgid "Hero"
+msgstr "البانر الرئيسي"
+
+#: apps/core/models.py:130 apps/core/models.py:203
+msgid "Services"
+msgstr "الخدمات"
+
+#: apps/core/models.py:131
+msgid "Promotions"
+msgstr "بانرات المنتجات والمؤسسات"
+
+#: apps/core/models.py:132
+msgid "Featured sets"
+msgstr "الأطقم المعروضة في الرئيسية"
+
+#: apps/core/models.py:134 apps/leads/models.py:127
+msgid "Personalization"
+msgstr "التخصيص"
+
+#: apps/core/models.py:135
+msgid "Product categories"
+msgstr "تصنيفات القطع"
+
+#: apps/core/models.py:136
+msgid "Featured pieces"
+msgstr "القطع المعروضة في الرئيسية"
+
+#: apps/core/models.py:138
+msgid "Materials"
+msgstr "الخامات"
+
+#: apps/core/models.py:139
+msgid "Contact & FAQ"
+msgstr "التواصل والأسئلة الشائعة"
+
+#: apps/core/models.py:14
+msgid "created at"
+msgstr "تاريخ الإنشاء"
+
+#: apps/core/models.py:140
+msgid "Footer"
+msgstr "ذيل الصفحة"
+
+#: apps/core/models.py:144 apps/core/models.py:209 apps/core/models.py:428
+msgid "Visible"
+msgstr "ظاهر للعميل"
+
+#: apps/core/models.py:145 apps/core/models.py:210 apps/core/models.py:429
+msgid "Order"
+msgstr "الترتيب"
+
+#: apps/core/models.py:146 apps/core/models.py:359
+msgid "Title"
+msgstr "العنوان"
+
+#: apps/core/models.py:147 apps/core/models.py:364
+msgid "Description"
+msgstr "الوصف"
+
+#: apps/core/models.py:148 apps/core/models.py:356
+msgid "Small heading"
+msgstr "العنوان الصغير"
+
+#: apps/core/models.py:149 apps/core/models.py:195
+msgid "Image"
+msgstr "الصورة"
+
+#: apps/core/models.py:15
+msgid "updated at"
+msgstr "آخر تعديل"
+
+#: apps/core/models.py:150
+msgid "Button text"
+msgstr "نص الزر"
+
+#: apps/core/models.py:151
+msgid "Button link"
+msgstr "رابط الزر"
+
+#: apps/core/models.py:152
+msgid "Second button text"
+msgstr "نص الزر الثاني / عنوان نموذج التواصل"
+
+#: apps/core/models.py:153
+msgid "Second button link"
+msgstr "رابط الزر الثاني"
+
+#: apps/core/models.py:155
+msgid "Selected products"
+msgstr "المنتجات المختارة لهذا القسم"
+
+#: apps/core/models.py:160
+msgid "Home section"
+msgstr "قسم الصفحة الرئيسية"
+
+#: apps/core/models.py:161 config/settings/base.py:447
+msgid "Home sections"
+msgstr "أقسام الصفحة الرئيسية"
+
+#: apps/core/models.py:187
+msgid "Use a site path beginning with /, an anchor #, or an https:// URL."
+msgstr ""
+"استخدم رابطًا داخليًا يبدأ بـ / أو رابط قسم يبدأ بـ # أو رابط https://."
+
+#: apps/core/models.py:193
+msgid "Title / question"
+msgstr "العنوان / السؤال"
+
+#: apps/core/models.py:194
+msgid "Description / answer"
+msgstr "الوصف / الإجابة"
+
+#: apps/core/models.py:196
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:27
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:98
+msgid "Link"
+msgstr "الرابط"
+
+#: apps/core/models.py:198
+msgid "Footer column"
+msgstr "عمود ذيل الصفحة"
+
+#: apps/core/models.py:202
+msgid "Main links"
+msgstr "الروابط الرئيسية"
+
+#: apps/core/models.py:205
+msgid "Legal links"
+msgstr "الشروط والسياسات"
+
+#: apps/core/models.py:207
+msgid "Used for footer items only."
+msgstr "يُستخدم لتحديد العمود عند تعديل عناصر ذيل الصفحة فقط."
+
+#: apps/core/models.py:214
+msgid "Section item"
+msgstr "عنصر القسم"
+
+#: apps/core/models.py:215
+msgid "Section items"
+msgstr "عناصر القسم"
+
+#: apps/core/models.py:22 apps/core/models.py:39
+msgid "International format, digits only, no + (e.g. 201001234567)."
+msgstr "بالصيغة الدولية، أرقام فقط بدون + (مثلًا 201001234567)."
+
+#: apps/core/models.py:228
+msgid "value"
+msgstr "القيمة"
+
+#: apps/core/models.py:228
+msgid "e.g. \"+500\""
+msgstr "مثلًا «+500»"
+
+#: apps/core/models.py:229
+msgid "label"
+msgstr "العنوان"
+
+#: apps/core/models.py:234
+msgid "Trust stat"
+msgstr "رقم ثقة"
+
+#: apps/core/models.py:235 config/settings/base.py:451
+msgid "Trust stats"
+msgstr "أرقام الثقة"
+
+#: apps/core/models.py:245 apps/core/models.py:133
+msgid "About Kent"
+msgstr "عن كنت"
+
+#: apps/core/models.py:246
+msgid "Privacy Policy"
+msgstr "سياسة الخصوصية"
+
+#: apps/core/models.py:247
+msgid "Shipping & Returns"
+msgstr "الشحن والاسترجاع"
+
+#: apps/core/models.py:248
+msgid "Terms"
+msgstr "الشروط والأحكام"
+
+#: apps/core/models.py:252
+msgid "body"
+msgstr "المحتوى"
+
+#: apps/core/models.py:252
+msgid "Rich text (HTML)."
+msgstr "نص منسّق (HTML)."
+
+#: apps/core/models.py:259 config/settings/base.py:449
+msgid "Pages"
+msgstr "الصفحات"
+
+#: apps/core/models.py:29
+msgid "company legal name"
+msgstr "الاسم القانوني للشركة"
+
+#: apps/core/models.py:293
+msgid "slot"
+msgstr "المكان"
+
+#: apps/core/models.py:299
+msgid "Media slot"
+msgstr "مكان صورة"
+
+#: apps/core/models.py:300 config/settings/base.py:450
+msgid "Media slots"
+msgstr "صور الموقع"
+
+#: apps/core/models.py:31
+msgid "founded year"
+msgstr "سنة التأسيس"
+
+#: apps/core/models.py:31
+msgid "e.g. 1998"
+msgstr "مثلًا 1998"
+
+#: apps/core/models.py:320
+msgid "Reference counter"
+msgstr "عدّاد المراجع"
+
+#: apps/core/models.py:33
+msgid "main phone"
+msgstr "التليفون الرئيسي"
+
+#: apps/core/models.py:336
+msgid "The PDF is larger than %(mb)s MB."
+msgstr "حجم ملف PDF أكبر من %(mb)s ميجابايت."
+
+#: apps/core/models.py:342
+msgid "This file is not a PDF."
+msgstr "هذا الملف ليس بصيغة PDF."
+
+#: apps/core/models.py:35
+msgid "WhatsApp number"
+msgstr "رقم واتساب"
+
+#: apps/core/models.py:354
+msgid "Show the catalogue section on the home page"
+msgstr "إظهار قسم الكتالوج في الصفحة الرئيسية"
+
+#: apps/core/models.py:356
+msgid "Default: كتالوج كنت / KENT CATALOGUE"
+msgstr "الافتراضي: كتالوج كنت / KENT CATALOGUE"
+
+#: apps/core/models.py:359
+msgid "Default: كتالوج أطقم كنت"
+msgstr "الافتراضي: كتالوج أطقم كنت"
+
+#: apps/core/models.py:362
+msgid "Tagline"
+msgstr "السطر التعريفي"
+
+#: apps/core/models.py:362
+msgid "Default: عالم كنت، بين يديك."
+msgstr "الافتراضي: عالم كنت، بين يديك."
+
+#: apps/core/models.py:366
+msgid "Browse button text"
+msgstr "نص زر التصفح"
+
+#: apps/core/models.py:366
+msgid "Default: تصفّح الكتالوج"
+msgstr "الافتراضي: تصفّح الكتالوج"
+
+#: apps/core/models.py:369
+msgid "Download button text"
+msgstr "نص زر التحميل"
+
+#: apps/core/models.py:369
+msgid "Default: تحميل PDF"
+msgstr "الافتراضي: تحميل PDF"
+
+#: apps/core/models.py:372
+msgid "Highlights"
+msgstr "النقاط المختصرة"
+
+#: apps/core/models.py:374
+msgid ""
+"One per line, shown under the buttons. Default: الأطقم / التشطيبات / تفاصيل "
+"القطع"
+msgstr ""
+"كل نقطة في سطر، وتظهر أسفل الأزرار. الافتراضي: الأطقم / التشطيبات / تفاصيل "
+"القطع"
+
+#: apps/core/models.py:379
+msgid "Catalogue book photo (home section)"
+msgstr "صورة الكتاب (قسم الصفحة الرئيسية)"
+
+#: apps/core/models.py:382
+msgid "About 1050×740, on a dark background. Empty = the approved book photo."
+msgstr "حوالي 1050×740 على خلفية داكنة. فارغ = صورة الكتاب المعتمدة."
+
+#: apps/core/models.py:385
+msgid "Cover of the online catalogue"
+msgstr "غلاف الكتالوج على الموقع"
+
+#: apps/core/models.py:388
+msgid ""
+"Portrait, about 1200×1600. Empty = a cover with the Kent logo and the title."
+msgstr "طولية، حوالي 1200×1600. فارغ = غلاف بشعار كنت والعنوان."
+
+#: apps/core/models.py:391
+msgid "Catalogue PDF"
+msgstr "ملف الكتالوج PDF"
+
+#: apps/core/models.py:395
+msgid "Shown as “Download PDF”. Empty = the download button is hidden."
+msgstr "يظهر كزر «تحميل PDF». فارغ = يُخفى زر التحميل."
+
+#: apps/core/models.py:413
+msgid "Set name"
+msgstr "اسم الطقم"
+
+#: apps/core/models.py:414
+msgid "Short description"
+msgstr "وصف مختصر"
+
+#: apps/core/models.py:416
+msgid "Main photo"
+msgstr "الصورة الرئيسية"
+
+#: apps/core/models.py:416
+msgid "Landscape, about 1600×1100."
+msgstr "عرضية، حوالي 1600×1100."
+
+#: apps/core/models.py:42
+msgid "sales email"
+msgstr "إيميل المبيعات"
+
+#: apps/core/models.py:42
+msgid "Receives lead and order notifications."
+msgstr "بيستقبل إشعارات الطلبات والاستفسارات."
+
+#: apps/core/models.py:425
+msgid "Linked set"
+msgstr "الطقم المرتبط"
+
+#: apps/core/models.py:426
+msgid "Optional: adds a “Set details” link to its page on the site."
+msgstr "اختياري: يضيف رابط «تفاصيل الطقم» إلى صفحته على الموقع."
+
+#: apps/core/models.py:433
+msgid "Catalogue page"
+msgstr "صفحة كتالوج"
+
+#: apps/core/models.py:44
+msgid "public contact email"
+msgstr "إيميل التواصل العام"
+
+#: apps/core/models.py:447
+msgid "page"
+msgstr "الصفحة"
+
+#: apps/core/models.py:45
+msgid "address"
+msgstr "العنوان"
+
+#: apps/core/models.py:450
+msgid "Caption"
+msgstr "التعليق"
+
+#: apps/core/models.py:455
+msgid "Detail photo"
+msgstr "صورة تفصيلية"
+
+#: apps/core/models.py:46
+msgid "Google Maps embed URL"
+msgstr "رابط تضمين خرائط جوجل"
+
+#: apps/core/models.py:47
+msgid "working hours"
+msgstr "مواعيد العمل"
+
+#: apps/core/models.py:48
+msgid "Facebook URL"
+msgstr "رابط فيسبوك"
+
+#: apps/core/models.py:49
+msgid "Instagram URL"
+msgstr "رابط إنستجرام"
+
+#: apps/core/models.py:50
+msgid "LinkedIn URL"
+msgstr "رابط لينكدإن"
+
+#: apps/core/models.py:52
+msgid "free-shipping threshold (EGP)"
+msgstr "حد الشحن المجاني (ج.م)"
+
+#: apps/core/models.py:56
+msgid "0 disables free shipping."
+msgstr "0 يلغي الشحن المجاني."
+
+#: apps/core/models.py:59
+msgid "name engraving fee (EGP)"
+msgstr "رسوم حفر الاسم (ج.م)"
+
+#: apps/core/models.py:65
+msgid ""
+"Added to a personalizable piece bought online with a name. Empty = "
+"personalization by quote request only."
+msgstr ""
+"تُضاف للقطعة القابلة للتخصيص عند شرائها أونلاين باسم. فارغ = التخصيص بطلب "
+"عرض سعر فقط."
+
+#: apps/core/models.py:71
+msgid "default social share image"
+msgstr "صورة المشاركة الافتراضية"
+
+#: apps/core/models.py:74
+msgid "1200×630. Used when a page has no image of its own."
+msgstr "1200×630. بتُستخدم لما الصفحة مالهاش صورة خاصة."
+
+#: apps/core/models.py:78 apps/core/models.py:79 apps/core/models.py:82
+msgid "Site settings"
+msgstr "إعدادات الموقع"
+
+#: apps/core/models.py:92 apps/core/models.py:251
+msgid "title"
+msgstr "العنوان"
+
+#: apps/core/models.py:93
+msgid "subtitle"
+msgstr "العنوان الفرعي"
+
+#: apps/core/models.py:95
+msgid "show search and filters"
+msgstr "إظهار البحث والفلاتر"
+
+#: apps/core/models.py:97
+msgid "Search, collections, finish, sort."
+msgstr "البحث، المجموعات، التشطيب، الترتيب."
+
+#: apps/core/templatetags/kent_admin.py:57
+msgid "New orders to prepare"
+msgstr "طلبات شراء جديدة للتجهيز"
+
+#: apps/leads/admin.py:131 apps/leads/admin.py:217 apps/orders/admin.py:116
+msgid "Workflow"
+msgstr "المتابعة"
+
+#: apps/leads/admin.py:135
+msgid "Customer"
+msgstr "العميل"
+
+#: apps/leads/admin.py:139
+msgid "Request"
+msgstr "الطلب"
+
+#: apps/leads/admin.py:155 apps/leads/admin.py:222 apps/orders/admin.py:164
+msgid "Attribution"
+msgstr "المصدر"
+
+#: apps/leads/admin.py:160 apps/leads/admin.py:227
+msgid "Export selected to CSV"
+msgstr "تصدير المحدد إلى CSV"
+
+#: apps/leads/admin.py:219
+msgid "Message"
+msgstr "الرسالة"
+
+#: apps/leads/admin.py:92
+msgid "Download"
+msgstr "تحميل"
+
+#: apps/leads/admin.py:97
+msgid "Download private file"
+msgstr "تحميل الملف الخاص"
+
+#: apps/leads/apps.py:9
+msgid "Leads"
+msgstr "الطلبات والاستفسارات"
+
+#: apps/leads/models.py:113 apps/orders/models.py:210
+msgid "personalization"
+msgstr "التخصيص"
+
+#: apps/leads/models.py:115
+msgid "personalization preview"
+msgstr "معاينة التخصيص"
+
+#: apps/leads/models.py:120
+msgid "page URL"
+msgstr "رابط الصفحة"
+
+#: apps/leads/models.py:122
+msgid "request type"
+msgstr "نوع الطلب"
+
+#: apps/leads/models.py:126
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:55
+msgid "Quote"
+msgstr "تسعير"
+
+#: apps/leads/models.py:128
+msgid "Corporate"
+msgstr "شركات"
+
+#: apps/leads/models.py:131
+msgid "request details"
+msgstr "تفاصيل الطلب"
+
+#: apps/leads/models.py:132
+msgid "confidential request"
+msgstr "طلب سري"
+
+#: apps/leads/models.py:136
+msgid "Quote request"
+msgstr "طلب تسعير"
+
+#: apps/leads/models.py:137 config/settings/base.py:427
+msgid "Quote requests"
+msgstr "طلبات التسعير"
+
+#: apps/leads/models.py:16 apps/orders/models.py:57
+msgid "New"
+msgstr "جديد"
+
+#: apps/leads/models.py:17
+msgid "Contacted"
+msgstr "تم التواصل"
+
+#: apps/leads/models.py:177
+msgid "subject"
+msgstr "الموضوع"
+
+#: apps/leads/models.py:18
+msgid "Proposal sent"
+msgstr "تم إرسال العرض"
+
+#: apps/leads/models.py:19
+msgid "Won"
+msgstr "تم الاتفاق"
+
+#: apps/leads/models.py:195
+msgid "Contact message"
+msgstr "رسالة تواصل"
+
+#: apps/leads/models.py:196 config/settings/base.py:432
+msgid "Contact messages"
+msgstr "رسائل التواصل"
+
+#: apps/leads/models.py:20
+msgid "Lost"
+msgstr "لم يتم"
+
+#: apps/leads/models.py:65 apps/orders/models.py:167
+msgid "assigned to"
+msgstr "المسؤول"
+
+#: apps/leads/models.py:68 apps/leads/models.py:181 apps/orders/models.py:171
+msgid "language"
+msgstr "اللغة"
+
+#: apps/leads/models.py:70 apps/leads/models.py:183 apps/orders/models.py:173
+msgid "UTM parameters"
+msgstr "معاملات UTM"
+
+#: apps/leads/models.py:79 apps/orders/models.py:101
+msgid "reference"
+msgstr "رقم المرجع"
+
+#: apps/leads/models.py:81 apps/leads/models.py:174 apps/orders/models.py:105
+msgid "phone"
+msgstr "التليفون"
+
+#: apps/leads/models.py:82 apps/leads/models.py:175 apps/orders/models.py:106
+msgid "email"
+msgstr "الإيميل"
+
+#: apps/leads/models.py:83
+msgid "organization"
+msgstr "الجهة"
+
+#: apps/leads/models.py:84
+msgid "country"
+msgstr "الدولة"
+
+#: apps/leads/models.py:85 apps/orders/models.py:208
+msgid "quantity"
+msgstr "الكمية"
+
+#: apps/leads/models.py:86 apps/leads/models.py:179
+msgid "message"
+msgstr "الرسالة"
+
+#: apps/notifications/apps.py:9 templates/admin/includes/sidebar_tools.html:21
+#: templates/admin/includes/sidebar_tools.html:24
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: apps/orders/admin.py:128
+msgid "Payment"
+msgstr "الدفع"
+
+#: apps/orders/admin.py:142
+msgid "Customer & delivery"
+msgstr "العميل والتوصيل"
+
+#: apps/orders/admin.py:158
+msgid "Paymob"
+msgstr "Paymob"
+
+#: apps/orders/admin.py:188
+msgid "items"
+msgstr "المنتجات"
+
+#: apps/orders/admin.py:193 apps/orders/models.py:129
+msgid "payment status"
+msgstr "حالة الدفع"
+
+#: apps/orders/admin.py:54
+msgid "line total"
+msgstr "إجمالي البند"
+
+#: apps/orders/apps.py:9 apps/orders/models.py:179
+msgid "Orders"
+msgstr "طلبات الشراء"
+
+#: apps/orders/models.py:113
+msgid "city / area"
+msgstr "المدينة / المنطقة"
+
+#: apps/orders/models.py:114
+msgid "address line 1"
+msgstr "العنوان (سطر ١)"
+
+#: apps/orders/models.py:115
+msgid "address line 2"
+msgstr "العنوان (سطر ٢)"
+
+#: apps/orders/models.py:116
+msgid "customer notes"
+msgstr "ملاحظات العميل"
+
+#: apps/orders/models.py:119
+msgid "subtotal"
+msgstr "المجموع الفرعي"
+
+#: apps/orders/models.py:120 templates/orders/demo_payment.html:48
+msgid "shipping fee"
+msgstr "مصاريف الشحن"
+
+#: apps/orders/models.py:121 templates/admin/index.html:52
+#: templates/orders/demo_payment.html:49
+msgid "total"
+msgstr "الإجمالي"
+
+#: apps/orders/models.py:122
+msgid "currency"
+msgstr "العملة"
+
+#: apps/orders/models.py:126
+msgid "payment method"
+msgstr "طريقة الدفع"
+
+#: apps/orders/models.py:136
+msgid "fulfillment status"
+msgstr "حالة التنفيذ"
+
+#: apps/orders/models.py:142
+msgid "paid at"
+msgstr "وقت الدفع"
+
+#: apps/orders/models.py:144
+msgid "stock reserved"
+msgstr "المخزون محجوز"
+
+#: apps/orders/models.py:147
+msgid "Paymob intention ID"
+msgstr "رقم عملية Paymob (intention)"
+
+#: apps/orders/models.py:149
+msgid "Paymob order ID"
+msgstr "رقم طلب Paymob"
+
+#: apps/orders/models.py:152
+msgid "Paymob transaction ID"
+msgstr "رقم معاملة Paymob"
+
+#: apps/orders/models.py:155
+msgid "Paymob checkout attempts"
+msgstr "محاولات الدفع على Paymob"
+
+#: apps/orders/models.py:178 templates/orders/demo_payment.html:41
+msgctxt "purchase order"
+msgid "Order"
+msgstr "طلب الشراء"
+
+#: apps/orders/models.py:214
+msgid "Order item"
+msgstr "بند الطلب"
+
+#: apps/orders/models.py:215
+msgid "Order items"
+msgstr "بنود الطلب"
+
+#: apps/orders/models.py:24 apps/orders/models.py:111
+msgid "governorate"
+msgstr "المحافظة"
+
+#: apps/orders/models.py:26
+msgid "shipping fee (EGP)"
+msgstr "مصاريف الشحن (ج.م)"
+
+#: apps/orders/models.py:37
+msgid "Shipping zone"
+msgstr "منطقة شحن"
+
+#: apps/orders/models.py:38 config/settings/base.py:472
+msgid "Shipping zones"
+msgstr "مناطق الشحن"
+
+#: apps/orders/models.py:45
+msgid "Pay online (Paymob)"
+msgstr "دفع أونلاين (Paymob)"
+
+#: apps/orders/models.py:46
+msgid "Cash on delivery"
+msgstr "الدفع عند الاستلام"
+
+#: apps/orders/models.py:50
+msgid "Pending"
+msgstr "في الانتظار"
+
+#: apps/orders/models.py:51 apps/orders/models.py:72
+msgid "Paid"
+msgstr "مدفوع"
+
+#: apps/orders/models.py:52 apps/orders/models.py:71
+msgid "Failed"
+msgstr "فشل"
+
+#: apps/orders/models.py:53
+msgid "Refunded"
+msgstr "مسترد"
+
+#: apps/orders/models.py:58
+msgid "Processing"
+msgstr "قيد التجهيز"
+
+#: apps/orders/models.py:59
+msgid "Shipped"
+msgstr "تم الشحن"
+
+#: apps/orders/models.py:60 templates/admin/index.html:33
+msgid "Delivered"
+msgstr "تم التوصيل"
+
+#: apps/orders/models.py:61
+msgid "Cancelled"
+msgstr "ملغي"
+
+#: apps/orders/models.py:68
+msgid "Creating checkout"
+msgstr ""
+
+#: apps/orders/models.py:69
+msgid "Awaiting payment"
+msgstr ""
+
+#: apps/orders/models.py:70
+msgid "Needs payment reconciliation"
+msgstr ""
+
+#: apps/orders/models.py:73
+msgid "Needs review"
+msgstr ""
+
+#: apps/orders/models.py:93
+msgid "Payment attempt"
+msgstr ""
+
+#: apps/orders/models.py:94
+msgid "Payment attempts"
+msgstr ""
+
+#: config/settings/base.py:298 config/settings/base.py:403
+msgid "Collections & finishes"
+msgstr "المجموعات والتشطيبات"
+
+#: config/settings/base.py:316
+msgid "Requests & inquiries"
+msgstr "الطلبات والاستفسارات"
+
+#: config/settings/base.py:348
+msgid "Site content"
+msgstr "محتوى الموقع"
+
+#: config/settings/base.py:355
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: config/settings/base.py:362
+msgid "Team & permissions"
+msgstr "الفريق والصلاحيات"
+
+#: config/settings/base.py:371
+#: unfold/templates/unfold/helpers/theme_switch.html:23
+#: unfold/templates/unfold/helpers/theme_switch_dropdown.html:30
+msgid "System"
+msgstr "النظام"
+
+#: config/settings/base.py:375
+msgid "Failed tasks"
+msgstr "المهام الفاشلة"
+
+#: config/settings/base.py:381
+msgid "Login lockouts"
+msgstr "حظر تسجيل الدخول"
+
+#: config/settings/base.py:481
+msgid "Users"
+msgstr "المستخدمون"
+
+#: config/settings/base.py:482
+msgid "Groups"
+msgstr "المجموعات"
+
+#: config/settings/base.py:490 templates/admin/index.html:6
+msgid "Admin panel"
+msgstr "لوحة الإدارة"
+
+#: templates/admin/base_site.html:20
+msgid "Toggle navigation"
+msgstr ""
+
+#: templates/admin/includes/sidebar_tools.html:15
+#: templates/admin/includes/sidebar_tools.html:18
+msgid "Light / dark"
+msgstr "فاتح / داكن"
+
+#: templates/admin/includes/sidebar_tools.html:32
+msgid "Nothing new."
+msgstr "لا يوجد جديد."
+
+#: templates/admin/includes/sidebar_tools.html:37
+msgid "Open the customer site"
+msgstr "فتح موقع العميل"
+
+#: templates/admin/includes/sidebar_tools.html:5
+#: templates/admin/includes/sidebar_tools.html:7
+msgid "Search the admin"
+msgstr "ابحث في لوحة الإدارة"
+
+#: templates/admin/index.html:12
+msgid "Period"
+msgstr "الفترة"
+
+#: templates/admin/index.html:14
+msgid "This month"
+msgstr "هذا الشهر"
+
+#: templates/admin/index.html:15
+msgid "Today"
+msgstr "اليوم"
+
+#: templates/admin/index.html:16
+msgid "All time"
+msgstr "كل الفترات"
+
+#: templates/admin/index.html:18
+msgid "Apply"
+msgstr "تطبيق"
+
+#: templates/admin/index.html:23
+msgid "Live overview"
+msgstr "ملخص البيانات"
+
+#: templates/admin/index.html:30
+msgid "Order delivery"
+msgstr "توصيل الطلبات"
+
+#: templates/admin/index.html:32
+msgid "Not delivered yet"
+msgstr "لم يتم التوصيل بعد"
+
+#: templates/admin/index.html:44
+msgid "Latest orders"
+msgstr "أحدث الطلبات"
+
+#: templates/admin/index.html:44
+msgid "View all"
+msgstr "عرض الكل"
+
+#: templates/admin/index.html:47 templates/admin/index.html:48
+msgid "Search orders"
+msgstr "بحث في الطلبات"
+
+#: templates/admin/index.html:49
+msgid "Search"
+msgstr "بحث"
+
+#: templates/admin/index.html:50
+msgid "Filter"
+msgstr "تصفية"
+
+#: templates/admin/index.html:52
+msgid "Order no."
+msgstr "رقم الطلب"
+
+#: templates/admin/index.html:52
+msgid "Status"
+msgstr "الحالة"
+
+#: templates/admin/index.html:54
+msgid "No orders yet."
+msgstr "لا توجد طلبات بعد."
+
+#: templates/admin/index.html:59
+msgid "Needs attention"
+msgstr "يحتاج متابعة"
+
+#: templates/admin/index.html:60
+msgid "Nothing needs attention."
+msgstr "لا توجد عناصر تحتاج متابعة."
+
+#: templates/admin/index.html:61
+msgid "Review stock"
+msgstr "مراجعة المخزون"
+
+#: templates/admin/index.html:65
+msgid "Quick actions"
+msgstr "إجراءات سريعة"
+
+#: templates/admin/index.html:65
+msgid "No actions available."
+msgstr "لا توجد إجراءات متاحة."
+
+#: templates/admin/index.html:66
+msgid "Latest store updates"
+msgstr "آخر تحديثات المتجر"
+
+#: templates/admin/index.html:66
+msgid "No updates yet."
+msgstr "لا توجد تحديثات بعد."
+
+#: templates/admin/index.html:68
+msgid "Tasks to finish"
+msgstr "مهام للإكمال"
+
+#: templates/admin/index.html:8
+msgid "Orders and stock in one place"
+msgstr "متابعة الطلبات والمخزون في مكان واحد"
+
+#: templates/orders/demo_payment.html:38
+msgid "Test payment page — development only. No card is charged."
+msgstr "صفحة دفع تجريبية — للتطوير فقط. لن يتم خصم أي مبلغ."
+
+#: templates/orders/demo_payment.html:40
+msgid "Pay online"
+msgstr "الدفع أونلاين"
+
+#: templates/orders/demo_payment.html:54
+msgid "This order is already paid."
+msgstr "تم دفع هذا الطلب بالفعل."
+
+#: templates/orders/demo_payment.html:58
+msgid "Card number (test)"
+msgstr "رقم البطاقة (تجريبي)"
+
+#: templates/orders/demo_payment.html:61
+msgid "Expiry"
+msgstr "تاريخ الانتهاء"
+
+#: templates/orders/demo_payment.html:65
+msgid "Pay"
+msgstr "ادفع"
+
+#: templates/orders/demo_payment.html:66
+msgid "Simulate a declined card"
+msgstr "محاكاة رفض البطاقة"
+
+#: templates/orders/demo_payment.html:8
+msgid "Test payment"
+msgstr "دفع تجريبي"
+
+#: unfold/admin.py:222
+msgid "Select action"
+msgstr "اختر إجراء"
+
+#: unfold/admin.py:46
+msgid "Select record"
+msgstr "اختر سجل"
+
+#: unfold/contrib/filters/forms.py:178
+msgid "Value"
+msgstr "القيمة"
+
+#: unfold/contrib/filters/forms.py:207 unfold/contrib/filters/forms.py:246
+msgid "From"
+msgstr "من"
+
+#: unfold/contrib/filters/forms.py:218 unfold/contrib/filters/forms.py:256
+msgid "To"
+msgstr "إلى"
+
+#: unfold/contrib/filters/forms.py:280
+msgid "Date from"
+msgstr "من تاريخ"
+
+#: unfold/contrib/filters/forms.py:296
+msgid "Date to"
+msgstr "إلى تاريخ"
+
+#: unfold/contrib/filters/templates/unfold/filters/filters_numeric_slider.html:22
+msgid "Not enough data."
+msgstr "لا توجد بيانات كافية."
+
+#: unfold/contrib/forms/templates/unfold/forms/array.html:30
+msgid "Add new item"
+msgstr "إضافة عنصر"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:102
+msgid "Unlink"
+msgstr "إزالة الرابط"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:11
+msgid "Underlined"
+msgstr "تسطير"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:15
+msgid "Bold"
+msgstr "عريض"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:19
+msgid "Italic"
+msgstr "مائل"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:23
+msgid "Strike"
+msgstr "يتوسطه خط"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:59
+msgid "Code"
+msgstr "كود"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:63
+msgid "Unordered list"
+msgstr "قائمة نقطية"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:67
+msgid "Ordered list"
+msgstr "قائمة مرقمة"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:7
+msgid "Paragraph"
+msgstr "فقرة"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:71
+msgid "Indent increase"
+msgstr "زيادة المسافة البادئة"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:75
+msgid "Indent decrease"
+msgstr "تقليل المسافة البادئة"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:83
+msgid "Undo"
+msgstr "تراجع"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:87
+msgid "Redo"
+msgstr "إعادة"
+
+#: unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:95
+msgid "Enter an URL"
+msgstr "اكتب رابط"
+
+#: unfold/forms.py:131
+msgid ""
+"Raw passwords are not stored, so there is no way to see this user’s "
+"password, but you can change the password using <a href=\"{}\" class=\"text-"
+"primary-600 dark:text-primary-500\">this form</a>."
+msgstr ""
+"كلمات المرور لا تُخزَّن كنص، فلا يمكن عرض كلمة مرور هذا المستخدم، لكن يمكنك "
+"تغييرها من <a href=\"{}\" class=\"text-primary-600 dark:text-"
+"primary-500\">هذا النموذج</a>."
+
+#: unfold/forms.py:74
+msgid "Select action to run"
+msgstr "اختر إجراء للتنفيذ"
+
+#: unfold/mixins/dataset_model_admin.py:75
+msgid "Dataset not found. No action performed."
+msgstr "البيانات غير موجودة. لم يتم تنفيذ أي إجراء."
+
+#: unfold/mixins/formfield_model_admin.py:144
+msgid ""
+"Field <strong class=\"font-semibold\">{field_name}</strong> is not an "
+"autocomplete field. Please add it to the `autocomplete_fields` list."
+msgstr ""
+"الحقل <strong class=\"font-semibold\">{field_name}</strong> ليس حقل إكمال "
+"تلقائي. أضفه إلى قائمة `autocomplete_fields`."
+
+#: unfold/mixins/nested_inlines_model_admin.py:31
+msgid "You can not create nested object without parent"
+msgstr "لا يمكن إنشاء عنصر فرعي بدون العنصر الأصلي"
+
+#: unfold/templates/admin/actions.html:24
+#: unfold/templates/admin/dataset_actions.html:49
+msgid "Run"
+msgstr "تنفيذ"
+
+#: unfold/templates/admin/auth/user/add_form.html:5
+msgid "After you've created a user, you’ll be able to edit more user options."
+msgstr "بعد إنشاء المستخدم هتقدر تعدّل باقي خياراته."
+
+#: unfold/templates/admin/login.html:55
+msgid "Forgotten your password or username?"
+msgstr "نسيت كلمة المرور أو اسم المستخدم؟"
+
+#: unfold/templates/admin/search_form.html:16
+#: unfold/templates/unfold/helpers/command.html:20
+msgid "Type to search"
+msgstr "اكتب للبحث"
+
+#: unfold/templates/registration/logged_out.html:14
+msgid "You have been successfully logged out from the administration"
+msgstr "تم تسجيل الخروج من لوحة الإدارة"
+
+#: unfold/templates/unfold/components/table.html:113
+msgid "No data"
+msgstr "لا توجد بيانات"
+
+#: unfold/templates/unfold/helpers/app_list_all.html:11
+msgid "All applications"
+msgstr "كل الأقسام"
+
+#: unfold/templates/unfold/helpers/boolean.html:4
+msgid "True"
+msgstr "نعم"
+
+#: unfold/templates/unfold/helpers/boolean.html:4
+msgid "False"
+msgstr "لا"
+
+#: unfold/templates/unfold/helpers/change_list_filter_actions.html:7
+msgid "Apply Filters"
+msgstr "تطبيق الفلاتر"
+
+#: unfold/templates/unfold/helpers/command_help.html:17
+msgid "Select"
+msgstr "اختيار"
+
+#: unfold/templates/unfold/helpers/command_help.html:6
+#: unfold/templates/unfold/helpers/shortcuts.html:88
+msgid "Navigate"
+msgstr "تنقّل"
+
+#: unfold/templates/unfold/helpers/command_history.html:6
+msgid "Recent searches"
+msgstr "عمليات البحث الأخيرة"
+
+#: unfold/templates/unfold/helpers/command_results.html:45
+msgid "Nothing matched your search"
+msgstr "لا توجد نتائج مطابقة"
+
+#: unfold/templates/unfold/helpers/command_results.html:54
+msgid ""
+"\n"
+"            Found <span class=\"font-medium text-important\">%(counter)s</span> result in %(time)s seconds\n"
+"        "
+msgid_plural ""
+"\n"
+"            Found <span class=\"font-medium text-important\">%(counter)s</span> results in %(time)s seconds\n"
+"        "
+msgstr[0] ""
+"\n"
+"            لا توجد نتائج (<span class=\"font-medium text-important\">%(counter)s</span>) خلال %(time)s ثانية\n"
+"        "
+msgstr[1] ""
+"\n"
+"            تم العثور على نتيجة <span class=\"font-medium text-important\">%(counter)s</span> خلال %(time)s ثانية\n"
+"        "
+msgstr[2] ""
+"\n"
+"            تم العثور على نتيجتين (<span class=\"font-medium text-important\">%(counter)s</span>) خلال %(time)s ثانية\n"
+"        "
+msgstr[3] ""
+"\n"
+"            تم العثور على <span class=\"font-medium text-important\">%(counter)s</span> نتائج خلال %(time)s ثانية\n"
+"        "
+msgstr[4] ""
+"\n"
+"            تم العثور على <span class=\"font-medium text-important\">%(counter)s</span> نتيجة خلال %(time)s ثانية\n"
+"        "
+msgstr[5] ""
+"\n"
+"            تم العثور على <span class=\"font-medium text-important\">%(counter)s</span> نتيجة خلال %(time)s ثانية\n"
+"        "
+
+#: unfold/templates/unfold/helpers/dialog.html:50
+msgid "Submit"
+msgstr "إرسال"
+
+#: unfold/templates/unfold/helpers/display_header.html:10
+msgid "Record picture"
+msgstr "صورة السجل"
+
+#: unfold/templates/unfold/helpers/edit_inline/inline_delete_undo.html:5
+msgid "This item will be deleted."
+msgstr "سيتم حذف هذا العنصر."
+
+#: unfold/templates/unfold/helpers/edit_inline/inline_delete_undo.html:8
+msgid "Click to cancel"
+msgstr "اضغط للإلغاء"
+
+#: unfold/templates/unfold/helpers/empty_results.html:14
+msgid "No results found"
+msgstr "لا توجد نتائج"
+
+#: unfold/templates/unfold/helpers/empty_results.html:18
+msgid "This page yielded into no results."
+msgstr "لا توجد نتائج في هذه الصفحة."
+
+#: unfold/templates/unfold/helpers/empty_results.html:32
+msgid "Reset filters"
+msgstr "مسح الفلاتر"
+
+#: unfold/templates/unfold/helpers/field_readonly_value_file.html:13
+msgid "Click to download"
+msgstr "اضغط للتحميل"
+
+#: unfold/templates/unfold/helpers/field_readonly_value_file.html:8
+#: unfold/templates/unfold/widgets/clearable_file_input.html:6
+msgid "Image preview"
+msgstr "معاينة الصورة"
+
+#: unfold/templates/unfold/helpers/header_back_button.html:9
+#: unfold/templates/unfold/helpers/header_back_button.html:19
+msgid "Go back"
+msgstr "رجوع"
+
+#: unfold/templates/unfold/helpers/pagination_infinite.html:5
+msgid "Previous"
+msgstr "السابق"
+
+#: unfold/templates/unfold/helpers/pagination_infinite.html:9
+msgid "Next"
+msgstr "التالي"
+
+#: unfold/templates/unfold/helpers/search.html:9
+msgid "Search apps and models..."
+msgstr "ابحث في الأقسام..."
+
+#: unfold/templates/unfold/helpers/shortcuts.html:109
+msgid "Open selection in new tab"
+msgstr "فتح المحدد في تبويب جديد"
+
+#: unfold/templates/unfold/helpers/shortcuts.html:15
+msgid "Global shortcuts"
+msgstr "اختصارات عامة"
+
+#: unfold/templates/unfold/helpers/shortcuts.html:20
+msgid "Open command tool"
+msgstr "فتح أداة الأوامر"
+
+#: unfold/templates/unfold/helpers/shortcuts.html:32
+msgid "Open shortcuts list"
+msgstr "فتح قائمة الاختصارات"
+
+#: unfold/templates/unfold/helpers/shortcuts.html:39
+msgid "Toggle sidebar"
+msgstr "إظهار/إخفاء القائمة الجانبية"
+
+#: unfold/templates/unfold/helpers/shortcuts.html:46
+msgid "Toggle dark/light mode"
+msgstr "تبديل الوضع الفاتح/الداكن"
+
+#: unfold/templates/unfold/helpers/shortcuts.html:60
+msgid "Changelist shortcuts"
+msgstr "اختصارات القوائم"
+
+#: unfold/templates/unfold/helpers/shortcuts.html:65
+msgid "Toggle filter"
+msgstr "إظهار/إخفاء الفلاتر"
+
+#: unfold/templates/unfold/helpers/shortcuts.html:72
+msgid "Create new record"
+msgstr "إنشاء سجل جديد"
+
+#: unfold/templates/unfold/helpers/shortcuts.html:8
+msgid "Available shortcuts"
+msgstr "الاختصارات المتاحة"
+
+#: unfold/templates/unfold/helpers/shortcuts.html:82
+msgid "Command tool shortcuts"
+msgstr "اختصارات أداة الأوامر"
+
+#: unfold/templates/unfold/helpers/shortcuts.html:99
+msgid "Open selection"
+msgstr "فتح المحدد"
+
+#: unfold/templates/unfold/helpers/theme_switch.html:16
+#: unfold/templates/unfold/helpers/theme_switch_dropdown.html:23
+msgid "Dark"
+msgstr "داكن"
+
+#: unfold/templates/unfold/helpers/theme_switch.html:9
+#: unfold/templates/unfold/helpers/theme_switch_dropdown.html:16
+msgid "Light"
+msgstr "فاتح"
+
+#: unfold/templates/unfold/helpers/unauthenticated_header.html:6
+msgid "Return to site"
+msgstr "العودة للموقع"
+
+#: unfold/templates/unfold/widgets/clearable_file_input.html:25
+#: unfold/templates/unfold/widgets/clearable_file_input.html:25
+#: unfold/templates/unfold/widgets/clearable_file_input_small.html:18
+msgid "Choose file to upload"
+msgstr "اختر ملف للرفع"
+
+#: unfold/templates/unfold/widgets/password_toggle.html:5
+msgid "Toggle password visibility"
+msgstr "إظهار/إخفاء كلمة المرور"
+
+#: unfold/templates/unfold_crispy/layout/table_inline_formset.html:75
+msgid "Add row"
+msgstr "إضافة صف"
+
+#: unfold/templatetags/unfold.py:805
+msgid "Welcome"
+msgstr "أهلًا"
+
+#: unfold/widgets.py:1011
+msgid "Select currency"
+msgstr "اختر العملة"
+
+#: unfold/widgets.py:634 unfold/widgets.py:593
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "free cancellation window (hours)"
+msgstr "مدة الإلغاء المجاني (بالساعات)"
+
+msgid ""
+"The customer can cancel within these hours of ordering for a full refund."
+msgstr ""
+"يستطيع العميل إلغاء الطلب خلال هذه الساعات من وقت الطلب واسترداد المبلغ "
+"كاملًا."
+
+msgid "cancellation fee after the window (%)"
+msgstr "نسبة الخصم عند الإلغاء بعد انتهاء المدة (%)"
+
+msgid ""
+"Kept from a paid online order cancelled after the free window. Cash on "
+"delivery orders are never charged."
+msgstr ""
+"تُخصم من الطلب المدفوع إلكترونيًا إذا أُلغي بعد انتهاء مدة الإلغاء المجاني. "
+"طلبات الدفع عند الاستلام لا يُخصم منها شيء."
+
+msgid "cancelled by the customer at"
+msgstr "ألغاه العميل في"
+
+msgid "cancellation fee"
+msgstr "مبلغ الخصم عند الإلغاء"
+
+msgid "Kept from the refund: the customer cancelled after the free window."
+msgstr ""
+"يُخصم من المبلغ المسترد لأن العميل ألغى بعد انتهاء مدة الإلغاء المجاني."
+
+msgid "refunded at"
+msgstr "تاريخ رد المبلغ"
+
+msgid "refund"
+msgstr "رد المبلغ"
+
+msgid "Refund to send"
+msgstr "مطلوب رد المبلغ"
+
+msgid "Cancellation & refund"
+msgstr "الإلغاء ورد المبلغ"
+
+msgid "refund to send"
+msgstr "المبلغ المطلوب رده"
+
+msgid "Confirm refund sent"
+msgstr "تأكيد رد المبلغ"
+
+msgid "Refund recorded: the order is now marked refunded."
+msgstr "تم تسجيل رد المبلغ، وأصبح الطلب «مسترد»."
+
+msgid "No refund is due on this order."
+msgstr "لا يوجد مبلغ مطلوب رده على هذا الطلب."
+
+msgid "Refunds to send"
+msgstr "مبالغ مطلوب ردها للعملاء"
+
+msgid "Cancellation & refund policy"
+msgstr "سياسة الإلغاء والاسترداد"
+
+#, python-format
+msgid ""
+"You can cancel from your order page within %(hours)s hours of ordering for a"
+" full refund. After that, %(percent)s%% of the order total is kept. An order"
+" cannot be cancelled once it has shipped."
+msgstr ""
+"يمكنكم إلغاء الطلب من صفحة الطلب خلال %(hours)s ساعة من وقت الطلب واسترداد "
+"المبلغ كاملًا. بعد ذلك يُخصم %(percent)s%% من إجمالي الطلب. لا يمكن إلغاء "
+"الطلب بعد شحنه."
+
+#~ msgid "Shipping"
+#~ msgstr "الشحن"
+
+#~ msgid "Preview site"
+#~ msgstr "معاينة الموقع"
+
+#~ msgid "Managing the site and the catalog"
+#~ msgstr "إدارة الموقع والكتالوج"
+
+#~ msgid "Sales this month"
+#~ msgstr "مبيعات هذا الشهر"
+
+#~ msgid "Average order"
+#~ msgstr "متوسط الطلب"
+
+#~ msgid "All orders"
+#~ msgstr "كل الطلبات"
+
+#~ msgid "Manage the catalog"
+#~ msgstr "إدارة الكتالوج"
+
+#~ msgid "Content status"
+#~ msgstr "حالة المحتوى"
+
+#~ msgid "Add content"
+#~ msgstr "إضافة محتوى"
+
+#~ msgid "Latest requests"
+#~ msgstr "أحدث الطلبات"
+
+#~ msgid "Request no."
+#~ msgstr "رقم الطلب"
+
+#~ msgid "Type"
+#~ msgstr "النوع"
+
+#~ msgid "Assigned to"
+#~ msgstr "المسؤول"
+
+#~ msgid "Action"
+#~ msgstr "إجراء"
+
+#~ msgid "Open"
+#~ msgstr "فتح"
+
+#~ msgid "No requests yet."
+#~ msgstr "لا توجد طلبات بعد."
+
+#~ msgid "Complete"
+#~ msgstr "إكمال"
+
+#~ msgid "Done"
+#~ msgstr "تم"
+
+#~ msgid "New requests"
+#~ msgstr "طلبات جديدة"
+
+#~ msgid "%(counter)s new request"
+#~ msgid_plural "%(counter)s new requests"
+#~ msgstr[0] "لا توجد طلبات جديدة"
+#~ msgstr[1] "طلب جديد واحد"
+#~ msgstr[2] "طلبان جديدان"
+#~ msgstr[3] "%(counter)s طلبات جديدة"
+#~ msgstr[4] "%(counter)s طلبًا جديدًا"
+#~ msgstr[5] "%(counter)s طلب جديد"
+
+#~ msgid "Default: KENT CATALOGUE"
+#~ msgstr ""
+
+#~ msgid "Optional: adds a “View the set” link to its page on the site."
+#~ msgstr ""

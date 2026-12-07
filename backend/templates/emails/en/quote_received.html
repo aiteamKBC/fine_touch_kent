@@ -1,0 +1,9 @@
+{% extends "emails/base.html" %}
+{% block title %}Your request has been received{% endblock %}
+{% block content %}
+{% include "emails/_heading.html" with heading="Your request has been received" %}
+<p style="margin:0 0 16px;">Dear {{ quote.name }},</p>
+<p style="margin:0 0 16px;">Thank you for your interest in Kent Fine Touch. Your reference is <strong style="white-space:nowrap;">{{ quote.reference }}</strong>. One of our advisors will contact you within one business day.</p>
+{% include "emails/_rows.html" %}
+{% if site.whatsapp %}<p style="margin:0;">To reach us directly: <a href="https://wa.me/{{ site.whatsapp }}?text={{ quote.reference|urlencode }}" style="color:#9C7A35;">WhatsApp</a></p>{% endif %}
+{% endblock %}

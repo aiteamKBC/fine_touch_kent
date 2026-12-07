@@ -1,0 +1,10 @@
+{% extends "emails/base.html" %}
+{% block title %}شكرًا لطلبكم{% endblock %}
+{% block content %}
+{% include "emails/_heading.html" with heading="شكرًا لطلبكم" %}
+<p style="margin:0 0 16px;">حضرة {{ order.name }}،</p>
+<p style="margin:0 0 16px;">{% if order.payment_method == "PAYMOB" %}تم استلام الدفع الإلكتروني لطلبكم رقم <strong style="white-space:nowrap;">{{ order.reference }}</strong> بنجاح.{% else %}تم استلام طلبكم رقم <strong style="white-space:nowrap;">{{ order.reference }}</strong>، والدفع نقدًا عند الاستلام.{% endif %} سنتواصل معكم لتأكيد موعد التوصيل.</p>
+{% include "emails/_order_items.html" %}
+{% include "emails/_rows.html" %}
+{% if site.whatsapp %}<p style="margin:0;">للتواصل المباشر: <a href="https://wa.me/{{ site.whatsapp }}?text={{ order.reference|urlencode }}" style="color:#9C7A35;">واتساب</a></p>{% endif %}
+{% endblock %}

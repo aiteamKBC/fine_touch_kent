@@ -1,0 +1,474 @@
+from django.conf import settings
+from django.contrib import admin, messages
+from django.contrib.auth.admin import GroupAdmin as BaseGroupAdmin
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.contrib.auth.models import Group, User
+from django.shortcuts import redirect
+from django.urls import reverse
+from django.utils.html import format_html
+from django.utils.translation import gettext_lazy as _
+from solo.admin import SingletonModelAdmin
+from unfold.admin import ModelAdmin, TabularInline
+from unfold.contrib.forms.widgets import WysiwygWidget
+from unfold.decorators import action, display
+from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
+
+from .models import (
+    Catalogue,
+    CataloguePage,
+    CataloguePhoto,
+    HomePage,
+    HomeSection,
+    HomeSectionItem,
+    MediaSlot,
+    Page,
+    SiteSettings,
+    TrustStat,
+)
+
+
+class HomeSectionItemInline(TabularInline):
+    model = HomeSectionItem
+    extra = 0
+    fields = [
+        "title_ar",
+        "title_en",
+        "body_ar",
+        "body_en",
+        "image",
+        "url",
+        "group",
+        "is_visible",
+        "order",
+    ]
+
+
+@admin.register(HomeSection)
+class HomeSectionAdmin(ModelAdmin):
+    list_display = ["key", "title", "is_visible", "order"]
+    list_editable = ["is_visible", "order"]
+    inlines = [HomeSectionItemInline]
+    filter_horizontal = ["products"]
+    fieldsets = [
+        (
+            _("Section"),
+            {
+                "fields": ["key", "is_visible", "order"],
+                "description": _(
+                    "Empty fields keep the design defaults. Items replace the default links, service cards, categories, materials or FAQ for this section. Product selections override automatic featured products; product ordering follows the catalog."
+                ),
+            },
+        ),
+        (
+            _("Arabic"),
+            {
+                "fields": [
+                    "title_ar",
+                    "subtitle_ar",
+                    "eyebrow_ar",
+                    "button_text_ar",
+                    "secondary_text_ar",
+                ]
+            },
+        ),
+        (
+            _("English"),
+            {
+                "fields": [
+                    "title_en",
+                    "subtitle_en",
+                    "eyebrow_en",
+                    "button_text_en",
+                    "secondary_text_en",
+                ]
+            },
+        ),
+        (_("Images & links"), {"fields": ["image", "button_url", "secondary_url", "products"]}),
+    ]
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def get_readonly_fields(self, request, obj=None):
+        return ["key"] if obj else []
+
+    def formfield_for_manytomany(self, db_field, request, **kwargs):
+        if db_field.name == "products":
+            from apps.catalog.models import Product
+
+            object_id = request.resolver_match.kwargs.get("object_id")
+            section = HomeSection.objects.filter(pk=object_id).first() if object_id else None
+            if section and section.key in ("sets", "promos", "pieces"):
+                kwargs["queryset"] = Product.objects.filter(is_full_set=section.key != "pieces")
+        return super().formfield_for_manytomany(db_field, request, **kwargs)
+
+
+# --------------------------------------------------------------------------- users & groups
+
+admin.site.unregister(User)
+admin.site.unregister(Group)
+
+
+@admin.register(User)
+class UserAdmin(BaseUserAdmin, ModelAdmin):
+    form = UserChangeForm
+    add_form = UserCreationForm
+    change_password_form = AdminPasswordChangeForm
+    list_display = ["username", "email", "first_name", "last_name", "role", "is_active"]
+
+    @display(description=_("role"))
+    def role(self, obj):
+        if obj.is_superuser:
+            return _("Superuser")
+        return ", ".join(g.name for g in obj.groups.all()) or "—"
+
+
+@admin.register(Group)
+class GroupAdmin(BaseGroupAdmin, ModelAdmin):
+    pass
+
+
+# --------------------------------------------------------------------------- content
+
+
+@admin.register(HomePage)
+class HomePageAdmin(SingletonModelAdmin, ModelAdmin):
+    """Everything the home page shows. The order of the sets = drag order in Catalog → Sets."""
+
+    readonly_fields = ["sets_order_hint"]
+    fieldsets = [
+        (
+            _("Heading"),
+            {"fields": [("title_ar", "title_en"), ("subtitle_ar", "subtitle_en")]},
+        ),
+        (
+            _("Set grid"),
+            {"fields": [("show_filters", "sets_per_page"), "sets_order_hint"]},
+        ),
+        (
+            _("Corporate banner"),
+            {
+                "fields": [
+                    "show_corporate",
+                    ("corporate_title_ar", "corporate_title_en"),
+                    ("corporate_button_ar", "corporate_button_en"),
+                    "corporate_image",
+                ]
+            },
+        ),
+    ]
+
+    @display(description=_("Order of the sets"))
+    def sets_order_hint(self, obj):
+        return format_html(
+            '{} <a class="kent-link" href="{}">{}</a>. {} <a class="kent-link" href="{}">{}</a>.',
+            _("Drag the sets into place in"),
+            reverse("admin:catalog_deskset_changelist"),
+            _("Catalog → Sets"),
+            _("Prices, purchase and stock are in"),
+            reverse("admin:catalog_pricestock_changelist"),
+            _("Prices & stock"),
+        )
+
+
+@admin.register(SiteSettings)
+class SiteSettingsAdmin(SingletonModelAdmin, ModelAdmin):
+    fieldsets = [
+        (
+            _("Company"),
+            {
+                "classes": ["tab"],
+                "fields": [
+                    "company_name_ar",
+                    "company_name_en",
+                    "founded_year",
+                    "default_og_image",
+                ],
+            },
+        ),
+        (
+            _("Contact"),
+            {
+                "classes": ["tab"],
+                "fields": [
+                    "phone",
+                    "whatsapp",
+                    "public_email",
+                    "sales_email",
+                    "address_ar",
+                    "address_en",
+                    "hours_ar",
+                    "hours_en",
+                    "map_embed_url",
+                ],
+            },
+        ),
+        (
+            _("Social"),
+            {"classes": ["tab"], "fields": ["facebook_url", "instagram_url", "linkedin_url"]},
+        ),
+        (
+            _("Shipping & pricing"),
+            {
+                "classes": ["tab"],
+                "fields": [
+                    "free_shipping_threshold",
+                    "personalization_fee_egp",
+                    "cancel_free_hours",
+                    "cancel_fee_percent",
+                ],
+            },
+        ),
+    ]
+
+
+@admin.register(TrustStat)
+class TrustStatAdmin(ModelAdmin):
+    list_display = ["value", "label"]
+    ordering_field = "order"
+    hide_ordering_field = True
+    fields = ["value", "label_ar", "label_en"]
+
+
+@admin.register(Page)
+class PageAdmin(ModelAdmin):
+    list_display = ["title", "slug", "updated_at"]
+    fieldsets = [
+        (_("Arabic"), {"classes": ["tab"], "fields": ["slug", "title_ar", "body_ar"]}),
+        (_("English"), {"classes": ["tab"], "fields": ["title_en", "body_en"]}),
+        (
+            _("SEO"),
+            {
+                "classes": ["tab"],
+                "fields": [
+                    "seo_title_ar",
+                    "seo_description_ar",
+                    "seo_title_en",
+                    "seo_description_en",
+                ],
+            },
+        ),
+    ]
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        if db_field.name in ("body_ar", "body_en"):
+            kwargs["widget"] = WysiwygWidget
+        return super().formfield_for_dbfield(db_field, request, **kwargs)
+
+
+@admin.register(MediaSlot)
+class MediaSlotAdmin(ModelAdmin):
+    list_display = ["preview", "key", "status"]
+    list_display_links = ["preview", "key"]
+    fields = ["key", "image", "alt_ar", "alt_en"]
+
+    @display(description="")
+    def preview(self, obj):
+        if not obj.image:
+            return "—"
+        return format_html(
+            '<img src="{}" alt="" style="height:48px;width:80px;object-fit:cover;border-radius:4px">',
+            obj.image.url,
+        )
+
+    @display(description=_("status"), label={_("Placeholder"): "warning", _("Uploaded"): "success"})
+    def status(self, obj):
+        return _("Uploaded") if obj.image else _("Placeholder")
+
+
+# --------------------------------------------------------------------------- catalogue
+
+
+def _catalogue_thumb(url, width=120, height=80):
+    return format_html(
+        '<img class="kent-thumb" src="{}" alt="" style="width:{}px;height:{}px;object-fit:cover">',
+        url,
+        width,
+        height,
+    )
+
+
+def _catalogue_site_url(lang="ar"):
+    return f"{settings.SITE_URL.rstrip('/')}/{lang}/catalogue"
+
+
+@admin.register(Catalogue)
+class CatalogueAdmin(SingletonModelAdmin, ModelAdmin):
+    """Catalogue section on the home page + the online catalogue (pages are a separate list)."""
+
+    warn_unsaved_form = True
+    readonly_fields = ["pages_hint", "showcase_preview", "cover_preview"]
+    fieldsets = [
+        (
+            _("Catalogue"),
+            {
+                "classes": ["tab"],
+                "fields": ["is_visible", "pages_hint"],
+                "description": _(
+                    "Empty texts keep the approved design wording. The section sits on the home "
+                    "page after “Complete your desk”; its order can also be changed in Home sections."
+                ),
+            },
+        ),
+        (
+            _("Arabic"),
+            {
+                "classes": ["tab"],
+                "fields": [
+                    "eyebrow_ar",
+                    "title_ar",
+                    "tagline_ar",
+                    "description_ar",
+                    "browse_label_ar",
+                    "download_label_ar",
+                    "highlights_ar",
+                ],
+            },
+        ),
+        (
+            _("English"),
+            {
+                "classes": ["tab"],
+                "fields": [
+                    "eyebrow_en",
+                    "title_en",
+                    "tagline_en",
+                    "description_en",
+                    "browse_label_en",
+                    "download_label_en",
+                    "highlights_en",
+                ],
+            },
+        ),
+        (
+            _("Images & PDF"),
+            {
+                "classes": ["tab"],
+                "fields": [
+                    "showcase_image",
+                    "showcase_preview",
+                    "cover_image",
+                    "cover_preview",
+                    "pdf",
+                ],
+            },
+        ),
+    ]
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field is not None and db_field.name.endswith("_en"):
+            field.widget.attrs["dir"] = "ltr"
+        if field is not None and db_field.name.startswith(("description_", "highlights_")):
+            field.widget.attrs["rows"] = 3
+        return field
+
+    @display(description=_("Catalogue pages"))
+    def pages_hint(self, obj):
+        count = CataloguePage.objects.count()
+        return format_html(
+            '<a class="kent-link" href="{}">{} ({})</a> · <a class="kent-link" href="{}" '
+            'target="_blank" rel="noopener">{}</a>',
+            reverse("admin:core_cataloguepage_changelist"),
+            _("Edit the catalogue pages"),
+            count,
+            _catalogue_site_url(),
+            _("View the catalogue on the site"),
+        )
+
+    @display(description=_("Current book photo"))
+    def showcase_preview(self, obj):
+        url = (
+            obj.showcase_image.url
+            if obj and obj.showcase_image
+            else (f"{settings.SITE_URL.rstrip('/')}/images/ref/catalogue-book.webp")
+        )
+        return _catalogue_thumb(url, 210, 148)
+
+    @display(description=_("Current cover"))
+    def cover_preview(self, obj):
+        if not obj or not obj.cover_image:
+            return _("The Kent logo cover with the catalogue title.")
+        return _catalogue_thumb(obj.cover_image.url, 90, 120)
+
+
+class CataloguePhotoInline(TabularInline):
+    model = CataloguePhoto
+    extra = 0
+    ordering_field = "order"
+    hide_ordering_field = True
+    verbose_name_plural = _("Detail photos (up to 4 look best)")
+    fields = ["preview", "image", "caption_ar", "caption_en", "order"]
+    readonly_fields = ["preview"]
+
+    @display(description=_("preview"))
+    def preview(self, obj):
+        return _catalogue_thumb(obj.image.url, 72, 56) if obj and obj.image else "—"
+
+
+@admin.register(CataloguePage)
+class CataloguePageAdmin(ModelAdmin):
+    """The pages of the online catalogue, in drag order: set name, photos, link to the set."""
+
+    inlines = [CataloguePhotoInline]
+    warn_unsaved_form = True
+    ordering_field = "order"
+    hide_ordering_field = True
+    list_display = ["preview", "title", "product", "photo_count", "is_visible"]
+    list_display_links = ["preview", "title"]
+    list_editable = ["is_visible"]
+    search_fields = ["title_ar", "title_en"]
+    autocomplete_fields = ["product"]
+    actions_list = ["fill_from_sets", "open_catalogue"]
+    readonly_fields = ["preview_large"]
+    fieldsets = [
+        (
+            _("Page"),
+            {"fields": [("title_ar", "title_en"), ("subtitle_ar", "subtitle_en"), "is_visible"]},
+        ),
+        (_("Photos & link"), {"fields": ["image", "preview_large", "product"]}),
+    ]
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).select_related("product").prefetch_related("photos")
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field is not None and db_field.name.startswith("subtitle_"):
+            field.widget.attrs["rows"] = 2
+        if field is not None and db_field.name.endswith("_en"):
+            field.widget.attrs["dir"] = "ltr"
+        return field
+
+    @display(description="")
+    def preview(self, obj):
+        return _catalogue_thumb(obj.image.url) if obj.image else "—"
+
+    @display(description=_("Current main photo"))
+    def preview_large(self, obj):
+        return _catalogue_thumb(obj.image.url, 240, 160) if obj and obj.image else "—"
+
+    @display(description=_("Detail photos"))
+    def photo_count(self, obj):
+        return len(obj.photos.all())
+
+    @action(
+        description=_("Add pages from the current sets"), icon="auto_stories", permissions=["add"]
+    )
+    def fill_from_sets(self, request):
+        from .catalogue import pages_from_sets
+
+        created = pages_from_sets()
+        if created:
+            messages.success(
+                request,
+                _("%(count)s pages were added from the sets. Review the names and photos.")
+                % {"count": created},
+            )
+        else:
+            messages.info(request, _("Every published set already has a catalogue page."))
+        return redirect(reverse("admin:core_cataloguepage_changelist"))
+
+    @action(description=_("View the catalogue on the site"), icon="open_in_new")
+    def open_catalogue(self, request):
+        return redirect(_catalogue_site_url())

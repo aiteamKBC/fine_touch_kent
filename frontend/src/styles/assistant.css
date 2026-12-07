@@ -1,0 +1,442 @@
+/*
+ * “اسأل كنت” floating chat (components/layout/KentAssistant.tsx).
+ * Client decision (2026-12-06): the chat is the REVERSE of the site theme:
+ * light site → brown panel, dark site → cream panel (the approved mockup).
+ */
+
+/* Light site → brown chat */
+.ka-panel,
+.ka-launcher {
+  --ka-bg: #3a2a20;
+  --ka-head-bg: #2a1e17;
+  --ka-head-fg: #f3ece2;
+  --ka-fg: #f3ece2;
+  --ka-muted: #cbbdad;
+  --ka-line: rgba(243, 236, 226, 0.2);
+  --ka-bot-bg: #4b372a;
+  --ka-bot-fg: #f3ece2;
+  --ka-user-bg: #efe5d8;
+  --ka-user-fg: #2b211b;
+  --ka-field-bg: #2f2219;
+  --ka-btn-bg: transparent;
+  --ka-btn-fg: #f3ece2;
+  --ka-send-bg: #efe5d8;
+  --ka-send-fg: #33261f;
+  --ka-accent: #d8c3a5;
+  --ka-launcher-bg: #533827;
+  --ka-launcher-fg: #f7f2ec;
+  --ka-shadow: 0 24px 60px rgba(43, 33, 27, 0.32);
+}
+
+/* Dark site → cream chat */
+:root[data-theme='dark'] .ka-panel,
+:root[data-theme='dark'] .ka-launcher {
+  --ka-bg: #f7f2ec;
+  --ka-head-bg: #533827;
+  --ka-head-fg: #f7f2ec;
+  --ka-fg: #2b211b;
+  --ka-muted: #6e6258;
+  --ka-line: rgba(43, 33, 27, 0.16);
+  --ka-bot-bg: #ece3d9;
+  --ka-bot-fg: #2b211b;
+  --ka-user-bg: #533827;
+  --ka-user-fg: #f7f2ec;
+  --ka-field-bg: #fffaf4;
+  --ka-btn-bg: #fffaf4;
+  --ka-btn-fg: #2b211b;
+  --ka-send-bg: #533827;
+  --ka-send-fg: #f7f2ec;
+  --ka-accent: #533827;
+  --ka-launcher-bg: #f3ece2;
+  --ka-launcher-fg: #33261f;
+  --ka-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.ka-launcher {
+  position: fixed;
+  bottom: 24px;
+  inset-inline-end: 24px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 22px 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ka-launcher-bg);
+  color: var(--ka-launcher-fg);
+  box-shadow: var(--ka-shadow);
+  font-family: var(--font-body);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.ka-launcher:hover {
+  transform: translateY(-2px);
+}
+.ka-launcher svg {
+  color: var(--ka-accent);
+}
+:root[data-theme='dark'] .ka-launcher svg {
+  color: #8a6a4a;
+}
+.ka-launcher:focus-visible,
+.ka-panel :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.ka-panel {
+  position: fixed;
+  bottom: 92px;
+  inset-inline-end: 24px;
+  z-index: 46;
+  display: flex;
+  flex-direction: column;
+  width: min(410px, calc(100vw - 32px));
+  max-height: min(680px, calc(100dvh - 116px));
+  overflow: hidden;
+  border: 1px solid var(--ka-line);
+  border-radius: 18px;
+  background: var(--ka-bg);
+  color: var(--ka-fg);
+  box-shadow: var(--ka-shadow);
+  font-family: var(--font-body);
+  animation: ka-in 0.22s ease-out;
+}
+@keyframes ka-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ka-panel {
+    animation: none;
+  }
+  .ka-launcher {
+    transition: none;
+  }
+}
+
+.ka-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--ka-head-bg);
+  color: var(--ka-head-fg);
+}
+.ka-head-icon {
+  flex-shrink: 0;
+}
+.ka-head h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: inherit;
+}
+.ka-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+.ka-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-inline-start: auto;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.ka-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ka-log {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 180px;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ka-msg {
+  max-width: 86%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.ka-msg p {
+  margin: 0;
+  white-space: pre-line;
+}
+.ka-bot {
+  align-self: flex-start;
+  background: var(--ka-bot-bg);
+  color: var(--ka-bot-fg);
+}
+.ka-bot.is-notice {
+  border: 1px dashed var(--ka-line);
+  background: transparent;
+  font-size: 0.9375rem;
+}
+.ka-bot a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  unicode-bidi: isolate;
+}
+.ka-user {
+  align-self: flex-end;
+  background: var(--ka-user-bg);
+  color: var(--ka-user-fg);
+}
+.ka-user img {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  margin-bottom: 8px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.ka-image-note {
+  display: block;
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+.ka-listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 4px 14px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.ka-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  opacity: 0.85;
+}
+.ka-spin {
+  animation: ka-spin 0.9s linear infinite;
+}
+@keyframes ka-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ka-compose {
+  display: grid;
+  gap: 10px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--ka-line);
+}
+.ka-attachment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--ka-line);
+  border-radius: 10px;
+  font-size: 0.8125rem;
+}
+.ka-attachment img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.ka-attachment span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ka-attachment button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.ka-input {
+  width: 100%;
+  min-height: 56px;
+  max-height: 140px;
+  padding: 12px 14px;
+  border: 1px solid var(--ka-line);
+  border-radius: 10px;
+  background: var(--ka-field-bg);
+  color: var(--ka-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+.ka-input::placeholder {
+  color: var(--ka-muted);
+}
+.ka-actions {
+  display: flex;
+  gap: 8px;
+}
+.ka-btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 10px;
+  border: 1px solid var(--ka-line);
+  border-radius: 10px;
+  background: var(--ka-btn-bg);
+  color: var(--ka-btn-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ka-btn[aria-pressed='true'] {
+  border-color: var(--ka-accent);
+}
+.ka-send {
+  border-color: transparent;
+  background: var(--ka-send-bg);
+  color: var(--ka-send-fg);
+  font-weight: 700;
+}
+.ka-send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ka-foot {
+  border-top: 1px solid var(--ka-line);
+}
+.ka-foot a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  color: var(--ka-fg);
+  font-size: 1rem;
+  text-decoration: none;
+}
+.ka-foot a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  /* Phones: a round icon button, so it never crowds the cookie bar or page content. */
+  .ka-launcher {
+    bottom: 16px;
+    inset-inline-end: 16px;
+    justify-content: center;
+    width: 56px;
+    min-height: 56px;
+    padding: 0;
+  }
+  .ka-launcher-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .ka-panel {
+    bottom: 78px;
+    inset-inline: 12px;
+    width: auto;
+    max-height: calc(100dvh - 96px);
+  }
+  .ka-btn {
+    font-size: 0.9375rem;
+  }
+}
+
+.floating-contact-actions {
+  position: fixed;
+  inset-inline-end: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.floating-contact-actions .ka-launcher {
+  position: static;
+  flex-shrink: 0;
+}
+.floating-contact-actions .whatsapp-fab {
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  justify-content: center;
+}
+/* The WhatsApp button is the WhatsApp mark itself: green, no launcher background. */
+.floating-contact-actions .whatsapp-fab,
+.floating-contact-actions .whatsapp-fab:hover {
+  background: transparent;
+  box-shadow: none;
+}
+.floating-contact-actions .whatsapp-fab svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 28%));
+}
+.floating-contact-actions .whatsapp-fab:disabled {
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.floating-contact-actions .whatsapp-fab:disabled:hover {
+  transform: none;
+}
+@media (max-width: 640px) {
+  .floating-contact-actions {
+    inset-inline-end: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .floating-contact-actions .whatsapp-fab {
+    width: 56px;
+    height: 56px;
+  }
+}
+@media print {
+  .floating-contact-actions,
+  .ka-launcher,
+  .ka-panel {
+    display: none;
+  }
+}

@@ -1,0 +1,10 @@
+{% autoescape off %}Dear {{ order.name }},
+
+The online payment for order {{ order.reference }} was not completed and you have not been charged. You can try again here:
+{{ retry_url }}
+
+{% include "emails/_order_items.txt" %}{% if site.whatsapp %}
+WhatsApp: https://wa.me/{{ site.whatsapp }}{% endif %}
+
+{{ site.company_name }}
+{% endautoescape %}

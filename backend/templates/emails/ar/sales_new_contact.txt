@@ -1,0 +1,7 @@
+{% autoescape off %}رسالة تواصل جديدة
+
+{% for label, value in rows %}{% if value %}{{ label }}: {{ value }}
+{% endif %}{% endfor %}
+فتح الرسالة في لوحة التحكم:
+{{ admin_link }}
+{% endautoescape %}

@@ -1,0 +1,6 @@
+INFO 2026-12-07 12:05:11,340 axes.apps: AXES: BEGIN version 9.1.0, blocking by ip_address
+[07/Dec/2026 12:05:54] "GET /robots.txt HTTP/1.1" 200 26
+[07/Dec/2026 12:05:54] "GET /sitemap.xml HTTP/1.1" 200 27775
+[07/Dec/2026 12:05:54] "GET /api/seo/?path=/en/products HTTP/1.1" 200 680
+[07/Dec/2026 12:05:54] "GET /ar HTTP/1.1" 200 3723
+[07/Dec/2026 12:05:54,635] - Broken pipe from ('127.0.0.1', 57286)

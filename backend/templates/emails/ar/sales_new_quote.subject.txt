@@ -1,0 +1,1 @@
+طلب عرض سعر جديد — {{ quote.reference }} — {{ quote.name }}

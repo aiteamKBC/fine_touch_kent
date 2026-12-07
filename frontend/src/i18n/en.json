@@ -1,0 +1,224 @@
+{
+  "brand": {
+    "name": "Kent Fine Touch",
+    "legal": "Kent Fine Touch"
+  },
+  "nav": {
+    "home": "Home",
+    "collections": "Collections",
+    "products": "Products",
+    "personalization": "Personalization",
+    "corporate": "Corporate & Government",
+    "about": "About Kent",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "main": "Main navigation",
+    "skip": "Skip to content",
+    "byPiece": "Shop by piece",
+    "sets": "Desk sets",
+    "services": "Our services",
+    "allCollections": "All collections",
+    "allPieces": "All pieces",
+    "cart": "Shopping cart",
+    "cartCount": "Shopping cart ({{count}})",
+    "search": "Search products"
+  },
+  "cta": {
+    "requestQuote": "Request a Quote",
+    "requestQuoteFullSet": "Request a Quote for the Full Set",
+    "exploreCollections": "Explore Collections",
+    "corporateRequest": "Corporate Request",
+    "viewCollection": "View Collection",
+    "viewAll": "View All Products",
+    "addToCart": "Add to Cart",
+    "whatsapp": "Ask on WhatsApp",
+    "designNameplate": "Design Your Nameplate",
+    "personalizeCollection": "Personalize this collection",
+    "submit": "Submit",
+    "sending": "Sending…",
+    "placeOrder": "Place Order",
+    "view": "View",
+    "close": "Close",
+    "retry": "Try again",
+    "backToCollections": "Back to Collections"
+  },
+  "lang": {
+    "switchTo": "العربية",
+    "switchLabel": "Switch to Arabic",
+    "short": "ع"
+  },
+  "hero": {
+    "eyebrow": "Kent Fine Touch · Since {{year}}",
+    "eyebrowNoYear": "Kent Fine Touch",
+    "title": "Elegance Worthy of the Decision-Maker",
+    "subtitle": "Luxury desk sets in natural wood and leather, crafted and personalized for leaders' offices and official institutions.",
+    "featured": "{{name}} Collection",
+    "scroll": "Scroll down"
+  },
+  "essential": {
+    "line1": "Only the Essential,",
+    "line2": "Always the Exceptional",
+    "title": "Only the Essential, Always the Exceptional",
+    "tabsLabel": "Filter by product type"
+  },
+  "tabs": {
+    "all": "All"
+  },
+  "collections": {
+    "title": "The Collections",
+    "intro": "Five collections, each with its own character — from a presidential presence to quiet restraint. All in natural wood and fine leather, all ready to personalize.",
+    "pieces": "{{count}} pieces",
+    "products": "{{count}} products",
+    "heroTitle": "The Kent Collections",
+    "heroBody": "Choose the collection that suits your office, then request a quote for the full set or for individual pieces.",
+    "completeSet": "The complete set",
+    "completeSetBody": "Every piece of the collection in one coordinated composition, ready to personalize with a name or emblem.",
+    "personalizeTitle": "Personalize this collection",
+    "personalizeBody": "We engrave a name and title or an institution's emblem on the nameplate and the set, with a digital proof before production.",
+    "others": "Other collections",
+    "filterType": "Piece type",
+    "filterFinish": "Finish",
+    "allFinishes": "All finishes",
+    "empty": "No pieces match this selection. Try another finish or type."
+  },
+  "products": {
+    "title": "Products",
+    "intro": "Every piece is available on quotation, and most can be personalized with a name or emblem.",
+    "collection": "Collection",
+    "allCollections": "All collections",
+    "empty": "There are no products in this category yet.",
+    "page": "Page {{page}} of {{total}}",
+    "prev": "Previous",
+    "next": "Next",
+    "pagination": "Pagination"
+  },
+  "product": {
+    "priceOnRequest": "Price on request",
+    "finish": "Finish",
+    "addPersonalization": "Add personalization",
+    "materials": "Materials",
+    "dimensions": "Dimensions",
+    "care": "Care",
+    "shipping": "Shipping & Delivery",
+    "shippingBody": "We deliver within Egypt a few business days after confirmation, and ship to the GCC on a quotation that includes delivery. Every piece arrives in a luxury gift box.",
+    "related": "Completes the Set",
+    "personalizable": "Personalizable",
+    "pieces": "{{count}} pieces",
+    "zoom": "Enlarge image",
+    "image": "Image {{n}}",
+    "gallery": "Product images",
+    "breadcrumb": "Breadcrumb",
+    "whatsappText": "I'd like to ask about the {{name}}",
+    "collectionOf": "{{name}} collection",
+    "finishesLabel": "Finishes:"
+  },
+  "reassure": {
+    "quality": "Quality Guaranteed",
+    "packaging": "Luxury Gift Packaging",
+    "discretion": "Full Discretion"
+  },
+  "personalization": {
+    "title": "Your Mark, Engraved in Gold",
+    "body": "We engrave names, titles, company logos and official emblems with exacting precision — with a digital proof for your approval before production."
+  },
+  "craft": {
+    "wood": "Selected Natural Wood",
+    "leather": "Fine Hand-Stitched Leather",
+    "gold": "Precision Gold Engraving"
+  },
+  "trust": {
+    "line": "Trusted by government bodies and leading institutions across Egypt and the Gulf — and we honor their privacy.",
+    "title": "Trust, earned quietly"
+  },
+  "quote": {
+    "title": "Request a Quote",
+    "intro": "Tell us what you need and one of our advisors will contact you within one business day.",
+    "about": "Regarding",
+    "name": "Name",
+    "phone": "Mobile number",
+    "email": "Email",
+    "organization": "Organization / Company",
+    "country": "Country",
+    "quantity": "Quantity",
+    "message": "Message",
+    "optional": "optional",
+    "required": "required",
+    "whatsappFollowUp": "Follow up on WhatsApp",
+    "whatsappText": "My reference is {{ref}}",
+    "errorGeneric": "Your request could not be sent. Check your connection and try again.",
+    "honeypot": "Leave this field empty"
+  },
+  "countries": {
+    "EG": "Egypt",
+    "SA": "Saudi Arabia",
+    "AE": "United Arab Emirates",
+    "KW": "Kuwait",
+    "QA": "Qatar",
+    "BH": "Bahrain",
+    "OM": "Oman",
+    "OTHER": "Other country"
+  },
+  "form": {
+    "required": "This field is required",
+    "invalidEmail": "Invalid email address",
+    "invalidPhone": "Invalid mobile number",
+    "invalidQuantity": "Enter a whole number of 1 or more",
+    "tooLong": "This text is too long",
+    "fileTooLarge": "File exceeds 10 MB"
+  },
+  "success": {
+    "title": "Your request has been received",
+    "body": "Reference {{ref}}. One of our advisors will contact you within one business day.",
+    "next": "One of our advisors will contact you within one business day. Keep this reference for any follow-up."
+  },
+  "contact": {
+    "title": "Get in Touch"
+  },
+  "footer": {
+    "blurb": "Luxury desk sets in natural wood and leather, crafted and personalized for the offices of leaders and institutions across Egypt and the Gulf.",
+    "company": "Company",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "shippingReturns": "Shipping & Returns",
+    "terms": "Terms",
+    "contactUs": "Contact",
+    "rights": "All rights reserved",
+    "social": "Social media",
+    "quickLinks": "Quick links",
+    "personalizePieces": "Personalize pieces",
+    "officeFitOut": "Office fit-outs",
+    "contactBlurb": "We are happy to tell you more about our collections and services."
+  },
+  "theme": {
+    "dark": "Dark mode",
+    "light": "Light mode",
+    "toggle": "Toggle theme"
+  },
+  "cookie": {
+    "text": "We use cookies to improve your experience.",
+    "accept": "Accept",
+    "necessary": "Necessary only",
+    "label": "Cookie notice"
+  },
+  "whatsapp": {
+    "fab": "Chat on WhatsApp"
+  },
+  "placeholder": {
+    "body": "This page is being prepared. Until it is published, we're glad to answer your questions directly."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The link may have changed or the page was removed. Continue from the collections, or get in touch."
+  },
+  "state": {
+    "loading": "Loading…",
+    "error": "This content could not be loaded.",
+    "errorBody": "Check your connection, then try again."
+  },
+  "cart": {
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity"
+  }
+}

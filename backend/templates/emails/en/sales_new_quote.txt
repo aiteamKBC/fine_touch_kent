@@ -1,0 +1,7 @@
+{% autoescape off %}New quote request
+
+{% for label, value in rows %}{% if value %}{{ label }}: {{ value }}
+{% endif %}{% endfor %}
+Open in the admin:
+{{ admin_link }}
+{% endautoescape %}

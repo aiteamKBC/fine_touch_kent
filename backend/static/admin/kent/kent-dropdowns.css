@@ -1,0 +1,110 @@
+/* One dropdown design for admin selects, autocomplete and action/icon menus.
+ * Scoped by the admin template; portal menus inherit the same root tokens. */
+html:root {
+  --admin-dropdown-background: var(--admin-surface);
+  --admin-dropdown-selected: var(--admin-selection-background);
+  --admin-dropdown-selected-text: #4A3528;
+  --admin-dropdown-shadow: 0 14px 32px rgb(57 40 26 / 15%);
+}
+html:root.dark {
+  --admin-dropdown-selected: #433629;
+  --admin-dropdown-selected-text: #D8C3A5;
+  --admin-dropdown-shadow: 0 14px 32px rgb(0 0 0 / 28%);
+}
+html:root .select2-container { min-width: 0; max-width: 100%; font: inherit; }
+html:root .select2-container .select2-selection {
+  min-height: 46px; height: auto; border: 1px solid var(--admin-control-border);
+  border-radius: 12px; background: var(--admin-control-background); color: var(--admin-text);
+  box-shadow: none;
+}
+html:root .select2-container .select2-selection--single .select2-selection__rendered {
+  padding: 10px 14px; padding-inline-end: 42px; line-height: 24px;
+  color: var(--admin-text); text-align: start;
+}
+html:root .select2-container .select2-selection__placeholder { color: var(--admin-text-muted); }
+html:root .select2-container .select2-selection--single .select2-selection__arrow {
+  top: 0; bottom: 0; height: auto; width: 36px; inset-inline-end: 4px; inset-inline-start: auto;
+}
+html:root .select2-container .select2-selection__arrow b {
+  border: solid var(--admin-text); border-width: 0 2px 2px 0;
+  width: 9px; height: 9px; margin-top: -7px; margin-left: -5px; transform: rotate(45deg);
+}
+html:root .select2-container--open .select2-selection__arrow b { transform: rotate(225deg); margin-top: -2px; }
+html:root .select2-container--focus .select2-selection { outline: 2px solid var(--admin-focus); outline-offset: 2px; }
+html:root .select2-dropdown {
+  background: var(--admin-dropdown-background); color: var(--admin-text);
+  border: 1px solid var(--admin-control-border); border-radius: 14px;
+  padding: 6px; box-shadow: var(--admin-dropdown-shadow); overflow: hidden;
+}
+html:root .select2-dropdown--below { margin-top: 6px; }
+html:root .select2-dropdown--above { margin-top: -6px; }
+html:root .select2-results__options { scrollbar-width: thin; }
+html:root .select2-results__option {
+  position: relative; min-height: 44px; padding: 10px 14px; padding-inline-end: 42px;
+  border-radius: 9px; line-height: 1.6; text-align: start; overflow-wrap: anywhere;
+}
+html:root .select2-results__option[aria-selected='true'] {
+  background: var(--admin-dropdown-selected); color: var(--admin-dropdown-selected-text); font-weight: 500;
+}
+html:root .select2-results__option[aria-selected='true']::after {
+  content: '✓'; position: absolute; inset-inline-end: 14px; top: 10px; font-size: 1.25rem; line-height: 1.3;
+}
+html:root .select2-results__option--highlighted[aria-selected] {
+  background: var(--admin-dropdown-selected); color: var(--admin-dropdown-selected-text);
+  outline: 1px solid var(--admin-control-border); outline-offset: -2px;
+}
+html:root .select2-results__option[aria-disabled='true'] { color: var(--admin-text-muted); cursor: not-allowed; }
+html:root .select2-search--dropdown .select2-search__field {
+  background: var(--admin-control-background); color: var(--admin-text);
+  border: 1px solid var(--admin-control-border); border-radius: 8px; padding: 8px;
+}
+html:root .select2-container .select2-selection__choice {
+  background: var(--admin-dropdown-selected); color: var(--admin-dropdown-selected-text);
+  border-color: var(--admin-border-subtle); border-radius: 6px;
+}
+html:root .select2-container .select2-selection__choice__remove { color: inherit; }
+html:root .select2-container--disabled .select2-selection { background: var(--admin-surface-secondary); cursor: not-allowed; }
+html:root .kent-period-form { height: auto; padding: 0; border: 0; background: transparent; min-width: 180px; }
+/* Unfold's anchored and icon-triggered menus, including account and tab menus. */
+html:root :is(nav[x-show],div[x-show='siteDropdownOpen'],div[x-show^='openDropdownId'],.kent-notify-panel) {
+  background: var(--admin-dropdown-background); color: var(--admin-text);
+  border: 1px solid var(--admin-control-border); border-radius: 14px;
+  padding: 6px; box-shadow: var(--admin-dropdown-shadow);
+}
+html:root :is(nav[x-show],div[x-show='siteDropdownOpen']) :is(a,button) {
+  min-height: 44px; max-height: none; border-radius: 9px; padding: 10px 12px;
+  color: var(--admin-text); line-height: 1.6;
+}
+html:root :is(nav[x-show],div[x-show='siteDropdownOpen']) :is(a,button):hover {
+  background: var(--admin-dropdown-selected); color: var(--admin-dropdown-selected-text);
+}
+html:root :is(nav[x-show],div[x-show='siteDropdownOpen']) [aria-current='page'] {
+  background: var(--admin-dropdown-selected); color: var(--admin-dropdown-selected-text);
+}
+
+/* Page toolbars (e.g. the overview's period picker beside “Add set”): one shape for every
+ * control in the row: 44px tall, 8px corners and a 1px stroke, with the calendar icon,
+ * the chosen period and the arrow all inside the one box. */
+html:root .kent-btn { border: 1px solid transparent; border-radius: 8px; }
+html:root .kent-btn-primary { border-color: var(--kent-walnut); }
+html:root .kent-btn-outline { border-color: var(--admin-control-border); }
+html:root body :is(.kent-overview, .kent-dash) .kent-page-actions :is(.kent-btn, .kent-period-form) {
+  box-sizing: border-box; height: 44px; min-height: 44px; font-size: 0.9375rem;
+}
+html:root body :is(.kent-overview, .kent-dash) .kent-page-actions .kent-period-form {
+  display: flex; align-items: center; gap: 4px; min-width: 180px; padding: 0; padding-inline-start: 12px;
+  border: 1px solid var(--admin-control-border); border-radius: 8px;
+  background: var(--admin-control-background); color: var(--admin-text);
+}
+html:root .kent-period-form > .material-symbols-outlined { flex: none; font-size: 1.25rem; }
+html:root .kent-period-form .select2-container {
+  flex: 1; min-width: 0; border: 0; background: transparent; box-shadow: none;
+}
+html:root .kent-period-form .select2-container .select2-selection {
+  min-height: 0; height: 42px; border: 0; border-radius: 8px; background: transparent;
+}
+html:root .kent-period-form .select2-container .select2-selection--single .select2-selection__rendered {
+  padding-block: 0; padding-inline: 6px 40px; line-height: 42px;
+}
+html:root .kent-period-form .select2-container--focus .select2-selection { outline: 0; }
+html:root .kent-period-form:focus-within { outline: 2px solid var(--admin-focus); outline-offset: 2px; }

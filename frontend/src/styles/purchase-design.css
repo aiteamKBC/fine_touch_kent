@@ -1,0 +1,764 @@
+/* Signature and checkout references; scoped to preserve the existing catalog. */
+.signature-page {
+  padding-block: 104px 40px;
+}
+.signature-crumb {
+  margin-bottom: 6px;
+}
+.signature-crumb li[aria-current] {
+  color: var(--fg-muted);
+}
+.signature-heading {
+  text-align: center;
+  margin-bottom: 26px;
+}
+.signature-heading h1 {
+  font-size: clamp(2.125rem, 4.4vw, 3.625rem);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.signature-heading > p {
+  margin-top: 4px;
+  color: var(--fg-muted);
+}
+.signature-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 22px;
+  align-items: stretch;
+}
+.signature-controls,
+.signature-preview {
+  border: 1px solid var(--k-outline);
+  border-radius: 13px;
+  background: var(--k-card);
+}
+.signature-preview {
+  overflow: hidden;
+}
+.signature-controls {
+  padding: 10px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.signature-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--k-outline);
+  padding-bottom: 7px;
+  gap: 8px;
+}
+.signature-tabs button {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 1.3125rem;
+}
+.signature-tabs [aria-pressed='true'],
+.signature-choices [aria-pressed='true'] {
+  background: var(--k-btn-bg);
+  color: var(--k-btn-fg);
+  border-color: var(--gold);
+}
+.signature-product {
+  color: var(--fg-muted);
+}
+/* Each field's label sits above it. */
+.signature-row {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.signature-row > span,
+.signature-row legend {
+  font-weight: 600;
+}
+fieldset.signature-row legend {
+  margin-bottom: 6px;
+}
+.signature-row .field {
+  min-width: 0;
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--k-outline);
+  border-radius: 7px;
+  background: transparent;
+}
+.signature-hint {
+  color: var(--fg-muted);
+  font-size: 0.8125rem;
+}
+.signature-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.signature-choices .choice {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 7px 14px;
+  border: 1px solid var(--k-outline);
+  border-radius: 7px;
+  min-width: 160px;
+  font-size: 1rem;
+}
+.signature-choices i {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #f3e6d0;
+}
+/* Lettering picker: a closed field, opening on a list that writes the name in each script. */
+.font-picker {
+  position: relative;
+  min-width: 0;
+}
+.signature-row .font-picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  text-align: start;
+  cursor: pointer;
+}
+.font-picker-trigger:hover,
+.font-picker-trigger[aria-expanded='true'] {
+  border-color: var(--gold);
+}
+.font-picker-value {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+.font-picker-value > span {
+  font-weight: 600;
+}
+.font-picker-value small {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--k-outline);
+  color: var(--fg-muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.font-picker-chevron {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+.font-picker-trigger[aria-expanded='true'] .font-picker-chevron {
+  transform: rotate(180deg);
+}
+.font-picker-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  max-height: min(72vh, 600px);
+  overflow-y: auto;
+  padding: 12px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 10px;
+  background: var(--k-card);
+  box-shadow: 0 18px 40px #0000004d;
+}
+.font-picker-panel:focus {
+  outline: none;
+}
+.font-picker-panel:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 18px 40px #0000004d;
+}
+.font-picker-group {
+  padding: 2px 10px 8px;
+  color: var(--fg-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.font-picker-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 22px;
+  align-items: center;
+  gap: 14px;
+  min-height: 66px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.font-picker-option + .font-picker-option {
+  border-top: 1px solid var(--k-outline);
+}
+.font-picker-option.is-active,
+.font-picker-option[aria-selected='true'] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--gold) 16%, transparent);
+}
+.font-picker-option.is-active + .font-picker-option,
+.font-picker-option[aria-selected='true'] + .font-picker-option {
+  border-top-color: transparent;
+}
+.font-picker-label {
+  display: grid;
+  line-height: 1.35;
+}
+.font-picker-label > span {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+.font-picker-label small {
+  justify-self: start;
+  color: var(--fg-muted);
+  font-size: 0.8125rem;
+}
+.font-picker-sample {
+  overflow: hidden;
+  font-size: 1.5rem;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.font-picker-check {
+  color: var(--gold-text);
+  visibility: hidden;
+}
+.font-picker-option[aria-selected='true'] .font-picker-check {
+  visibility: visible;
+}
+.font-picker-latin {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--k-outline);
+}
+.font-picker-latin > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  /* Latin names read left to right, as in the design. */
+  direction: ltr;
+}
+.font-picker-latin .font-picker-option {
+  flex: 1 1 auto;
+  grid-template-columns: auto 18px;
+  justify-content: center;
+  min-height: 48px;
+  gap: 6px;
+  border-top: 0;
+}
+.font-picker-latin .font-picker-sample {
+  overflow: visible;
+  font-size: 1.125rem;
+}
+.signature-price {
+  border: 1px solid var(--k-outline);
+  border-radius: 7px;
+  padding: 8px 16px;
+  margin-top: auto;
+}
+.signature-price > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.signature-price dd {
+  font-size: 1.375rem;
+}
+.signature-price > div:last-child {
+  border-top: 1px solid var(--k-outline);
+  margin-top: 5px;
+  padding-top: 5px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.signature-price > div:last-child dd {
+  color: var(--gold-text);
+}
+.signature-controls > .k-btn {
+  width: 100%;
+  font-size: 1.3125rem;
+}
+/* Preview: a titled frame, the photo, then its caption. */
+.signature-preview {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.signature-preview > h2 {
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--k-outline);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+/* The photo fills its frame however tall the form beside it is: it grows from the centre
+   and its sides are cropped, so the engraving overlay stays on the plate. */
+.signature-preview-stage {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  container-type: size;
+}
+.signature-preview-stage .nameplate-photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * 796 / 587));
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 0;
+}
+.signature-preview-note {
+  padding: 10px 18px;
+  border-top: 1px solid var(--k-outline);
+  color: var(--fg-muted);
+  text-align: center;
+}
+.signature-mode-note {
+  min-height: 142px;
+  padding: 16px;
+  color: var(--fg-muted);
+}
+/* Bespoke design: its copy, the upload, the notes and the request, in one row. */
+.signature-custom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.8fr) minmax(0, 1.2fr) auto;
+  gap: 28px;
+  margin-top: 26px;
+  padding: 24px 28px;
+  border: 1px solid var(--k-outline);
+  border-radius: 13px;
+  background: var(--k-card);
+  align-items: center;
+}
+.signature-custom-copy {
+  padding-inline-end: 28px;
+  border-inline-end: 1px solid var(--k-outline);
+}
+.signature-custom-copy h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+.signature-custom-copy p {
+  margin-top: 6px;
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+.signature-custom-notes label {
+  font-weight: 600;
+}
+.signature-custom .field {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--k-outline);
+  border-radius: 7px;
+  background: transparent;
+  resize: vertical;
+}
+.signature-custom-submit {
+  white-space: nowrap;
+}
+.signature-custom .upload-box {
+  padding: 16px 12px;
+  border: 1px dashed var(--k-outline);
+  border-radius: 10px;
+  background: transparent;
+  text-align: center;
+}
+.signature-custom .upload-box label {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+/* Only the icon and the button show here; the file hints stay for screen readers. */
+.signature-custom .upload-box label:not(.upload-choose) > :is(span, small) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.signature-custom .upload-box input {
+  max-width: 100%;
+}
+.signature-custom .upload-box .upload-choose {
+  margin-top: 8px;
+}
+.signature-custom > div > p[role='alert']:empty {
+  display: none;
+}
+.signature-process {
+  padding-top: 24px;
+}
+.signature-process ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 55px;
+  padding-block: 20px;
+}
+.signature-process li {
+  display: flex;
+  align-items: start;
+  gap: 13px;
+}
+.signature-process li > svg {
+  color: var(--gold);
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.signature-process h3 {
+  font-size: 1.5625rem;
+  font-weight: 700;
+}
+.signature-process p {
+  line-height: 1.5;
+}
+.signature-step-number {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--bg);
+  flex: none;
+}
+.signature-proof {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 12px auto 0;
+  padding: 8px 40px;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  font-size: 1.5625rem;
+  font-weight: 700;
+}
+.checkout-reference {
+  padding-top: 76px;
+  padding-bottom: 50px;
+}
+.checkout-hero {
+  position: relative;
+  height: clamp(210px, 22vw, 320px);
+  overflow: hidden;
+  background: #211b16;
+  color: #f3ece2;
+}
+.checkout-hero > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+.checkout-hero > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-inline-start: 60%;
+  background: linear-gradient(to left, #1e1915c9, transparent 70%);
+}
+[dir='rtl'] .checkout-hero > div {
+  padding-inline-start: 0;
+  padding-inline-end: 60%;
+}
+.checkout-hero h1 {
+  font-size: clamp(2.125rem, 4.2vw, 3.375rem);
+  font-weight: 700;
+}
+.checkout-hero p {
+  font-size: 1.1875rem;
+}
+.checkout-hero span {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 12px;
+}
+.checkout-progress {
+  display: flex;
+  justify-content: space-between;
+  max-width: 800px;
+  margin: 26px auto 20px;
+  position: relative;
+}
+.checkout-progress::before {
+  content: '';
+  position: absolute;
+  top: 21px;
+  inset-inline: 40px;
+  height: 1px;
+  background: var(--k-outline);
+}
+.checkout-progress li,
+.checkout-progress a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.checkout-progress svg {
+  background: var(--bg);
+  border: 1px solid var(--k-outline);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+}
+.checkout-progress [aria-current] svg {
+  background: var(--k-btn-bg);
+  color: var(--k-btn-fg);
+}
+.checkout-reference .checkout-banner {
+  margin-bottom: 20px;
+  font-size: 0.875rem;
+}
+.checkout-reference .cart-layout {
+  grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+}
+.checkout-reference .checkout-steps {
+  gap: 18px;
+}
+.checkout-guest {
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--k-line);
+  border-radius: 10px;
+  background: var(--k-card);
+}
+.checkout-guest strong {
+  font-size: 1.375rem;
+  color: var(--gold-text);
+}
+.checkout-guest small {
+  margin-inline-start: auto;
+  color: var(--fg-muted);
+}
+.checkout-reference .checkout-card {
+  padding: 0;
+  background: var(--k-card);
+  border: 1px solid var(--k-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.checkout-reference .form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--k-olive-panel);
+  padding: 7px 18px;
+  margin: 0;
+  border: 0;
+  font-size: 1.6875rem;
+  font-weight: 700;
+}
+.checkout-reference .checkout-grid {
+  padding: 14px 18px;
+  gap: 12px 24px;
+}
+.checkout-reference .field {
+  border: 1px solid var(--k-outline);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  padding: 7px 12px;
+}
+.checkout-reference .pay-options {
+  padding: 12px 16px;
+  gap: 12px;
+}
+.checkout-reference .pay-option {
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.checkout-reference .pay-option.is-selected {
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  border-color: var(--gold);
+}
+.checkout-reference .pay-option strong {
+  font-size: 1.4375rem;
+}
+.checkout-shipping {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  margin: 12px 16px;
+  padding: 10px 16px;
+}
+.checkout-shipping small {
+  display: block;
+  color: var(--fg-muted);
+}
+.checkout-shipping b {
+  margin-inline-start: auto;
+}
+.checkout-reference .cart-summary {
+  background: var(--k-card);
+  border: 1px solid var(--k-line);
+  border-radius: 12px;
+  padding: 18px;
+  position: static;
+}
+.checkout-reference .cart-summary h2 {
+  font-size: 2rem;
+  border-bottom: 1px solid var(--k-line);
+  padding-bottom: 16px;
+}
+.checkout-reference .checkout-items li {
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 10px 14px;
+  border-bottom: 1px solid var(--k-outline);
+  padding: 14px 0;
+}
+.checkout-reference .checkout-items .tile {
+  width: 90px;
+  height: 85px;
+  grid-row: span 2;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.checkout-reference .checkout-items .tile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.checkout-reference .checkout-items li > .num {
+  grid-column: 2;
+  font-size: 1.4375rem;
+}
+.checkout-reference .cart-summary-total {
+  background: var(--k-btn-bg);
+  color: var(--k-btn-fg);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 1.5625rem;
+}
+.checkout-consent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0;
+}
+.checkout-consent input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--gold);
+  flex: none;
+}
+.checkout-consent a {
+  color: var(--gold-text);
+  text-decoration: underline;
+}
+.checkout-reference .cart-summary > .k-btn {
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+}
+@media (max-width: 1000px) {
+  .signature-custom {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .signature-custom-copy {
+    grid-column: 1 / -1;
+    padding-inline-end: 0;
+    padding-bottom: 16px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--k-outline);
+  }
+  .signature-custom-submit {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+  .signature-controls {
+    padding-inline: 12px;
+  }
+  .signature-process ol {
+    gap: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .signature-page {
+    padding-top: 90px;
+  }
+  .signature-workspace,
+  .checkout-reference .cart-layout {
+    grid-template-columns: 1fr;
+  }
+  .signature-preview {
+    grid-row: 1;
+  }
+  .signature-preview-stage {
+    min-height: 0;
+    aspect-ratio: 796 / 587;
+  }
+  .signature-process ol {
+    grid-template-columns: 1fr;
+  }
+  .signature-custom {
+    gap: 16px;
+    padding: 16px;
+  }
+  .signature-proof {
+    font-size: 1.25rem;
+    padding-inline: 20px;
+  }
+  .checkout-hero > div,
+  [dir='rtl'] .checkout-hero > div {
+    padding-inline: 20px;
+    background: linear-gradient(to left, #1e1915d9, #1e191555);
+  }
+  .checkout-guest {
+    flex-wrap: wrap;
+  }
+  .checkout-guest small {
+    margin-inline-start: 0;
+  }
+}
+@media (max-width: 480px) {
+  .signature-custom {
+    grid-template-columns: 1fr;
+  }
+  .signature-custom-submit {
+    justify-self: stretch;
+    white-space: normal;
+  }
+  .font-picker-option {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 18px;
+    gap: 8px;
+    padding-inline: 8px;
+  }
+  .font-picker-sample {
+    font-size: 1.25rem;
+  }
+  .font-picker-latin > div {
+    flex-direction: column;
+  }
+  .signature-choices .choice {
+    min-width: 0;
+  }
+  .signature-price dd {
+    font-size: 1.1875rem;
+  }
+  .checkout-reference .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,7 @@
+{% autoescape off %}طلب عرض سعر جديد
+
+{% for label, value in rows %}{% if value %}{{ label }}: {{ value }}
+{% endif %}{% endfor %}
+فتح الطلب في لوحة التحكم:
+{{ admin_link }}
+{% endautoescape %}

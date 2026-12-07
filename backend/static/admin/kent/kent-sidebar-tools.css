@@ -1,0 +1,45 @@
+/* Header utilities now live with the existing sidebar navigation. */
+html:root #nav-sidebar .kent-sidebar-tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 16px;
+  border-bottom: 1px solid var(--admin-sidebar-border);
+  margin-bottom: 12px;
+  color: var(--admin-sidebar-text);
+}
+html:root #nav-sidebar .kent-sidebar-tools :is(.kent-header-icon,.kent-header-search,.kent-header-preview) {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  margin: 0;
+  border: 1px solid var(--admin-sidebar-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--admin-sidebar-text);
+  cursor: pointer;
+}
+html:root #nav-sidebar .kent-sidebar-tools .kent-header-search { grid-column: 1 / -1; width: 100%; min-width: 0; }
+html:root #nav-sidebar .kent-sidebar-tools .kent-header-search-text { display: inline; font-size: 0.875rem; }
+html:root #nav-sidebar .kent-sidebar-tools .kent-header-preview { grid-column: 1 / -1; width: 100%; min-width: 0; white-space: nowrap; }
+html:root #nav-sidebar .kent-sidebar-tools .kent-header-preview-text { display: inline; }
+html:root #nav-sidebar .kent-language-switch { grid-column: span 2; display: flex; margin: 0; padding: 3px; gap: 3px; height: 44px; min-width: 0; border-color: var(--admin-sidebar-border); background: transparent; }
+html:root #nav-sidebar .kent-language-switch button { flex: 1; min-width: 0; min-height: 0; padding: 0 6px; color: var(--admin-sidebar-text); }
+html:root #nav-sidebar .kent-language-switch button[aria-pressed='true'] { background: var(--admin-sidebar-active-background); color: var(--admin-sidebar-active-text); }
+html:root #nav-sidebar .kent-sidebar-tools :is(.kent-header-icon,.kent-header-search,.kent-header-preview):hover { background: var(--admin-sidebar-hover-background); color: var(--admin-sidebar-hover-text); }
+html:root #nav-sidebar .kent-sidebar-tools > .kent-header-icon, html:root #nav-sidebar .kent-notify > summary { width: 100%; height: 44px; }
+html:root #nav-sidebar .kent-notify { min-width: 0; }
+html:root #nav-sidebar .kent-notify-count { top: -5px; inset-inline-end: -4px; border: 2px solid var(--admin-sidebar-background); height: 22px; min-width: 22px; line-height: 18px; background: var(--admin-sidebar-active-background); color: var(--admin-sidebar-active-text); }
+/* Expand inside the drawer so notifications cannot be clipped off-screen. */
+html:root #nav-sidebar .kent-notify[open] { grid-column: 1 / -1; }
+html:root #nav-sidebar .kent-notify-panel { position: static; width: 100%; max-width: 100%; margin-top: 8px; max-height: 35dvh; overflow-y: auto; }
+html:root .kent-mobile-sidebar-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 1px solid var(--admin-control-border); border-radius: 6px; background: var(--admin-surface); color: var(--admin-text); cursor: pointer; }
+@media (min-width: 1280px) {
+  html:root .kent-mobile-sidebar-toggle { display: none; }
+}

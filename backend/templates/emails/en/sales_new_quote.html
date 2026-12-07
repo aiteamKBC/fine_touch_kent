@@ -1,0 +1,7 @@
+{% extends "emails/base.html" %}
+{% block title %}New quote request{% endblock %}
+{% block content %}
+{% include "emails/_heading.html" with heading="New quote request" %}
+{% include "emails/_rows.html" %}
+<p style="margin:0;"><a href="{{ admin_link }}" style="display:inline-block;padding:12px 24px;background:#1A1714;color:#F6F2EC;text-decoration:none;border-radius:2px;">Open in the admin</a></p>
+{% endblock %}

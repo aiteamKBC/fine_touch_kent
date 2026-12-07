@@ -1,0 +1,252 @@
+/* Approved dashboard: ivory workspace, walnut navigation, restrained brass accents. */
+:root {
+  /* Loaded after Unfold: both themes use the same interface font (kent-type.css). */
+  --font-sans: 'Noto Sans Arabic', 'Inter', Tahoma, Arial, sans-serif;
+  --kent-panel: #fcf9f5;
+  --kent-panel-head: #eee5d9;
+  --kent-line: #ddcbbb;
+  --kent-ink: #30251d;
+  --kent-muted: #786658;
+  --kent-gold: #a4793d;
+  --kent-olive-bg: #e0e0bd;
+  --kent-olive: #52602d;
+}
+/* Dark changes colour only; spacing, typography and grids stay shared with light. */
+html.dark {
+  color-scheme: dark;
+  --kent-panel: #302923;
+  --kent-panel-head: #3c332b;
+  --kent-line: #685646;
+  --kent-ink: #f5eee4;
+  --kent-muted: #d0bfae;
+  --kent-walnut: #dfc59d;
+  --kent-gold: #d7b67d;
+  --kent-olive-bg: #424a31;
+  --kent-olive: #e0e8b6;
+  --kent-field: #28221d;
+  --color-base-100: #f5eee4;
+  --color-base-200: #e8dacc;
+  --color-base-300: #d0bfae;
+  --color-base-400: #bca994;
+  --color-base-500: #a18c77;
+  --color-base-700: #685646;
+  --color-base-800: #3c332b;
+  --color-base-900: #24201c;
+  --color-base-950: #1c1815;
+  --color-primary-500: #dfc59d;
+  --color-primary-600: #e7cfac;
+}
+body, .font-sans, input, select, textarea, button {
+  font-family: var(--font-sans);
+}
+html.dark body, html.dark #main, html.dark #main > div:first-child {
+  background: #24201c;
+  color: var(--kent-ink);
+}
+html.dark .kent-card {
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+html.dark .kent-overview-rule span { background: var(--kent-line); }
+html.dark .kent-overview .kent-badge-sent,
+html.dark .kent-badge-low { background: #594323; color: #ffdda2; }
+html.dark .kent-badge-out { background: #57332c; color: #ffcab7; }
+html.dark .kent-header-preview,
+html.dark .kent-header-search,
+html.dark .kent-period-form,
+html.dark .kent-order-search input,
+html.dark .kent-order-search button,
+html.dark .kent-filter-link { border-color: #9c8164; }
+html.dark input::placeholder, html.dark textarea::placeholder {
+  color: #bca994;
+  opacity: 1;
+}
+html.dark :is(input, select, textarea, button, a):focus-visible {
+  outline: 2px solid var(--kent-gold);
+  outline-offset: 3px;
+}
+html:not(.dark) body, html:not(.dark) #main, html:not(.dark) #main > div:first-child {
+  background: #f7f2eb;
+}
+#nav-sidebar, #nav-sidebar-inner {
+  background: linear-gradient(110deg, #2b2119, #201a15 75%) !important;
+  color: #f7f0e7;
+  border-color: #4d3c2c;
+}
+#nav-sidebar-inner > div:first-child {
+  height: 100px;
+  margin-bottom: 5px;
+  border: 0;
+  justify-content: center;
+}
+#nav-sidebar-inner > div:first-child > div { justify-content: center; height: 90px; }
+#nav-sidebar-inner > div:first-child img { max-width: 130px; max-height: 70px; width: auto; height: auto; }
+#nav-sidebar-apps a, #nav-sidebar-apps h2, #nav-sidebar-apps .material-symbols-outlined {
+  color: #f7f0e7 !important;
+}
+#nav-sidebar-apps a { min-height: 43px; border-radius: 6px; font-size: 0.9375rem; }
+#nav-sidebar-apps a:hover { background: #4b382a !important; }
+#nav-sidebar-apps a.active {
+  background: linear-gradient(90deg, #493427, #66513c) !important;
+  border-inline-start: 3px solid #e7c180;
+  color: #fff !important;
+}
+#nav-sidebar-apps h2 { margin-block: 10px 4px; }
+#nav-sidebar-apps hr { border-color: #574332; }
+#nav-sidebar-inner > div:last-child { border-color: #574332; color: #f7f0e7; }
+#nav-sidebar-inner > div:last-child > div { color: #f7f0e7; }
+#nav-sidebar-inner > div:last-child > div:hover { background: #443326; }
+#nav-sidebar-inner > div:last-child > div .text-important,
+#nav-sidebar-inner > div:last-child > div .material-symbols-outlined { color: #f7f0e7; }
+.kent-theme-label { border-radius: 30px; padding: 5px 18px; background: #706d4c; color: #fff; white-space: nowrap; font-weight: 600; }
+.kent-header-preview { background: transparent; color: var(--kent-ink); border: 1px solid #ab927c; border-radius: 7px; }
+html.dark .kent-header-preview { color: var(--kent-ink); }
+.kent-header-search { border-color: #ab927c; min-width: 200px; }
+.kent-overview { gap: 22px; padding: 0 10px 20px; }
+.kent-overview-crumb { font-size: 0.875rem; color: var(--kent-muted); margin-block: 0 -6px; }
+.kent-overview .kent-page-title { padding: 0; border: 0; }
+.kent-overview .kent-page-title h1 { font-size: 2.125rem; font-weight: 700; }
+.kent-overview .kent-page-title p { font-size: 0.9375rem; margin-top: 8px; }
+.kent-overview .kent-page-actions { align-items: center; gap: 20px; }
+.kent-period-form { display: flex; align-items: center; gap: 8px; border: 1px solid #ab927c; border-radius: 7px; padding-inline: 12px; background: var(--kent-panel); height: 42px; }
+.kent-period-form select { border: 0; background: transparent; color: var(--kent-ink); padding: 4px 10px; min-width: 120px; font: inherit; }
+.kent-overview-rule { display: flex; align-items: center; gap: 20px; font-size: 1.125rem; font-weight: 600; margin-top: 6px; }
+.kent-overview-rule span { height: 1px; background: #cbb39a; flex: 1; }
+.kent-overview .kent-stats { gap: 16px; }
+.kent-overview .kent-stat { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 16px 22px; min-height: 158px; }
+.kent-stat-icon { position: absolute; inset-inline-start: 18px; top: 18px; color: var(--kent-gold); font-size: 2.0625rem; font-weight: 300; }
+.kent-overview .kent-stat-label { font-size: 1rem; font-weight: 600; padding-inline: 25px; text-align: center; }
+.kent-overview .kent-stat-value { font-size: clamp(26px, 2.6vw, 38px); font-weight: 700; white-space: nowrap; }
+.kent-overview .kent-stat small { font-size: 0.875rem; color: var(--kent-muted); text-align: center; }
+.kent-overview-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr); gap: 18px; margin-top: 8px; }
+.kent-overview-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+.kent-overview-panel-head h2 { font-size: 1.25rem; font-weight: 700; }
+.kent-overview-panel-head .kent-link { font-weight: 400; font-size: 0.875rem; }
+.kent-table-scroll { overflow-x: auto; padding: 0 14px 22px; }
+.kent-overview .kent-table th { font-weight: 600; color: var(--kent-ink); background: var(--kent-panel-head); }
+.kent-overview .kent-table th:first-child { border-start-start-radius: 8px; }
+.kent-overview .kent-table th:last-child { border-start-end-radius: 8px; }
+.kent-overview .kent-table td { padding: 9px 12px; border-top: 0; border-bottom: 1px solid var(--kent-line); }
+.kent-overview .kent-table td:first-child a:hover { text-decoration: underline; }
+.kent-overview .kent-badge { border-radius: 7px; padding: 3px 12px; font-size: 0.875rem; white-space: nowrap; }
+.kent-overview .kent-badge::before { display: none; }
+.kent-overview .kent-badge-sent { background: #f5dfba; color: #8b5717; }
+.kent-order-fulfillment { display: block; font-size: 0.875rem; color: var(--kent-muted); padding-top: 2px; }
+.kent-order-search { display: flex; justify-content: flex-end; gap: 7px; padding: 0 18px 12px; }
+.kent-order-search input { border: 1px solid #ab927c; border-radius: 6px; background: transparent; color: var(--kent-ink); padding: 5px 12px; width: 260px; max-width: calc(100% - 80px); font-size: 0.875rem; }
+.kent-order-search button, .kent-filter-link { display: grid; place-items: center; width: 34px; border: 1px solid #ab927c; border-radius: 6px; }
+.kent-order-search .material-symbols-outlined { font-size: 1.25rem; }
+.kent-overview-attention ul { padding: 0 12px; }
+.kent-overview-attention li a { display: flex; align-items: center; gap: 13px; padding: 14px 12px; border: 1px solid var(--kent-line); border-radius: 9px; }
+.kent-overview-attention li + li { margin-top: 3px; }
+.kent-overview-attention li .material-symbols-outlined { color: var(--kent-gold); font-size: 1.8125rem; }
+.kent-overview-attention li div { flex: 1; }
+.kent-overview-attention li strong { display: block; font-size: 1rem; }
+.kent-overview-attention li small { color: var(--kent-muted); }
+.kent-overview-stock { display: flex; justify-content: center; padding: 12px; }
+.kent-overview-stock .kent-btn { height: 36px; font-size: 0.875rem; }
+.kent-overview-bottom { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; }
+.kent-overview-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 4px 14px 14px; }
+.kent-overview-quick a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: 1px solid var(--kent-line); border-radius: 10px; padding: 20px 10px; text-align: center; }
+.kent-overview-quick a:hover { background: var(--kent-panel-head); }
+.kent-overview-quick .material-symbols-outlined { font-size: 2.25rem; color: var(--kent-gold); font-weight: 300; }
+.kent-overview-updates { padding: 0 14px 14px; }
+.kent-overview-updates li { display: flex; align-items: start; gap: 15px; border-top: 1px solid var(--kent-line); padding-block: 12px; }
+.kent-overview-updates .material-symbols-outlined { color: var(--kent-gold); font-size: 1.75rem; padding-top: 5px; }
+.kent-overview-updates li > div { flex: 1; min-width: 0; }
+.kent-overview-updates p { color: var(--kent-muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+.kent-overview-updates time { font-size: 0.875rem; color: var(--kent-muted); direction: ltr; white-space: nowrap; }
+.kent-overview-details summary { padding: 14px 18px; cursor: pointer; font-weight: 600; }
+.kent-overview-task-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 16px; }
+.kent-overview-task-list a { display: grid; grid-template-columns: 1fr auto; border: 1px solid var(--kent-line); border-radius: 8px; padding: 12px; }
+.kent-overview-task-list span { grid-row: 2; color: var(--kent-muted); }
+.kent-overview-task-list b { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+@media (max-width: 1300px) {
+  .kent-theme-label { display: none; }
+  .kent-header-search { min-width: 150px; }
+  .kent-overview-grid { grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); }
+  .kent-stat-icon { font-size: 1.625rem; inset-inline-start: 10px; }
+}
+@media (max-width: 1000px) {
+  .kent-overview .kent-stats { grid-template-columns: repeat(2, 1fr); }
+  .kent-overview-grid, .kent-overview-bottom { grid-template-columns: 1fr; }
+  .kent-header-search { min-width: 0; }
+}
+@media (max-width: 640px) {
+  .kent-overview { padding-inline: 0; gap: 16px; }
+  .kent-overview .kent-page-actions { width: 100%; justify-content: space-between; gap: 8px; }
+  .kent-overview .kent-stat { min-height: 145px; padding-inline: 8px; }
+  .kent-overview .kent-stat-label { font-size: 0.875rem; padding-top: 26px; padding-inline: 0; }
+  .kent-overview .kent-stat-value { font-size: 1.5rem; }
+  .kent-overview-quick { gap: 6px; }
+  .kent-overview-quick a { font-size: 0.875rem; padding-inline: 5px; }
+  .kent-overview-task-list { grid-template-columns: 1fr; }
+  .kent-header-tools { gap: 4px; margin-inline-end: 0; }
+  .kent-header-preview { padding-inline: 7px; font-size: 0.875rem; }
+}
+
+/* Order delivery: where every real order stands, one tile per status. */
+.kent-delivery .kent-overview-panel-head { flex-wrap: wrap; }
+.kent-delivery-summary { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.9375rem; color: var(--kent-muted); }
+.kent-delivery-summary b { color: var(--kent-ink); font-size: 1.125rem; margin-inline-start: 4px; }
+.kent-delivery-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 0 20px 20px; list-style: none; }
+.kent-delivery-steps a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; border: 1px solid var(--kent-line); border-radius: 10px; text-align: center; color: var(--kent-ink); }
+.kent-delivery-steps a:hover { background: var(--kent-hover, var(--kent-panel-head)); }
+.kent-delivery-steps strong { font-size: 1.625rem; line-height: 1.2; }
+.kent-delivery-steps span { font-size: 0.9375rem; color: var(--kent-muted); }
+.kent-delivery-steps .kent-delivery-new { border-top: 3px solid #c47a2c; }
+.kent-delivery-steps .kent-delivery-sent { border-top: 3px solid #a8894f; }
+.kent-delivery-steps .kent-delivery-done { border-top: 3px solid #5d6b43; }
+.kent-delivery-steps .kent-delivery-muted { border-top: 3px solid var(--kent-line); }
+@media (max-width: 900px) { .kent-delivery-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Compact overview: smaller type, cards and spacing on the dashboard page only (the sidebar
+   keeps its size). `html:root body` outranks the earlier sizes in kent-comfort/kent-header. */
+html:root body .kent-overview { gap: 16px; padding-block: 4px 16px; }
+html:root body .kent-overview-crumb { font-size: 0.875rem; }
+html:root body .kent-overview .kent-page-title h1 { font-size: 1.625rem; line-height: 1.4; }
+html:root body .kent-overview .kent-page-title p { font-size: 0.875rem; margin-top: 2px; }
+html:root body .kent-overview .kent-page-head { gap: 16px; }
+html:root body .kent-overview .kent-page-actions { gap: 10px; }
+html:root body .kent-overview .kent-page-actions :is(.kent-btn, .kent-period-form) { min-height: 38px; height: 38px; font-size: 0.875rem; }
+html:root body .kent-overview .kent-period-form select { min-height: 0; height: 36px; padding-block: 0; font-size: 0.875rem !important; }
+html:root body .kent-overview-rule { font-size: 0.9375rem; margin-top: 0; }
+html:root body .kent-overview .kent-stats { gap: 14px; }
+html:root body .kent-overview .kent-stat { min-height: 0; padding: 16px 14px; gap: 4px; }
+html:root body .kent-overview .kent-stat-icon { font-size: 1.5rem; top: 14px; inset-inline-start: 14px; }
+html:root body .kent-overview .kent-stat-label { font-size: 0.875rem; }
+html:root body .kent-overview .kent-stat-value { font-size: clamp(22px, 2vw, 28px); line-height: 1.3; }
+html:root body .kent-overview .kent-stat small { font-size: 0.875rem; line-height: 1.5; }
+html:root body .kent-overview-grid { gap: 16px; margin-top: 0; }
+html:root body .kent-overview-panel-head { padding: 12px 16px; gap: 12px; }
+html:root body .kent-overview-panel-head h2 { font-size: 1.0625rem; }
+html:root body .kent-overview .kent-table :is(th, td) { font-size: 0.875rem; padding: 9px 12px; line-height: 1.55; }
+html:root body .kent-overview .kent-badge { font-size: 0.875rem; line-height: 1.6; padding: 1px 10px; }
+html:root body .kent-overview .kent-order-search { padding: 0 16px 10px; }
+html:root body .kent-overview .kent-order-search :is(input, button, .kent-filter-link) { min-height: 38px; height: 38px; font-size: 0.875rem !important; }
+html:root body .kent-overview .kent-order-search :is(button, .kent-filter-link) { min-width: 38px; width: 38px; }
+/* The site-wide input rule (kent-comfort.css) is as specific as this one and loads later. */
+html:root body .kent-overview .kent-order-search input { min-height: 38px !important; height: 38px !important; }
+html:root body .kent-overview .kent-table-scroll { padding: 0 12px 14px; }
+html:root body .kent-overview-attention ul { padding: 0 10px; }
+html:root body .kent-overview-attention li a { padding: 10px 12px; gap: 10px; }
+html:root body .kent-overview-attention li + li { margin-top: 8px; }
+html:root body .kent-overview-attention li .material-symbols-outlined { font-size: 1.5rem; }
+html:root body .kent-overview-attention li strong { font-size: 0.9062rem; }
+html:root body .kent-overview-attention li small { font-size: 0.875rem; line-height: 1.5; }
+html:root body .kent-overview-stock { padding: 10px; }
+html:root body .kent-delivery-summary { font-size: 0.875rem; }
+html:root body .kent-delivery-summary b { font-size: 1rem; }
+html:root body .kent-delivery-steps { gap: 10px; padding: 0 16px 16px; }
+html:root body .kent-delivery-steps a { padding: 10px 8px; gap: 2px; }
+html:root body .kent-delivery-steps strong { font-size: 1.3125rem; }
+html:root body .kent-delivery-steps span { font-size: 0.875rem; }
+html:root body .kent-overview-quick { gap: 10px; padding: 2px 12px 12px; }
+html:root body .kent-overview-quick a { padding: 14px 8px; gap: 8px; font-size: 0.875rem; }
+html:root body .kent-overview-quick .material-symbols-outlined { font-size: 1.75rem; }
+html:root body .kent-overview-updates li { padding-block: 9px; gap: 12px; }
+html:root body .kent-overview-updates .material-symbols-outlined { font-size: 1.375rem; }
+@media (max-width: 640px) {
+  html:root body .kent-overview .kent-stat { padding: 14px 8px; }
+  html:root body .kent-overview .kent-stat-label { font-size: 0.875rem; padding-top: 22px; }
+  html:root body .kent-overview .kent-page-title h1 { font-size: 1.375rem; }
+}

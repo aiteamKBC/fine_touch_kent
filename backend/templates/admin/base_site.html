@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% load i18n unfold kent_admin static %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/css/vendor/select2/select2.css' %}"><link rel="stylesheet" href="{% static 'admin/kent/kent-overview.css' %}"><link rel="stylesheet" href="{% static 'admin/kent/kent-palette.css' %}?v=20261207"><link rel="stylesheet" href="{% static 'admin/kent/kent-comfort.css' %}?v=20261207-standard"><link rel="stylesheet" href="{% static 'admin/kent/kent-header.css' %}?v=20261207-standard"><link rel="stylesheet" href="{% static 'admin/kent/kent-colors.css' %}?v=20261207"><link rel="stylesheet" href="{% static 'admin/kent/kent-sidebar-tools.css' %}?v=20261207-2"><script src="{% static 'admin/kent/kent-comfort.js' %}?v=20261207-standard" defer></script><link rel="stylesheet" href="{% static 'admin/kent/kent-dropdowns.css' %}?v=20261207-2"><script src="{% static 'admin/kent/kent-dropdowns.js' %}?v=20261207-1" data-jquery="{% static 'admin/js/vendor/jquery/jquery.js' %}" data-select2="{% static 'admin/js/vendor/select2/select2.full.js' %}" defer></script><link rel="stylesheet" href="{% static 'admin/kent/kent-type.css' %}?v=20261207">{% endblock %}
+{% block extrahead %}{{ block.super }}<script>try { if (!localStorage.getItem('adminTheme')) localStorage.setItem('adminTheme', JSON.stringify('light')); } catch (e) {}</script>{% endblock %}
+
+{% comment %}
+Every admin page shares sidebar navigation and tools; the content keeps its page heading.
+{% endcomment %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block header %}
+    {% if has_permission and not is_popup %}
+        <div class="kent-admin-page-heading">
+            <button type="button" class="kent-mobile-sidebar-toggle" x-on:click="sidebarToggle()" aria-label="{% translate 'Toggle navigation' %}">
+                <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+            </button>
+            {% include 'unfold/helpers/welcomemsg.html' %}
+            {% include 'unfold/helpers/userlinks.html' %}
+        </div>
+    {% endif %}
+{% endblock %}

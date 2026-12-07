@@ -1,0 +1,178 @@
+/* Compact dark footer (client reference), the same in both site themes. */
+html:root .kent-foot {
+  background: #1c1916;
+  color: #f4eee4;
+  border-top: 1px solid #51463b;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.kent-foot-inner {
+  width: min(1320px, calc(100% - 64px));
+  margin-inline: auto;
+}
+.kent-foot-main {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr) auto;
+  align-items: start;
+  padding-block: 22px 18px;
+}
+.kent-foot-main > * + * {
+  border-inline-start: 1px solid #51463b;
+  padding-inline-start: 28px;
+  margin-inline-start: 28px;
+}
+.kent-foot-logo {
+  display: inline-block;
+}
+.kent-foot-logo img {
+  display: block;
+  height: 60px;
+  width: auto;
+}
+.kent-foot-brand p {
+  max-width: 260px;
+  margin: 8px 0 0;
+  color: #c2b6a7;
+}
+.kent-foot-col h2 {
+  margin: 0 0 6px;
+  color: #c4a878;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.kent-foot-col ul,
+.kent-foot-bottom ul,
+.kent-foot-social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.kent-foot-col li + li {
+  margin-top: 2px;
+}
+html:root .kent-foot-col a,
+html:root .kent-foot-col button {
+  color: #e6ddd0;
+  font: inherit;
+  background: none;
+  padding: 0;
+  text-align: start;
+}
+.kent-foot-tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  align-self: center;
+}
+html:root .kent-foot .kent-foot-lang {
+  height: 36px;
+  min-width: 0;
+  padding: 0;
+  color: #f4eee4;
+  font-size: 0.875rem;
+}
+.kent-foot-social {
+  display: flex;
+  gap: 6px;
+}
+.kent-foot-social a,
+.kent-foot-social-off {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  color: #f4eee4;
+}
+.kent-foot-social-off {
+  color: #8d7d6b;
+}
+.kent-foot-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+  border-top: 1px solid #51463b;
+  color: #c2b6a7;
+  font-size: 0.875rem;
+}
+.kent-foot-bottom ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+html:root .kent-foot-bottom a {
+  color: #c2b6a7;
+}
+.kent-foot-bottom p {
+  margin: 0;
+}
+html:root .kent-foot a:hover,
+html:root .kent-foot button:hover {
+  color: #d8c3a5;
+}
+html:root .kent-foot :focus-visible {
+  outline: 2px solid #d8c3a5;
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  .kent-foot-inner {
+    width: calc(100% - 48px);
+  }
+  .kent-foot-main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 0;
+  }
+  .kent-foot-brand,
+  .kent-foot-tools {
+    grid-column: 1 / -1;
+  }
+  .kent-foot-main > * + * {
+    margin-inline-start: 0;
+  }
+  .kent-foot-main > .kent-foot-col:nth-child(2),
+  .kent-foot-tools {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+  .kent-foot-main > .kent-foot-col {
+    padding-inline: 16px;
+  }
+  .kent-foot-main > .kent-foot-col:nth-child(2) {
+    padding-inline-start: 0;
+  }
+}
+@media (max-width: 639px) {
+  .kent-foot-inner {
+    width: calc(100% - 32px);
+  }
+  .kent-foot-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kent-foot-main > .kent-foot-col:nth-child(4) {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+  .kent-foot-main > .kent-foot-col:nth-child(3) {
+    padding-inline-end: 0;
+  }
+  .kent-foot-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+@media (min-width: 1280px) and (max-width: 1439px) {
+  html:root .site-header-inner {
+    gap: 12px;
+  }
+  html:root .site-header .site-desktop-nav > ul {
+    gap: 12px;
+  }
+  html:root .site-header-actions {
+    gap: 4px;
+  }
+}

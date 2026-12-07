@@ -1,0 +1,10 @@
+{% autoescape off %}حضرة {{ quote.name }}،
+
+نشكركم على اهتمامكم بمنتجات كنت فاين تاتش. رقم طلبكم {{ quote.reference }}، وسيتواصل معكم أحد مستشارينا خلال يوم عمل واحد.
+
+{% for label, value in rows %}{% if value %}{{ label }}: {{ value }}
+{% endif %}{% endfor %}{% if site.whatsapp %}
+واتساب: https://wa.me/{{ site.whatsapp }}{% endif %}
+
+{{ site.company_name }}
+{% endautoescape %}

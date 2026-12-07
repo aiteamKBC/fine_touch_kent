@@ -1,0 +1,24 @@
+# Development: database only. Run Django and Vite locally (see README).
+#   docker compose -f docker-compose.dev.yml up -d
+name: kent-dev
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: kent
+      POSTGRES_USER: kent
+      POSTGRES_PASSWORD: kent
+    ports:
+      # Host port 5433 by default so it doesn't clash with a local Postgres on 5432.
+      - "${KENT_DEV_DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kent -d kent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata_dev:
