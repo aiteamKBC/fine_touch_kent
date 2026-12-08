@@ -43,6 +43,13 @@ export function Header({ home = false }: { home?: boolean }) {
       section: ['/products'],
     },
     {
+      // Jumps to the catalogue section on the home page (KentHomePage, id="home-catalogue").
+      id: 'catalogue',
+      label: tr('الكتالوج', 'Catalogue'),
+      to: lp(lang) + '#home-catalogue',
+      section: [],
+    },
+    {
       id: 'services',
       label: t('nav.services'),
       to: lp(lang, '/corporate'),

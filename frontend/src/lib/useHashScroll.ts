@@ -27,15 +27,28 @@ export function useHashScroll() {
     const firstLoad = before === null || before.key === location.key
     const samePage = !firstLoad && pagePath(before.pathname) === pagePath(location.pathname)
 
+    const id = decodeURIComponent(location.hash.slice(1))
+    const hasTarget = Boolean(id) && id !== 'main'
+
     if (!firstLoad && !samePage) {
-      // A new page opens at its top; back / forward is left to ScrollRestoration.
-      if (navigationType !== 'POP') window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-      return
+      // Back / forward is left to ScrollRestoration.
+      if (navigationType === 'POP') return
+      // A new page opens at its top, unless the link points at one of its sections
+      // (e.g. the header's “Catalogue” → /#home-catalogue), which is scrolled to below.
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      if (!hasTarget) return
     }
 
-    const id = decodeURIComponent(location.hash.slice(1))
-    if (!id || id === 'main') return
-    if (!firstLoad && before.hash === location.hash && before.search === location.search) return
+    if (!hasTarget) return
+    // A language switch or filter change keeps the hash: stay put. Clicking the same `#id`
+    // link again (same path, search and hash) scrolls back to it.
+    if (
+      !firstLoad &&
+      samePage &&
+      before.hash === location.hash &&
+      (before.pathname !== location.pathname || before.search !== location.search)
+    )
+      return
     let cancelled = false
     let userScrolled = false
     const timers: number[] = []
