@@ -1,4 +1,4 @@
-import type { Lang } from './i18n-config'
+﻿import type { Lang } from './i18n-config'
 
 // No runtime imports here: tests/api.test.mjs loads this file on its own.
 
@@ -17,7 +17,7 @@ function apiUrl(path: string, lang?: Lang): URL {
   return url
 }
 
-/** Thin fetch wrapper for the Django REST API (spec §11). Paths are relative to /api/. */
+/** Thin fetch wrapper for the Django REST API (spec Â§11). Paths are relative to /api/. */
 export async function apiGet<T>(path: string, lang?: Lang, init?: RequestInit): Promise<T> {
   const url = apiUrl(path, lang)
   const headers = new Headers(init?.headers)
@@ -57,7 +57,7 @@ export async function apiPost<T>(
   return body as T
 }
 
-/** Field errors from a DRF 400 response: { field: ["message"] } → { field: "message" }. */
+/** Field errors from a DRF 400 response: { field: ["message"] } â†’ { field: "message" }. */
 export function fieldErrors(error: unknown): Record<string, string> {
   if (!(error instanceof ApiError) || error.status !== 400 || !error.body) return {}
   const out: Record<string, string> = {}
@@ -86,3 +86,4 @@ export function formErrorMessage(
   if (unhandled) return unhandled[1]
   return errorDetail(error) ?? (Object.keys(errors).length === 0 ? fallback : undefined)
 }
+

@@ -1296,31 +1296,6 @@
 .k-btn.is-in-cart svg {
   color: var(--gold-text);
 }
-.mini-cart {
-  position: fixed;
-  bottom: 24px;
-  inset-inline-end: 24px;
-  z-index: 30;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 22px;
-  border-radius: 999px;
-  background: var(--k-btn-bg);
-  color: var(--k-btn-fg);
-  font-size: 1rem;
-  font-weight: 700;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
-}
-.mini-cart > i {
-  width: 1px;
-  height: 20px;
-  background: currentColor;
-  opacity: 0.3;
-}
-body:has(.mini-cart) .whatsapp-fab {
-  bottom: 88px;
-}
 
 /* ------------------------------------------------------------------ order result (23) */
 

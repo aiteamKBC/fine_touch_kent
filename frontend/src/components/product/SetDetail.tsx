@@ -7,14 +7,14 @@ import { Availability, Price, RuleTitle } from '@/components/home/ShopBits'
 import { AccordionItem } from '@/components/ui/Accordion'
 import { QtyStepper } from '@/components/ui/QtyStepper'
 import { SwatchDot } from '@/components/ui/Swatch'
-import { cx, formatNumber, formatPrice } from '@/lib/format'
+import { cx, formatNumber } from '@/lib/format'
 import { useHomeContent } from '@/lib/homeContent'
 import type { Lang } from '@/lib/i18n-config'
 import { cartLineFor, setTitle } from '@/lib/shop'
 import { useCartToggle } from '@/lib/useCartToggle'
 import type { Finish, ProductDetail, ProductImage, SetComponent } from '@/lib/types'
 import { lp, useLang } from '@/lib/useLang'
-import { cartCount, cartSubtotal, useCart } from '@/stores/cart'
+import { useCart } from '@/stores/cart'
 import { useQuote } from '@/stores/quote'
 import { NameplatePhoto } from './NameplatePhoto'
 import { ProductGallery } from './ProductGallery'
@@ -204,25 +204,6 @@ function PieceCard({
         <div className="piece-card-media" />
       )}
     </article>
-  )
-}
-
-/** Floating cart summary, bottom corner (design 22). */
-function MiniCart() {
-  const lang = useLang()
-  const lines = useCart((s) => s.lines)
-  const open = useCart((s) => s.openDrawer)
-  const count = cartCount(lines)
-  if (!count) return null
-  return (
-    <button type="button" className="mini-cart" onClick={open}>
-      <ShoppingCart size={18} strokeWidth={1.5} aria-hidden="true" />
-      <span>
-        {lang === 'ar' ? 'السلة' : 'Cart'} (<span className="num">{count}</span>)
-      </span>
-      <i aria-hidden="true" />
-      <strong className="num">{formatPrice(cartSubtotal(lines), lang)}</strong>
-    </button>
   )
 }
 
@@ -618,7 +599,6 @@ export function SetDetail({ product }: { product: ProductDetail }) {
       </div>
 
       <SetAlbum open={albumOpen} onClose={() => setAlbumOpen(false)} title={title} photos={album} />
-      <MiniCart />
     </div>
   )
 }

@@ -168,6 +168,40 @@ export default function KentHomePage() {
         </ul>
       </HomeBlock>
       <HomeBlock
+        blockKey="sets"
+        className="kh-wrap kh-section"
+        id="home-sets"
+        aria-labelledby="kh-sets-title"
+      >
+        <div className="kh-heading">
+          <div>
+            <h2 id="kh-sets-title">
+              {copy('sets', 'title', tr('أطقم تليق بمكتبكم', 'Sets worthy of your desk'))}
+            </h2>
+            <p>
+              {tr(
+                'مجموعة مختارة من أطقم كنت، تجمع بين الخشب الطبيعي والجلد والتفاصيل المتناسقة.',
+                'Selected Kent sets bring natural wood, leather and harmonious details together.',
+              )}
+            </p>
+          </div>
+          <Link className="kh-text-link" to={lp(lang, '/sets')}>
+            {tr('عرض جميع الأطقم', 'View all sets')} <Arrow size={17} />
+          </Link>
+        </div>
+        <div className="kh-grid" aria-busy={sets.isFetching}>
+          {grid.map((p) => (
+            <HomeSetCard product={p} key={p.slug} />
+          ))}
+        </div>
+        {sets.isError && (
+          <p role="status">
+            {tr('تعذر تحميل الأطقم.', 'Unable to load sets.')}{' '}
+            <button onClick={() => void sets.refetch()}>{tr('إعادة المحاولة', 'Retry')}</button>
+          </p>
+        )}
+      </HomeBlock>
+      <HomeBlock
         blockKey="promos"
         className="kh-wrap kh-promos kh-section"
         aria-label={tr('جديد كنت وحلول المؤسسات', 'New at Kent and corporate solutions')}
@@ -217,63 +251,6 @@ export default function KentHomePage() {
             </article>
           )}
         </HomeItems>
-      </HomeBlock>
-      <HomeBlock
-        blockKey="sets"
-        className="kh-wrap kh-section"
-        id="home-sets"
-        aria-labelledby="kh-sets-title"
-      >
-        <div className="kh-heading">
-          <div>
-            <h2 id="kh-sets-title">
-              {copy('sets', 'title', tr('أطقم تليق بمكتبكم', 'Sets worthy of your desk'))}
-            </h2>
-            <p>
-              {tr(
-                'مجموعة مختارة من أطقم كنت، تجمع بين الخشب الطبيعي والجلد والتفاصيل المتناسقة.',
-                'Selected Kent sets bring natural wood, leather and harmonious details together.',
-              )}
-            </p>
-          </div>
-          <Link className="kh-text-link" to={lp(lang, '/sets')}>
-            {tr('عرض جميع الأطقم', 'View all sets')} <Arrow size={17} />
-          </Link>
-        </div>
-        <div className="kh-grid" aria-busy={sets.isFetching}>
-          {grid.map((p) => (
-            <HomeSetCard product={p} key={p.slug} />
-          ))}
-        </div>
-        {sets.isError && (
-          <p role="status">
-            {tr('تعذر تحميل الأطقم.', 'Unable to load sets.')}{' '}
-            <button onClick={() => void sets.refetch()}>{tr('إعادة المحاولة', 'Retry')}</button>
-          </p>
-        )}
-      </HomeBlock>
-      <HomeBlock blockKey="story" className="kh-story kh-section" aria-labelledby="kh-story-title">
-        <div className="kh-wrap kh-story-inner">
-          <img
-            src={block('story')?.image || slot('CRAFT_LEATHER', '/images/ref/craft-leather.webp')}
-            alt={tr('تفاصيل الجلد والخياطة', 'Leather and stitching detail')}
-            loading="lazy"
-          />
-          <div>
-            <h2 id="kh-story-title">
-              {tr('عن كنت، عناية بكل تفصيلة', 'Kent, care in every detail')}
-            </h2>
-            <p>
-              {tr(
-                'إكسسوارات مكتبية تنفيذية تمنح مكتبكم حضورًا راقيًا، بخامات مختارة من الخشب الطبيعي والجلد، وتفاصيل متناسقة تعكس هوية متكاملة.',
-                'Executive desk accessories crafted with natural wood, leather and considered details for a distinctive, cohesive workspace.',
-              )}
-            </p>
-            <Link className="kh-button kh-outline" to={lp(lang, '/about')}>
-              {tr('اكتشف كنت', 'Discover Kent')} <Arrow size={17} />
-            </Link>
-          </div>
-        </div>
       </HomeBlock>
       <HomeBlock
         blockKey="signature"
@@ -448,6 +425,29 @@ export default function KentHomePage() {
           </div>
         </HomeBlock>
       )}
+      <HomeBlock blockKey="story" className="kh-story kh-section" aria-labelledby="kh-story-title">
+        <div className="kh-wrap kh-story-inner">
+          <img
+            src={block('story')?.image || slot('CRAFT_LEATHER', '/images/ref/craft-leather.webp')}
+            alt={tr('تفاصيل الجلد والخياطة', 'Leather and stitching detail')}
+            loading="lazy"
+          />
+          <div>
+            <h2 id="kh-story-title">
+              {tr('عن كنت، عناية بكل تفصيلة', 'Kent, care in every detail')}
+            </h2>
+            <p>
+              {tr(
+                'إكسسوارات مكتبية تنفيذية تمنح مكتبكم حضورًا راقيًا، بخامات مختارة من الخشب الطبيعي والجلد، وتفاصيل متناسقة تعكس هوية متكاملة.',
+                'Executive desk accessories crafted with natural wood, leather and considered details for a distinctive, cohesive workspace.',
+              )}
+            </p>
+            <Link className="kh-button kh-outline" to={lp(lang, '/about')}>
+              {tr('اكتشف كنت', 'Discover Kent')} <Arrow size={17} />
+            </Link>
+          </div>
+        </div>
+      </HomeBlock>
       <HomeBlock blockKey="materials" className="kh-materials" aria-labelledby="kh-materials-title">
         <div className="kh-wrap">
           <h2 id="kh-materials-title">
