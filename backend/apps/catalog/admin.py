@@ -5,7 +5,8 @@ from django.db.models import Count
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.formats import number_format
-from django.utils.html import format_html, format_html_join
+from django.utils.html import escapejs, format_html, format_html_join
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.contrib.filters.admin import DropdownFilter, RelatedDropdownFilter
@@ -20,6 +21,7 @@ from .models import (
     Piece,
     PriceStock,
     Product,
+    ProductHotspot,
     ProductImage,
     ProductType,
     SetComponent,
@@ -178,6 +180,104 @@ class SetImageInline(ProductImageInline):
     """Same images, titled for sets: their order is the order customers see them in."""
 
     verbose_name_plural = _("Finishes & images")
+
+
+class ProductHotspotInline(TabularInline):
+    """Tappable points on the 3D model. Positions come from the preview in the 3D model box."""
+
+    model = ProductHotspot
+    tab = True
+    verbose_name_plural = _("3D hotspots")
+    extra = 0
+    ordering_field = "order"
+    hide_ordering_field = True
+    fields = ["kind", "title_ar", "title_en", "text_ar", "text_en", "position", "normal", "order"]
+
+
+MODEL_VIEWER_JS = "https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"
+
+# Click on the preview → the exact point and surface direction, ready for a hotspot row.
+MODEL_PREVIEW_SCRIPT = """
+<script type="module" src="{src}"></script>
+<script>
+(() => {{
+  const mv = document.getElementById('kent-model-preview');
+  const out = document.getElementById('kent-model-point');
+  const fill = document.getElementById('kent-model-fill');
+  let last = null;
+  const v = (p) => [p.x, p.y, p.z].map((n) => Number(n.toFixed(3))).join(' ');
+  mv.addEventListener('click', (e) => {{
+    const hit = mv.positionAndNormalFromPoint && mv.positionAndNormalFromPoint(e.clientX, e.clientY);
+    if (!hit) {{ out.textContent = '{miss}'; fill.hidden = true; return; }}
+    last = {{ position: v(hit.position), normal: v(hit.normal) }};
+    out.textContent = '{pos}: ' + last.position + '   ·   {nor}: ' + last.normal;
+    fill.hidden = false;
+  }});
+  fill.addEventListener('click', () => {{
+    if (!last) return;
+    const row = [...document.querySelectorAll('input[name^="hotspots-"][name$="-position"]')]
+      .find((i) => !i.value && !i.name.includes('__prefix__'));
+    if (!row) {{ out.textContent = '{norow}'; return; }}
+    row.value = last.position;
+    const normal = document.querySelector('input[name="' + row.name.replace(/position$/, 'normal') + '"]');
+    if (normal) normal.value = last.normal;
+    row.scrollIntoView({{ block: 'center' }});
+    row.focus();
+  }});
+}})();
+</script>
+"""
+
+
+class Model3DAdminMixin:
+    """The 3D model box (upload + live preview) and the hotspots tab, shared by sets and pieces."""
+
+    MODEL_FIELDSET = (
+        _("3D model"),
+        {
+            "fields": ["model_3d", "model_material", "model_preview"],
+            "description": _(
+                "Upload a .glb model to show this product in the 3D viewer on the site, with AR on "
+                "phones. Hotspots: add rows in the “3D hotspots” tab, click the model below to get "
+                "a point, then press “Put in the first empty hotspot”."
+            ),
+        },
+    )
+
+    def get_readonly_fields(self, request, obj=None):
+        return [*super().get_readonly_fields(request, obj), "model_preview"]
+
+    def get_fieldsets(self, request, obj=None):
+        fieldsets = list(super().get_fieldsets(request, obj))
+        return [*fieldsets[:-2], self.MODEL_FIELDSET, *fieldsets[-2:]]
+
+    @display(description=_("3D preview"))
+    def model_preview(self, obj):
+        if not obj or not obj.model_3d:
+            return _("Upload a model and save to see it here.")
+        viewer = format_html(
+            '<model-viewer id="kent-model-preview" src="{}" camera-controls shadow-intensity="1" '
+            'environment-image="neutral" style="width:100%;max-width:560px;height:360px;'
+            'background:#f4ecdd;border-radius:10px;cursor:crosshair"></model-viewer>'
+            '<p id="kent-model-point" class="kent-hint" style="margin-top:8px;direction:ltr">{}</p>'
+            '<button type="button" id="kent-model-fill" class="kent-btn" hidden '
+            'style="margin-top:6px;padding:6px 12px;border:1px solid #cdbfae;border-radius:8px">'
+            "{}</button>",
+            obj.model_3d.url,
+            _("Click the model to read a point."),
+            _("Put in the first empty hotspot"),
+        )
+        # Text goes into JavaScript strings: escapejs, not HTML escaping.
+        script = mark_safe(  # noqa: S308 — fixed template, every value passed through escapejs
+            MODEL_PREVIEW_SCRIPT.format(
+                src=MODEL_VIEWER_JS,
+                miss=escapejs(_("That click missed the model.")),
+                pos=escapejs(_("position")),
+                nor=escapejs(_("direction")),
+                norow=escapejs(_("Add an empty row in the “3D hotspots” tab first.")),
+            )
+        )
+        return format_html("{}{}", viewer, script)
 
 
 class SetComponentInline(TabularInline):
@@ -606,10 +706,10 @@ LIST_FILTER_OPTIONS = {
 
 
 @admin.register(DeskSet)
-class DeskSetAdmin(BaseProductAdmin):
+class DeskSetAdmin(Model3DAdminMixin, BaseProductAdmin):
     """Sets management (design 21): drag rows to order the sets on the site."""
 
-    inlines = [SetComponentInline, SetImageInline]
+    inlines = [SetComponentInline, SetImageInline, ProductHotspotInline]
     list_display = [
         "primary_image",
         "name_display",
@@ -720,10 +820,10 @@ class DeskSetAdmin(BaseProductAdmin):
 
 
 @admin.register(Piece)
-class PieceAdmin(BaseProductAdmin):
+class PieceAdmin(Model3DAdminMixin, BaseProductAdmin):
     """Single pieces (design 22)."""
 
-    inlines = [ProductImageInline]
+    inlines = [ProductImageInline, ProductHotspotInline]
     list_display = [
         "primary_image",
         "name_display",

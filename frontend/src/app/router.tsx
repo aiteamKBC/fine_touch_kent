@@ -21,6 +21,7 @@ const CartPage = lazy(() => import('@/pages/CartPage'))
 const CheckoutPage = lazy(() => import('@/pages/CheckoutPage'))
 const OrderResultPage = lazy(() => import('@/pages/OrderResultPage'))
 const MyOrdersPage = lazy(() => import('@/pages/MyOrdersPage'))
+const ShowroomPage = lazy(() => import('@/pages/ShowroomPage'))
 
 // Pages built in later phases (spec §14) render a placeholder so navigation never dead-ends.
 const later = (path: string, titleKey: string) => ({
@@ -46,6 +47,7 @@ export const router = createBrowserRouter([
       { path: 'about', element: <AboutPage /> },
       { path: 'contact', element: <ContactPage /> },
       { path: 'catalogue', element: <CatalogueBookPage /> },
+      { path: 'showroom', element: <ShowroomPage /> },
       { path: 'cart', element: <CartPage /> },
       { path: 'checkout', element: <CheckoutPage /> },
       { path: 'checkout/result', element: <OrderResultPage /> },

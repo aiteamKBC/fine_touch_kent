@@ -91,7 +91,7 @@ class CollectionDetailView(PublicReadMixin, generics.RetrieveAPIView):
 
 
 class ProductListView(PublicReadMixin, generics.ListAPIView):
-    """GET /api/products/?type=&collection=&featured=&page="""
+    """GET /api/products/?type=&collection=&featured=&has_3d=&page="""
 
     serializer_class = ProductTileSerializer
     pagination_class = CatalogPagination
@@ -122,6 +122,9 @@ class ProductListView(PublicReadMixin, generics.ListAPIView):
             qs = qs.order_by(ordering, "id")
         if params.get("featured", "").lower() in TRUTHY:
             qs = qs.filter(is_featured=True)
+        # 3D showroom: only products that have a model.
+        if params.get("has_3d", "").lower() in TRUTHY:
+            qs = qs.exclude(model_3d="")
         return qs
 
 

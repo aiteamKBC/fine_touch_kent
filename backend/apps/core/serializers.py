@@ -56,7 +56,14 @@ def site_settings_payload(site: SiteSettings) -> dict:
         "currency": "EGP",
         "default_og_image": site.default_og_image.url if site.default_og_image else None,
         "analytics": {"ga4_id": settings.GA4_ID, "meta_pixel_id": settings.META_PIXEL_ID},
+        "features": {"try_on": _try_on_enabled()},
     }
+
+
+def _try_on_enabled() -> bool:
+    from apps.tryon.tasks import try_on_enabled
+
+    return try_on_enabled()
 
 
 def home_payload(home: HomePage) -> dict:

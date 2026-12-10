@@ -1,5 +1,5 @@
 import { BackButton } from '@/components/layout/BackButton'
-import { Check, HandHeart, Images, Layers, ShoppingCart, Trash2, X, ZoomIn } from 'lucide-react'
+import { Box, Check, HandHeart, Images, Layers, ShoppingCart, Trash2, X, ZoomIn } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom'
@@ -18,6 +18,7 @@ import { useCart } from '@/stores/cart'
 import { useQuote } from '@/stores/quote'
 import { NameplatePhoto } from './NameplatePhoto'
 import { ProductGallery } from './ProductGallery'
+import { ProductMedia, type MediaView } from './ProductMedia'
 import { SetAlbum, type AlbumPhoto } from './SetAlbum'
 
 /** Arabic counted nouns: 1 طقم, 2 طقمان, 3–10 أطقم, 11+ طقمًا. */
@@ -271,6 +272,17 @@ export function SetDetail({ product }: { product: ProductDetail }) {
   const showPiece = (i: number | null) => {
     setShownPiece(i)
     setSignature(i === null)
+    bringGalleryIntoView()
+  }
+  // "View in 3D" in the side panel: the whole set, in the 3D viewer.
+  const [mediaView, setMediaView] = useState<MediaView>('3d')
+  const show3d = () => {
+    setShownPiece(null)
+    setSignature(false)
+    setMediaView('3d')
+    bringGalleryIntoView()
+  }
+  function bringGalleryIntoView() {
     const gallery = galleryRef.current
     if (!gallery) return
     // Bring the large photo into view below the sticky header (it sits above the pieces).
@@ -418,6 +430,18 @@ export function SetDetail({ product }: { product: ProductDetail }) {
             >
               {tr('خصص طقمك', 'Personalize your set')}
             </Link>
+            {product.model_3d && (
+              <button type="button" className="k-btn k-btn-outline set-detail-3d" onClick={show3d}>
+                <Box size={18} strokeWidth={1.5} aria-hidden="true" />
+                {tr('شاهد الطقم ثلاثي الأبعاد', 'View the set in 3D')}
+              </button>
+            )}
+            <TryOnDeskButton
+              product={product}
+              finish={product.finishes.find((f) => f.slug === finish) ?? null}
+              className="k-btn k-btn-outline set-detail-3d"
+            />
+
           </div>
         </div>
         <div className="set-detail-gallery" ref={galleryRef}>
@@ -480,11 +504,28 @@ export function SetDetail({ product }: { product: ProductDetail }) {
               src={block('signature')?.image || undefined}
               name={tr('الاسم الكريم', 'Your Name')}
             />
-          ) : (
+          ) : shown ? (
             <ProductGallery
               key={`${product.slug}:${finish ?? 'all'}:${shownPiece ?? 'set'}`}
               images={galleryImages}
               name={shown?.name ?? product.name}
+            />
+          ) : (
+            // The whole set: its 3D model when it has one, else the photos.
+            <ProductMedia
+              key={product.slug}
+              product={product}
+              finish={product.finishes.find((f) => f.slug === finish) ?? null}
+              images={galleryImages}
+              view={mediaView}
+              onViewChange={setMediaView}
+              gallery={
+                <ProductGallery
+                  key={`${product.slug}:${finish ?? 'all'}:set`}
+                  images={galleryImages}
+                  name={product.name}
+                />
+              }
             />
           )}
         </div>

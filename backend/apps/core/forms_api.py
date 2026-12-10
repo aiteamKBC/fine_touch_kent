@@ -21,6 +21,10 @@ MESSAGES = {
         "ar": "لقد أرسلتم طلبات كثيرة خلال وقت قصير. يُرجى المحاولة بعد دقيقة.",
         "en": "Too many requests in a short time. Please try again in a minute.",
     },
+    "rate_limited_later": {
+        "ar": "لقد أرسلتم طلبات كثيرة. يُرجى المحاولة بعد قليل.",
+        "en": "Too many requests. Please try again a little later.",
+    },
     "bad_origin": {
         "ar": "تعذّر قبول الطلب من هذا المصدر.",
         "en": "This request cannot be accepted from this origin.",
@@ -72,19 +76,22 @@ def origin_is_trusted(request) -> bool:
     return origin is not None and origin in trusted_origins(request)
 
 
-def guard_form_post(request, group: str):
-    """Return an error Response if the POST must be refused, else None."""
+def guard_form_post(request, group: str, rate: str | None = None):
+    """Return an error Response if the POST must be refused, else None.
+
+    rate: this endpoint's own limit (e.g. "3/h"); default FORM_RATE_LIMIT."""
     django_request = getattr(request, "_request", request)
     limited = is_ratelimited(
         django_request,
         group=f"form:{group}",
         key="ip",
-        rate=settings.FORM_RATE_LIMIT,
+        rate=rate or settings.FORM_RATE_LIMIT,
         method="POST",
         increment=True,
     )
     if limited:
-        return Response({"detail": msg("rate_limited")}, status=status.HTTP_429_TOO_MANY_REQUESTS)
+        code = "rate_limited_later" if rate else "rate_limited"
+        return Response({"detail": msg(code)}, status=status.HTTP_429_TOO_MANY_REQUESTS)
     if not origin_is_trusted(django_request):
         return Response({"detail": msg("bad_origin")}, status=status.HTTP_403_FORBIDDEN)
     return None

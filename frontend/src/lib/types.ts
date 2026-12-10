@@ -53,6 +53,20 @@ export type ProductTile = {
   piece_count: number | null
   image: ProductImage | null
   hover_image: ProductImage | null
+  /** The product has a 3D model (3D showroom, badge). */
+  has_3d?: boolean
+}
+
+/** A tappable point on a 3D model (Admin → piece/set → 3D hotspots). */
+export type ProductHotspot = {
+  id: number
+  /** finish: shows the chosen finish; dimensions: the product's dimensions; note: its text. */
+  kind: 'finish' | 'dimensions' | 'note'
+  title: string
+  text: string
+  /** "x y z" in the model's metres. */
+  position: string
+  normal: string
 }
 
 export type Seo = { title: string; description: string }
@@ -83,6 +97,11 @@ export type ProductDetail = ProductTile & {
   images_by_finish: Record<string, ProductImage[]>
   /** The pieces of a full set; empty for a single piece. */
   components: SetComponent[]
+  /** .glb for the 3D viewer; null = photos only. */
+  model_3d?: string | null
+  /** Material in the model recoloured with the chosen finish; empty = keep the model's colours. */
+  model_material?: string
+  hotspots?: ProductHotspot[]
   related: ProductTile[]
   seo: Seo
 }
@@ -133,6 +152,16 @@ export type SiteInfo = {
   currency: 'EGP'
   default_og_image: string | null
   analytics: { ga4_id: string; meta_pixel_id: string }
+  /** try_on: "Try it on your desk" is set up on the server (Blender installed). */
+  features?: { try_on: boolean }
+}
+
+/** GET /api/try-on/<id>/ */
+export type TryOnStatus = {
+  id: string
+  status: 'queued' | 'running' | 'done' | 'failed' | 'unavailable'
+  message: string
+  image: string | null
 }
 
 export type MediaSlotKey =

@@ -1,5 +1,7 @@
 """Local development settings. Run Django + Vite locally, the DB in docker-compose.dev.yml."""
 
+import sys
+
 from .base import *  # noqa: F403
 from .base import INSTALLED_APPS, MIDDLEWARE, Q_CLUSTER, REST_FRAMEWORK, TEMPLATES, env
 
@@ -40,6 +42,12 @@ SESSION_COOKIE_NAME = env("SESSION_COOKIE_NAME", default="kent_sessionid")
 CSRF_COOKIE_NAME = env("CSRF_COOKIE_NAME", default="kent_csrftoken")
 # Default port for a bare `manage.py runserver` (Django's own default is 8000).
 RUNSERVER_PORT = env("RUNSERVER_PORT", default="8000")
+
+# Public API responses are cached five minutes in the browser (spec §11). On the local dev server
+# that hides admin edits, so it is off there; tests keep the production value.
+PUBLIC_API_CACHE_SECONDS = env.int(
+    "PUBLIC_API_CACHE_SECONDS", default=0 if "runserver" in sys.argv else 300
+)
 
 # "Pay online" opens a test card page while Paymob has no keys (see base.PAYMENT_DEMO).
 PAYMENT_DEMO = env.bool("PAYMENT_DEMO", default=True)

@@ -1,6 +1,6 @@
 from modeltranslation.translator import TranslationOptions, register
 
-from .models import Collection, Finish, Product, ProductImage, ProductType
+from .models import Collection, Finish, Product, ProductHotspot, ProductImage, ProductType
 
 
 @register(Collection)
@@ -40,3 +40,9 @@ class ProductTranslation(TranslationOptions):
 @register(ProductImage)
 class ProductImageTranslation(TranslationOptions):
     fields = ("alt",)
+
+
+@register(ProductHotspot)
+class ProductHotspotTranslation(TranslationOptions):
+    fields = ("title", "text")
+    required_languages = {"ar": ("title",), "default": ()}

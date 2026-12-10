@@ -18,6 +18,34 @@ def collection_image_path(instance, filename):
     return f"collections/{instance.slug}/{filename}"
 
 
+def product_model_path(instance, filename):
+    return f"products/{instance.slug}/3d/{filename}"
+
+
+MODEL_MAX_MB = 30
+
+
+def validate_glb(file):
+    """Only binary glTF (.glb): right extension, "glTF" magic, version 2, under MODEL_MAX_MB."""
+    from django.core.validators import FileExtensionValidator
+
+    FileExtensionValidator(["glb"])(file)
+    if file.size > MODEL_MAX_MB * 1024 * 1024:
+        raise ValidationError(_("The 3D model is larger than %(mb)s MB.") % {"mb": MODEL_MAX_MB})
+    position = file.tell() if hasattr(file, "tell") else 0
+    file.seek(0)
+    head = file.read(8)
+    file.seek(position)
+    if head[:4] != b"glTF" or int.from_bytes(head[4:8], "little") != 2:
+        raise ValidationError(_("This file is not a glTF 2.0 binary model (.glb)."))
+
+
+vec3 = RegexValidator(
+    r"^-?\d+(\.\d+)?(m|cm|mm)? -?\d+(\.\d+)?(m|cm|mm)? -?\d+(\.\d+)?(m|cm|mm)?$",
+    _("Three numbers separated by spaces, e.g. 0 0.42 0.23 (copy it from the 3D preview)."),
+)
+
+
 class ActiveQuerySet(models.QuerySet):
     def active(self):
         return self.filter(is_active=True)
@@ -212,6 +240,28 @@ class Product(TimeStampedModel):
     seo_description = models.CharField(_("SEO description"), max_length=170, blank=True)
     # Never exposed by the API. Holds "[COPY REVIEW]" and pricing TODOs from the seed.
     internal_notes = models.TextField(_("internal notes"), blank=True)
+    # 3D showroom: an optional model shown in the interactive viewer instead of the photos.
+    model_3d = models.FileField(
+        _("3D model (.glb)"),
+        upload_to=product_model_path,
+        blank=True,
+        max_length=255,
+        validators=[validate_glb],
+        help_text=_(
+            "Binary glTF, up to %(mb)s MB, modelled in metres. Empty = the photo gallery is shown."
+        )
+        % {"mb": MODEL_MAX_MB},
+    )
+    model_material = models.CharField(
+        _("material that takes the finish"),
+        max_length=60,
+        blank=True,
+        default="wood",
+        help_text=_(
+            "Name of the material in the model that is recoloured with the chosen finish's "
+            "swatch colour. Empty = the model keeps its own colours."
+        ),
+    )
 
     objects = ActiveQuerySet.as_manager()
 
@@ -391,6 +441,51 @@ class ProductImage(TimeStampedModel):
             ProductImage.objects.filter(product_id=self.product_id, is_primary=True).exclude(
                 pk=self.pk
             ).update(is_primary=False)
+
+
+class ProductHotspot(TimeStampedModel):
+    """A tappable point on a product's 3D model that opens a short detail card."""
+
+    class Kind(models.TextChoices):
+        FINISH = "finish", _("Finish (follows the chosen finish)")
+        DIMENSIONS = "dimensions", _("Dimensions (from the product)")
+        NOTE = "note", _("Note (your own text)")
+
+    product = models.ForeignKey(
+        Product, on_delete=models.CASCADE, related_name="hotspots", verbose_name=_("product")
+    )
+    kind = models.CharField(_("shows"), max_length=12, choices=Kind.choices, default=Kind.NOTE)
+    title = models.CharField(_("title"), max_length=80)
+    text = models.CharField(
+        _("text"), max_length=240, blank=True, help_text=_("Used by “Note” hotspots.")
+    )
+    position = models.CharField(
+        _("position"),
+        max_length=80,
+        validators=[vec3],
+        help_text=_("Click the model in the 3D preview and copy the position shown there."),
+    )
+    normal = models.CharField(
+        _("surface direction"),
+        max_length=80,
+        blank=True,
+        validators=[vec3],
+        help_text=_("Optional, also from the preview. Lets the hotspot fade when it faces away."),
+    )
+    order = models.PositiveIntegerField(_("order"), default=0, db_index=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = _("3D hotspot")
+        verbose_name_plural = _("3D hotspots")
+
+    def __str__(self):
+        return self.title
+
+    def clean(self):
+        super().clean()
+        if self.kind == self.Kind.NOTE and not self.text:
+            raise ValidationError({"text": _("A note hotspot needs its text.")})
 
 
 add_renditions(ProductImage, "image")

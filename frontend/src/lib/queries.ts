@@ -78,6 +78,8 @@ export type ProductFilters = {
   type?: string
   collection?: string
   featured?: boolean
+  /** Only products with a 3D model (3D showroom). */
+  has3d?: boolean
   page?: number
   pageSize?: number
 }
@@ -91,6 +93,7 @@ export function productsPath(f: ProductFilters): string {
   if (f.personalizable) params.set('personalizable', '1')
   if (f.sort) params.set('sort', f.sort)
   if (f.featured) params.set('featured', '1')
+  if (f.has3d) params.set('has_3d', '1')
   if (f.page && f.page > 1) params.set('page', String(f.page))
   if (f.pageSize) params.set('page_size', String(f.pageSize))
   const qs = params.toString()

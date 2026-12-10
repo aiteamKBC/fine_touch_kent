@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     "apps.orders",
     "apps.notifications",
     "apps.assistant",
+    "apps.tryon",
 ]
 
 MIDDLEWARE = [
@@ -225,6 +226,20 @@ ASSISTANT_MODEL = env("ASSISTANT_MODEL", default="claude-opus-5-5")
 ASSISTANT_RATE_LIMIT = env("ASSISTANT_RATE_LIMIT", default="12/m")
 ASSISTANT_DAILY_LIMIT = env("ASSISTANT_DAILY_LIMIT", default="150/d")
 EMAIL_BACKEND = "anymail.backends.resend.EmailBackend"
+
+# “Try it on your desk” (apps/tryon): a customer's desk photo with a 3D set rendered on it by
+# Blender running headless. Off until BLENDER_PATH points at a Blender executable.
+BLENDER_PATH = env("BLENDER_PATH", default="")
+TRYON_RATE_LIMIT = env("TRYON_RATE_LIMIT", default="3/h")
+TRYON_TIMEOUT = env.int("TRYON_TIMEOUT", default=300)  # seconds per render
+TRYON_SAMPLES = env.int("TRYON_SAMPLES", default=64)
+TRYON_MAX_SIDE = env.int("TRYON_MAX_SIDE", default=1600)  # render size, longest side in px
+TRYON_KEEP_DAYS = env.int("TRYON_KEEP_DAYS", default=7)  # customer photos are deleted after this
+TRYON_WORK_DIR = env("TRYON_WORK_DIR", default="")  # temp folder for Blender; empty = system temp
+# ChatGPT reads the photo's lighting so the set's shadow matches the room. Optional: without a key
+# a soft default light is used. The key is a secret and lives only in .env.
+OPENAI_API_KEY = env("OPENAI_API_KEY", default="")
+OPENAI_VISION_MODEL = env("OPENAI_VISION_MODEL", default="gpt-4o-mini")
 
 # --------------------------------------------------------------------------- Paymob (spec §12.1)
 PAYMOB = {

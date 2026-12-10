@@ -1,0 +1,203 @@
+/* 3D showroom viewer (components/product/ModelViewer3D.tsx). Light stage in both themes so the
+   model's soft shadow reads; model-viewer is styled through the wrapper (React 18 sets no class
+   on custom elements reliably). */
+.v3d {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 38%, #fffaf2, #ece2d3 72%);
+  color: #2b211b;
+}
+.v3d.is-window {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.v3d:fullscreen {
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.v3d model-viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  --poster-color: transparent;
+  --progress-bar-height: 0;
+}
+.v3d-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.v3d-progress {
+  position: absolute;
+  inset-inline: 18%;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 0.875rem;
+  color: #533827;
+  pointer-events: none;
+}
+.v3d-progress div {
+  height: 3px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  background: rgb(83 56 39 / 15%);
+  overflow: hidden;
+}
+.v3d-progress i {
+  display: block;
+  height: 100%;
+  background: #bf9e6a;
+  transition: width 0.2s;
+}
+.v3d-tools {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.v3d-tool,
+.v3d-ar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgb(43 33 27 / 18%);
+  background: rgb(255 250 242 / 92%);
+  color: #2b211b;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.v3d-tool:focus-visible,
+.v3d-ar:focus-visible,
+.v3d-hs:focus-visible {
+  outline: 2px solid #bf9e6a;
+  outline-offset: 3px;
+}
+.v3d-ar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #533827;
+  border-color: #533827;
+  color: #f7f2ec;
+  white-space: nowrap;
+}
+.v3d-hint {
+  position: absolute;
+  bottom: 16px;
+  inset-inline: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: #6e6258;
+  pointer-events: none;
+}
+/* Hotspots: a gold dot with a plus; the card opens above it. */
+.v3d-hs {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #fffaf2;
+  background: #bf9e6a;
+  box-shadow: 0 1px 5px rgb(40 24 12 / 35%);
+  cursor: pointer;
+  transition: opacity 0.2s;
+  --min-hotspot-opacity: 0.35;
+}
+.v3d-hs::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+}
+.v3d-hs::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  background:
+    linear-gradient(#fffaf2, #fffaf2) center / 100% 2px no-repeat,
+    linear-gradient(#fffaf2, #fffaf2) center / 2px 100% no-repeat;
+}
+.v3d-hs[aria-expanded='true']::after {
+  background: linear-gradient(#fffaf2, #fffaf2) center / 100% 2px no-repeat;
+}
+.v3d-hs:not([data-visible]) {
+  opacity: 0.35;
+}
+.v3d:not(.is-loaded) .v3d-hs {
+  display: none;
+}
+.v3d-hs[aria-expanded='true'] {
+  z-index: 3;
+}
+.v3d-card {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(240px, 70vw);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgb(43 33 27 / 14%);
+  background: #fffaf2;
+  color: #2b211b;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  text-align: start;
+  box-shadow: 0 6px 18px rgb(40 24 12 / 18%);
+  cursor: auto;
+}
+.v3d-card b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.9375rem;
+}
+/* 3D / photos switch above the media on product pages. */
+.media-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.media-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--fg-muted);
+}
+.media-switch button[aria-pressed='true'] {
+  background: var(--walnut);
+  color: #f7f2ec;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3d-progress i,
+  .v3d-hs {
+    transition: none;
+  }
+}

@@ -935,8 +935,12 @@
   min-height: 48px;
   font-size: 1.0625rem;
 }
-.set-detail-actions .set-detail-personalize {
+.set-detail-actions .set-detail-personalize,
+.set-detail-actions .set-detail-3d {
   grid-column: 1 / -1;
+}
+.set-detail-3d {
+  gap: 8px;
 }
 /* Three or four thumbnails, larger and centred under the main photo. */
 .set-detail-gallery ul {

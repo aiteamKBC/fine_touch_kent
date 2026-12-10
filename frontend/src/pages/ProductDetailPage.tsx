@@ -1,6 +1,6 @@
 import { BackButton } from '@/components/layout/BackButton'
-import { Gift, Lock, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { Box, Gift, Lock, ShieldCheck, ShoppingBag, Trash2 } from 'lucide-react'
+import { useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { Availability } from '@/components/home/ShopBits'
@@ -8,6 +8,8 @@ import { cartLineFor } from '@/lib/shop'
 import { useCartToggle } from '@/lib/useCartToggle'
 import { FinishPicker } from '@/components/product/FinishPicker'
 import { ProductGallery } from '@/components/product/ProductGallery'
+import { ProductMedia, type MediaView } from '@/components/product/ProductMedia'
+import { TryOnDeskButton } from '@/components/product/TryOnDesk'
 import { ProductGrid } from '@/components/product/ProductGrid'
 import { SetDetail } from '@/components/product/SetDetail'
 import { AccordionItem } from '@/components/ui/Accordion'
@@ -36,6 +38,18 @@ export default function ProductDetailPage() {
   const [picked, setPicked] = useState<string | null>(null)
   const [qty, setQty] = useState(1)
   const addToCart = useCart((s) => s.add)
+  // "View in 3D" in the side panel switches the media to the 3D viewer and brings it into view.
+  const [mediaView, setMediaView] = useState<MediaView>('3d')
+  const mediaRef = useRef<HTMLDivElement>(null)
+  const show3d = () => {
+    setMediaView('3d')
+    const el = mediaRef.current
+    if (!el) return
+    const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+    const top = el.getBoundingClientRect().top - Math.max(header, 0) - 16
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: window.scrollY + top, behavior: reduce ? 'auto' : 'smooth' })
+  }
 
   // The visitor's pick if this product offers it, else the product's default finish.
   const finish =
@@ -126,11 +140,21 @@ export default function ProductDetailPage() {
         </nav>
 
         <div className="mt-8 grid gap-12 pb-20 lg:grid-cols-12 lg:gap-16 lg:pb-28">
-          <div className="lg:col-span-7">
-            <ProductGallery
-              key={`${product.slug}:${finish ?? 'all'}`}
+          <div className="lg:col-span-7" ref={mediaRef}>
+            <ProductMedia
+              key={product.slug}
+              product={product}
+              finish={selectedFinish ?? null}
               images={images}
-              name={product.name}
+              view={mediaView}
+              onViewChange={setMediaView}
+              gallery={
+                <ProductGallery
+                  key={`${product.slug}:${finish ?? 'all'}`}
+                  images={images}
+                  name={product.name}
+                />
+              }
             />
           </div>
 
@@ -218,6 +242,17 @@ export default function ProductDetailPage() {
                   </ButtonAnchor>
                 )}
               </div>
+              {product.model_3d && (
+                <Button variant="secondary" className="mt-3 w-full" onClick={show3d}>
+                  <Box size={18} strokeWidth={1.4} aria-hidden="true" />
+                  {lang === 'ar' ? 'شاهد القطعة ثلاثية الأبعاد' : 'View the piece in 3D'}
+                </Button>
+              )}
+              <TryOnDeskButton
+                product={product}
+                finish={selectedFinish ?? null}
+                className="btn btn-secondary mt-3 w-full"
+              />
 
               {product.description && <p className="mt-10 text-fg-muted">{product.description}</p>}
 

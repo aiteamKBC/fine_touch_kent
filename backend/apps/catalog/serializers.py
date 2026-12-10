@@ -101,10 +101,13 @@ class ProductTileSerializer(serializers.ModelSerializer):
     in_stock = serializers.BooleanField(read_only=True)
     # Units left when the product's stock is tracked; null = made to order.
     stock_left = serializers.SerializerMethodField()
+    # True when the product has a 3D model (badge on cards, 3D showroom).
+    has_3d = serializers.SerializerMethodField()
 
     class Meta:
         model = Product
         fields = [
+            "has_3d",
             "slug",
             "name",
             "subtitle",
@@ -131,6 +134,9 @@ class ProductTileSerializer(serializers.ModelSerializer):
         if obj.pk not in cache:
             cache[obj.pk] = pick_tile_images(obj)
         return cache[obj.pk]
+
+    def get_has_3d(self, obj):
+        return bool(obj.model_3d)
 
     def get_currency(self, obj):
         return "EGP" if obj.public_price is not None else None
@@ -198,6 +204,8 @@ class ProductDetailSerializer(ProductTileSerializer):
     images_by_finish = serializers.SerializerMethodField()
     related = serializers.SerializerMethodField()
     seo = serializers.SerializerMethodField()
+    model_3d = serializers.SerializerMethodField()
+    hotspots = serializers.SerializerMethodField()
 
     class Meta(ProductTileSerializer.Meta):
         fields = [
@@ -210,12 +218,33 @@ class ProductDetailSerializer(ProductTileSerializer):
             "images",
             "images_by_finish",
             "components",
+            "model_3d",
+            "model_material",
+            "hotspots",
             "related",
             "seo",
         ]
 
     def get_dimensions(self, obj):
         return obj.dimensions or obj.measurements_text()
+
+    def get_model_3d(self, obj):
+        return obj.model_3d.url if obj.model_3d else None
+
+    def get_hotspots(self, obj):
+        if not obj.model_3d:
+            return []
+        return [
+            {
+                "id": h.pk,
+                "kind": h.kind,
+                "title": h.title,
+                "text": h.text,
+                "position": h.position,
+                "normal": h.normal,
+            }
+            for h in obj.hotspots.all()
+        ]
 
     def get_components(self, obj):
         """The pieces of a full set, in their admin order (empty for a single piece)."""
