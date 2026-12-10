@@ -4,11 +4,14 @@ from django.contrib import admin
 from django.urls import include, path, re_path
 from django.views.generic import RedirectView
 
+from apps.core.password_change import password_change
 from apps.core.seo import robots, sitemap, storefront
 
 urlpatterns = [
     path("robots.txt", robots, name="robots"),
     path("sitemap.xml", sitemap, name="sitemap"),
+    # Before admin.site.urls: replaces Django's password change with the emailed-code flow.
+    path(f"{settings.ADMIN_PATH}/password_change/", password_change),
     path(f"{settings.ADMIN_PATH}/", admin.site.urls),
     path("i18n/", include("django.conf.urls.i18n")),  # admin language switch
     path("api/", include("apps.core.urls")),

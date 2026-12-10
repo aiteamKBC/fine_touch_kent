@@ -16,8 +16,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Availability } from '@/components/home/ShopBits'
 import { HomeSetCard } from '@/components/home/HomeSetCard'
 import { HomeFaq } from '@/components/home/HomeFaq'
+import { HeroSlides } from '@/components/home/HeroSlides'
 import { NameplatePhoto } from '@/components/product/NameplatePhoto'
-import { highPriority } from '@/lib/priority'
 import { useProducts, useProductTypes, useSettings } from '@/lib/queries'
 import { SETS_TYPE } from '@/lib/sets'
 import { setImage, setTitle } from '@/lib/shop'
@@ -109,12 +109,10 @@ export default function KentHomePage() {
   return (
     <HomeLayout>
       <HomeBlock blockKey="hero" className="kh-hero" aria-labelledby="kh-title">
-        <img
-          src={block('hero')?.image || slot('HERO_MAIN', '/images/ref/hero-dark.webp')}
-          alt=""
-          {...highPriority}
-          width="1536"
-          height="744"
+        <HeroSlides
+          items={block('hero')?.items ?? []}
+          video={block('hero')?.video}
+          fallback={block('hero')?.image || slot('HERO_MAIN', '/images/ref/hero-dark.webp')}
         />
         <div className="kh-wrap kh-hero-inner">
           <div className="kh-hero-copy">

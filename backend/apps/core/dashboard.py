@@ -13,6 +13,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from apps.catalog.models import MISSING, Product
+from apps.core.models import HomeSection
 from apps.core.roles import is_admin_user
 from apps.leads.models import ContactMessage, LeadStatus, QuoteRequest
 from apps.orders.models import FulfillmentStatus, Order, PaymentMethod, PaymentStatus
@@ -236,6 +237,18 @@ def _shortcuts(user):
                 "cta": _("Edit"),
             }
         )
+        hero = HomeSection.objects.filter(key="hero").only("pk").first()
+        if hero:
+            items.append(
+                {
+                    "title": _("Hero photo or video"),
+                    "text": _("Change the big photo at the top of the home page, or use a video"),
+                    "icon": "movie",
+                    "image": static("admin/kent/shortcut-home.webp"),
+                    "url": reverse("admin:core_homesection_change", args=[hero.pk]),
+                    "cta": _("Edit"),
+                }
+            )
     return items
 
 

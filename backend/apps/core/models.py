@@ -138,6 +138,26 @@ class HomePage(TimeStampedModel, SingletonModel):
         return str(_("Home page"))
 
 
+VIDEO_MAX_MB = 60
+
+
+def validate_video(file):
+    """Only MP4 / WebM videos the browser can play, under VIDEO_MAX_MB."""
+    from django.core.exceptions import ValidationError
+    from django.core.validators import FileExtensionValidator
+
+    FileExtensionValidator(["mp4", "webm"])(file)
+    if file.size > VIDEO_MAX_MB * 1024 * 1024:
+        raise ValidationError(_("The video is larger than %(mb)s MB.") % {"mb": VIDEO_MAX_MB})
+    position = file.tell() if hasattr(file, "tell") else 0
+    file.seek(0)
+    head = file.read(12)
+    file.seek(position)
+    # MP4: "ftyp" box at byte 4. WebM: EBML magic 1A 45 DF A3.
+    if head[4:8] != b"ftyp" and head[:4] != b"\x1a\x45\xdf\xa3":
+        raise ValidationError(_("This file is not an MP4 or WebM video."))
+
+
 class HomeSection(TimeStampedModel):
     """Structured home editor; empty copy uses the approved bilingual defaults."""
 
@@ -166,6 +186,16 @@ class HomeSection(TimeStampedModel):
     subtitle = models.TextField(_("Description"), blank=True)
     eyebrow = models.CharField(_("Small heading"), max_length=120, blank=True)
     image = models.ImageField(_("Image"), upload_to="home/", blank=True)
+    video = models.FileField(
+        _("Background video"),
+        upload_to="home/videos/",
+        blank=True,
+        validators=[validate_video],
+        help_text=_(
+            "Hero only. Replaces the photo with a muted looping video (MP4 or WebM). "
+            "The image above is shown while the video loads."
+        ),
+    )
     button_text = models.CharField(_("Button text"), max_length=80, blank=True)
     button_url = models.CharField(_("Button link"), max_length=300, blank=True)
     secondary_text = models.CharField(_("Second button text"), max_length=80, blank=True)
@@ -212,6 +242,17 @@ class HomeSectionItem(TimeStampedModel):
     title = models.CharField(_("Title / question"), max_length=200, blank=True)
     body = models.TextField(_("Description / answer"), blank=True)
     image = models.ImageField(_("Image"), upload_to="home/", blank=True)
+    video = models.FileField(
+        _("Video"),
+        upload_to="home/videos/",
+        blank=True,
+        validators=[validate_video],
+        help_text=_(
+            "Hero slides only. MP4 or WebM, up to %(mb)s MB, played muted on a loop. "
+            "The image is shown while the video loads."
+        )
+        % {"mb": VIDEO_MAX_MB},
+    )
     url = models.CharField(_("Link"), max_length=300, blank=True)
     group = models.CharField(
         _("Footer column"),

@@ -1,12 +1,13 @@
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils.translation import override
 
 from apps.catalog.models import Collection, Product, ProductType
 
-from .models import HomePage, HomeSection, HomeSectionItem, validate_home_link
+from .models import HomePage, HomeSection, HomeSectionItem, validate_home_link, validate_video
 from .serializers import home_payload
 
 
@@ -53,6 +54,37 @@ class HomeEditorTests(TestCase):
         )
         self.assertFalse(row["items"][0]["visible"])
         self.assertEqual(len(row["items"]), 2)
+
+    def test_video_validator_accepts_only_real_videos(self):
+        mp4 = SimpleUploadedFile("clip.mp4", b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 32)
+        webm = SimpleUploadedFile("clip.webm", b"\x1a\x45\xdf\xa3" + b"\x00" * 32)
+        validate_video(mp4)
+        validate_video(webm)
+        for name, data in [("clip.mp4", b"not a video at all"), ("clip.exe", b"\x1a\x45\xdf\xa3")]:
+            with self.subTest(name=name), self.assertRaises(ValidationError):
+                validate_video(SimpleUploadedFile(name, data))
+
+    def test_hero_slide_video_in_payload(self):
+        hero = HomeSection.objects.get(key="hero")
+        HomeSectionItem.objects.create(section=hero, video="home/videos/clip.mp4", order=1)
+        row = next(s for s in home_payload(HomePage.get_solo())["sections"] if s["key"] == "hero")
+        self.assertTrue(row["items"][-1]["video"].endswith("home/videos/clip.mp4"))
+        self.assertIsNone(row["items"][-1]["image"])
+
+    def test_hero_background_video_editor_and_payload(self):
+        hero = HomeSection.objects.get(key="hero")
+        hero.video = "home/videos/bg.mp4"
+        hero.save()
+        row = next(s for s in home_payload(HomePage.get_solo())["sections"] if s["key"] == "hero")
+        self.assertTrue(row["video"].endswith("home/videos/bg.mp4"))
+        user = User.objects.create_superuser(username="hero", email="hero@example.com")
+        self.client.force_login(user)
+        response = self.client.get(reverse("admin:core_homesection_change", args=[hero.pk]))
+        self.assertContains(response, 'name="video"')
+        self.assertContains(response, "<video")  # preview of what the site shows now
+        other = HomeSection.objects.get(key="sets")
+        response = self.client.get(reverse("admin:core_homesection_change", args=[other.pk]))
+        self.assertNotContains(response, 'name="video"')
 
     def test_only_safe_links(self):
         for value in ["javascript:alert(1)", "//example.com", "data:text/html,test", "/\\evil"]:

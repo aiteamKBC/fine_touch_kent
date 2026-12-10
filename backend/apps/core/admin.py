@@ -36,6 +36,7 @@ class HomeSectionItemInline(TabularInline):
         "body_ar",
         "body_en",
         "image",
+        "video",
         "url",
         "group",
         "is_visible",
@@ -55,7 +56,7 @@ class HomeSectionAdmin(ModelAdmin):
             {
                 "fields": ["key", "is_visible", "order"],
                 "description": _(
-                    "Empty fields keep the design defaults. Items replace the default links, service cards, categories, materials or FAQ for this section. Product selections override automatic featured products; product ordering follows the catalog."
+                    "Empty fields keep the design defaults. Items replace the default links, service cards, categories, materials or FAQ for this section. Product selections override automatic featured products; product ordering follows the catalog. Hero: each item is a slide (an image, a video, or both); the slides rotate in item order."
                 ),
             },
         ),
@@ -86,11 +87,48 @@ class HomeSectionAdmin(ModelAdmin):
         (_("Images & links"), {"fields": ["image", "button_url", "secondary_url", "products"]}),
     ]
 
-    def has_delete_permission(self, request, obj=None):
-        return False
+    def get_fieldsets(self, request, obj=None):
+        fieldsets = super().get_fieldsets(request, obj)
+        if not obj or obj.key != "hero":
+            return fieldsets
+        # Hero: the background media gets its own box, right under the section switches.
+        rest = [
+            (name, {**opts, "fields": [f for f in opts["fields"] if f != "image"]})
+            for name, opts in fieldsets[1:]
+        ]
+        media = (
+            _("Background photo or video"),
+            {
+                "fields": ["media_preview", "image", "video"],
+                "description": _(
+                    "Upload a photo to replace the hero picture, or a video to play instead "
+                    "of it (the photo then shows while the video loads). Clear the video to go "
+                    "back to the photo. For several rotating photos/videos, add items below."
+                ),
+            },
+        )
+        return [fieldsets[0], media, *rest]
 
     def get_readonly_fields(self, request, obj=None):
-        return ["key"] if obj else []
+        return ["key", "media_preview"] if obj else []
+
+    @display(description=_("Now on the site"))
+    def media_preview(self, obj):
+        if obj.video:
+            return format_html(
+                '<video src="{}" poster="{}" muted loop autoplay playsinline '
+                'style="max-width:420px;border-radius:8px"></video>',
+                obj.video.url,
+                obj.image.url if obj.image else "",
+            )
+        if obj.image:
+            return format_html(
+                '<img src="{}" alt="" style="max-width:420px;border-radius:8px">', obj.image.url
+            )
+        return _("The design's default photo (nothing uploaded yet).")
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
     def formfield_for_manytomany(self, db_field, request, **kwargs):
         if db_field.name == "products":

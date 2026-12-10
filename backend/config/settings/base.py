@@ -365,6 +365,12 @@ UNFOLD_NAVIGATION = [
                 "auth.view_user",
                 also=("admin:auth_group_changelist",),
             ),
+            # Every staff member: own password, confirmed by an emailed code.
+            {
+                "title": _("Change password"),
+                "icon": "key",
+                "link": reverse_lazy("admin:password_change"),
+            },
         ],
     },
     {

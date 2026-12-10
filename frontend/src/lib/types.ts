@@ -154,6 +154,8 @@ export type HomeItem = {
   title: string
   body: string
   image: string | null
+  /** Hero slides only: MP4/WebM, the image is its poster. */
+  video?: string | null
   url: string
   visible: boolean
 }
@@ -165,6 +167,8 @@ export type HomeSection = {
   subtitle: string
   eyebrow: string
   image: string | null
+  /** Hero only: background video; `image` is its poster. */
+  video?: string | null
   button_text: string
   button_url: string
   secondary_text: string
