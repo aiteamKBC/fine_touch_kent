@@ -116,6 +116,18 @@ export default function KentHomePage() {
           width="1536"
           height="744"
         />
+        {/* Looping hero film; sits over the image, which stays as the poster/fallback. */}
+        <video
+          className="kh-hero-video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src="/images/hero-kent.webm" type="video/webm" />
+        </video>
         <div className="kh-wrap kh-hero-inner">
           <div className="kh-hero-copy">
             <span className="kh-rule" />
@@ -173,21 +185,16 @@ export default function KentHomePage() {
         id="home-sets"
         aria-labelledby="kh-sets-title"
       >
-        <div className="kh-heading">
-          <div>
-            <h2 id="kh-sets-title">
-              {copy('sets', 'title', tr('أطقم تليق بمكتبكم', 'Sets worthy of your desk'))}
-            </h2>
-            <p>
-              {tr(
-                'مجموعة مختارة من أطقم كنت، تجمع بين الخشب الطبيعي والجلد والتفاصيل المتناسقة.',
-                'Selected Kent sets bring natural wood, leather and harmonious details together.',
-              )}
-            </p>
-          </div>
-          <Link className="kh-text-link" to={lp(lang, '/sets')}>
-            {tr('عرض جميع الأطقم', 'View all sets')} <Arrow size={17} />
-          </Link>
+        <div className="kh-heading kh-heading-center">
+          <h2 id="kh-sets-title">
+            {copy('sets', 'title', tr('أطقم تليق بمكتبكم', 'Sets worthy of your desk'))}
+          </h2>
+          <p>
+            {tr(
+              'مجموعة مختارة من أطقم كنت، تجمع بين الخشب الطبيعي والجلد والتفاصيل المتناسقة.',
+              'Selected Kent sets bring natural wood, leather and harmonious details together.',
+            )}
+          </p>
         </div>
         <div className="kh-grid" aria-busy={sets.isFetching}>
           {grid.map((p) => (
@@ -200,6 +207,11 @@ export default function KentHomePage() {
             <button onClick={() => void sets.refetch()}>{tr('إعادة المحاولة', 'Retry')}</button>
           </p>
         )}
+        <div className="kh-section-cta">
+          <Link className="kh-button kh-outline" to={lp(lang, '/sets')}>
+            {tr('عرض جميع الأطقم', 'View all sets')} <Arrow size={17} />
+          </Link>
+        </div>
       </HomeBlock>
       <HomeBlock
         blockKey="promos"
@@ -301,7 +313,7 @@ export default function KentHomePage() {
         className="kh-wrap kh-section"
         aria-labelledby="kh-categories-title"
       >
-        <div className="kh-heading">
+        <div className="kh-heading kh-heading-center">
           <h2 id="kh-categories-title">
             {copy('categories', 'title', tr('اختاروا حسب القطعة', 'Shop by piece'))}
           </h2>
@@ -322,21 +334,16 @@ export default function KentHomePage() {
         </ul>
       </HomeBlock>
       <HomeBlock blockKey="pieces" className="kh-wrap kh-section" aria-labelledby="kh-pieces-title">
-        <div className="kh-heading">
-          <div>
-            <h2 id="kh-pieces-title">
-              {copy('pieces', 'title', tr('قطع تكمل مكتبكم', 'Complete your desk'))}
-            </h2>
-            <p>
-              {tr(
-                'اكتشفوا مجموعة من القطع الأساسية لتنسيق مكتبكم بأسلوب متكامل.',
-                'Discover individual pieces for a beautifully coordinated desk.',
-              )}
-            </p>
-          </div>
-          <Link className="kh-text-link" to={lp(lang, '/products')}>
-            {tr('عرض جميع القطع', 'View all pieces')} <Arrow size={17} />
-          </Link>
+        <div className="kh-heading kh-heading-center">
+          <h2 id="kh-pieces-title">
+            {copy('pieces', 'title', tr('قطع تكمل مكتبكم', 'Complete your desk'))}
+          </h2>
+          <p>
+            {tr(
+              'اكتشفوا مجموعة من القطع الأساسية لتنسيق مكتبكم بأسلوب متكامل.',
+              'Discover individual pieces for a beautifully coordinated desk.',
+            )}
+          </p>
         </div>
         <div className="kh-grid">
           {pieces.map((p) => (
@@ -361,6 +368,11 @@ export default function KentHomePage() {
               </Link>
             </article>
           ))}
+        </div>
+        <div className="kh-section-cta">
+          <Link className="kh-button kh-outline" to={lp(lang, '/products')}>
+            {tr('عرض جميع القطع', 'View all pieces')} <Arrow size={17} />
+          </Link>
         </div>
       </HomeBlock>
       {/* Kent catalogue (approved design 2026-12-07); content in Admin → Catalogue. */}

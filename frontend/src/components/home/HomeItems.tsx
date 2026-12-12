@@ -42,7 +42,11 @@ export function HomeItems({ blockKey, children }: { blockKey: string; children: 
                     {block(blockKey)?.button_text || i.title} ←
                   </Link>
                 </div>
-                {picture}
+                {index === 0 && i.image ? (
+                  <span className="kh-new-media">{picture}</span>
+                ) : (
+                  picture
+                )}
               </article>
             )
           return (

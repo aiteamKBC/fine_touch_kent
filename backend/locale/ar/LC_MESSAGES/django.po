@@ -856,9 +856,17 @@ msgstr "طقم مكتب كامل (أكثر من قطعة)"
 msgid "Add"
 msgstr "إضافة"
 
-#: apps/core/dashboard.py:220
+#: apps/catalog/admin.py apps/core/dashboard.py:220
 msgid "Add a piece"
 msgstr "إضافة قطعة"
+
+#: apps/catalog/admin.py
+msgid "Every collection and its pieces in one place."
+msgstr "كل مجموعة وقطعها في مكان واحد"
+
+#: apps/catalog/admin.py
+msgid "piece(s)"
+msgstr "قطعة"
 
 #: apps/core/dashboard.py:221
 msgid "A new piece in the catalog"
@@ -1925,6 +1933,26 @@ msgstr "مهام للإكمال"
 msgid "Orders and stock in one place"
 msgstr "متابعة الطلبات والمخزون في مكان واحد"
 
+#: templates/admin/index.html
+msgid "Orders, products and stock in one place"
+msgstr "متابعة الطلبات والمنتجات والمخزون في مكان واحد"
+
+#: templates/admin/index.html
+msgid "Demo data"
+msgstr "بيانات توضيحية"
+
+#: templates/admin/index.html
+msgid "Stock needing attention"
+msgstr "المخزون الذي يحتاج متابعة"
+
+#: templates/admin/index.html
+msgid "Manage products"
+msgstr "إدارة المنتجات"
+
+#: templates/admin/index.html
+msgid "Remaining"
+msgstr "متبقي"
+
 #: templates/orders/demo_payment.html:38
 msgid "Test payment page — development only. No card is charged."
 msgstr "صفحة دفع تجريبية — للتطوير فقط. لن يتم خصم أي مبلغ."
@@ -2382,6 +2410,158 @@ msgstr ""
 "يمكنكم إلغاء الطلب من صفحة الطلب خلال %(hours)s ساعة من وقت الطلب واسترداد "
 "المبلغ كاملًا. بعد ذلك يُخصم %(percent)s%% من إجمالي الطلب. لا يمكن إلغاء "
 "الطلب بعد شحنه."
+
+#: config/settings/base.py
+msgid "Orders & requests"
+msgstr "الطلبات"
+
+#: config/settings/base.py
+msgid "Site & content"
+msgstr "الموقع والمحتوى"
+
+#: config/settings/base.py
+msgid "Administration"
+msgstr "الإدارة"
+
+#. Kent admin redesign — page headers
+msgid "Home page sections"
+msgstr "أقسام الصفحة الرئيسية"
+
+msgid "Order the sections and control where they appear on the site."
+msgstr "رتّبي الأقسام وتحكّمي في ظهورها على الموقع."
+
+msgid "sections"
+msgstr "قسمًا"
+
+msgid "Add a section"
+msgstr "إضافة قسم"
+
+msgid "Manage the numbers, labels and the order they appear on the site."
+msgstr "إدارة الأرقام والعناوين وترتيب ظهورها على الموقع."
+
+msgid "stats"
+msgstr "عناصر"
+
+msgid "Add a stat"
+msgstr "إضافة رقم"
+
+msgid "Manage the information and policy pages."
+msgstr "إدارة الصفحات التعريفية والسياسات."
+
+msgid "pages"
+msgstr "صفحات"
+
+msgid "Add a page"
+msgstr "إضافة صفحة"
+
+msgid "Edit page"
+msgstr "تعديل الصفحة"
+
+msgid "Catalogue settings"
+msgstr "إعدادات الكتالوج"
+
+msgid "Control how the catalogue and its pages appear on the site."
+msgstr "تحكمي في ظهور الكتالوج وصفحاته على الموقع."
+
+msgid "Change history"
+msgstr "سجل التعديلات"
+
+msgid "Review order details, payment and fulfillment."
+msgstr "راجعي بيانات الطلبات وحالة الدفع والتنفيذ."
+
+msgid "orders"
+msgstr "طلبًا"
+
+#. Kent admin redesign — catalogue & trust details
+msgid "Shown on the home page"
+msgstr "الظهور في الصفحة الرئيسية"
+
+msgid "Enabled"
+msgstr "مفعّل"
+
+msgid "Disabled"
+msgstr "معطّل"
+
+msgid "Manage section order"
+msgstr "إدارة ترتيب الأقسام"
+
+msgid "Temporary value"
+msgstr "قيمة موقتة"
+
+msgid "All fields (incl. English)"
+msgstr "كل الحقول (بالإنجليزية)"
+
+msgid "Customer reviews"
+msgstr "آراء العملاء"
+
+msgid "customer review"
+msgstr "رأي عميل"
+
+msgid "Order rating"
+msgstr "تقييم طلب"
+
+msgid "Site note"
+msgstr "ملاحظة عن الموقع"
+
+msgid "feedback type"
+msgstr "نوع الرأي"
+
+msgid "Ratings and notes in one place."
+msgstr "التقييمات والملاحظات في مكان واحد."
+
+msgid "reviews"
+msgstr "تقييمات"
+
+msgid "reply status"
+msgstr "حالة الرد"
+
+msgid "Needs reply"
+msgstr "بحاجة للرد"
+
+msgid "Replied"
+msgstr "تم الرد"
+
+msgid "The review"
+msgstr "تفاصيل الرأي"
+
+msgid "Reply to the customer"
+msgstr "الرد على العميل"
+
+msgid "Show on the site"
+msgstr "العرض في الموقع"
+
+msgid "reply to customer"
+msgstr "الرد على العميل"
+
+msgid "shown on site"
+msgstr "معروض في الموقع"
+
+msgid "customer allowed display"
+msgstr "موافقة العميل على العرض"
+
+msgid "replied at"
+msgstr "تاريخ الرد"
+
+msgid "replied by"
+msgstr "تم الرد بواسطة"
+
+msgid "photo"
+msgstr "صورة"
+
+msgid "linked to"
+msgstr "مرتبط بـ"
+
+msgid "1–5 stars. Left blank for a site note."
+msgstr "من 1 إلى 5 نجوم. تُترك فارغة لملاحظة عن الموقع."
+
+msgid "Choose a rating from 1 to 5."
+msgstr "اختر تقييمًا من 1 إلى 5."
+
+msgid "Rating must be between 1 and 5."
+msgstr "التقييم يجب أن يكون بين 1 و5."
+
+msgid "Write your note."
+msgstr "اكتب ملاحظتك."
 
 #~ msgid "Shipping"
 #~ msgstr "الشحن"

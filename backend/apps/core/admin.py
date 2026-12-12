@@ -45,8 +45,15 @@ class HomeSectionItemInline(TabularInline):
 
 @admin.register(HomeSection)
 class HomeSectionAdmin(ModelAdmin):
+    list_before_template = "admin/kent/page_head.html"
+    kent_head_title = _("Home page sections")
+    kent_head_subtitle = _("Order the sections and control where they appear on the site.")
+    kent_head_count_label = _("sections")
+    kent_head_add_url = "admin:core_homesection_add"
+    kent_head_add_label = _("Add a section")
     list_display = ["key", "title", "is_visible", "order"]
-    list_editable = ["is_visible", "order"]
+    list_editable = ["title", "is_visible"]
+    ordering_field = "order"
     inlines = [HomeSectionItemInline]
     filter_horizontal = ["products"]
     fieldsets = [
@@ -224,15 +231,59 @@ class SiteSettingsAdmin(SingletonModelAdmin, ModelAdmin):
 
 @admin.register(TrustStat)
 class TrustStatAdmin(ModelAdmin):
-    list_display = ["value", "label"]
+    list_before_template = "admin/kent/page_head.html"
+    kent_head_title = _("Trust stats")
+    kent_head_subtitle = _("Manage the numbers, labels and the order they appear on the site.")
+    kent_head_count_label = _("stats")
+    kent_head_add_url = "admin:core_truststat_add"
+    kent_head_add_label = _("Add a stat")
+    list_display = ["label", "value", "placeholder_flag", "edit_button"]
+    list_display_links = None
+    list_editable = ["label", "value"]
     ordering_field = "order"
     hide_ordering_field = True
     fields = ["value", "label_ar", "label_en"]
 
+    @display(description="")
+    def edit_button(self, obj):
+        url = reverse("admin:core_truststat_change", args=[obj.pk])
+        return format_html(
+            '<a class="kent-card-edit-ico" href="{}" title="{}">'
+            '<span class="material-symbols-outlined" aria-hidden="true">tune</span></a>',
+            url,
+            _("All fields (incl. English)"),
+        )
+
+    @display(description="")
+    def placeholder_flag(self, obj):
+        v = (obj.value or "").strip()
+        if v.startswith("[") and v.endswith("]"):
+            return format_html(
+                '<span class="kent-badge kent-badge-muted kent-temp-badge">{}</span>',
+                _("Temporary value"),
+            )
+        return ""
+
 
 @admin.register(Page)
 class PageAdmin(ModelAdmin):
-    list_display = ["title", "slug", "updated_at"]
+    list_before_template = "admin/kent/page_head.html"
+    kent_head_title = _("Pages")
+    kent_head_subtitle = _("Manage the information and policy pages.")
+    kent_head_count_label = _("pages")
+    kent_head_add_url = "admin:core_page_add"
+    kent_head_add_label = _("Add a page")
+    list_display = ["title", "slug", "updated_at", "edit_button"]
+
+    @display(description=_("action"))
+    def edit_button(self, obj):
+        url = reverse("admin:core_page_change", args=[obj.pk])
+        return format_html(
+            '<a class="kent-edit-btn" href="{}"><span class="material-symbols-outlined"'
+            ' aria-hidden="true">edit</span>{}</a>',
+            url,
+            _("Edit page"),
+        )
     fieldsets = [
         (_("Arabic"), {"classes": ["tab"], "fields": ["slug", "title_ar", "body_ar"]}),
         (_("English"), {"classes": ["tab"], "fields": ["title_en", "body_en"]}),
@@ -296,14 +347,18 @@ def _catalogue_site_url(lang="ar"):
 class CatalogueAdmin(SingletonModelAdmin, ModelAdmin):
     """Catalogue section on the home page + the online catalogue (pages are a separate list)."""
 
+    change_form_before_template = "admin/kent/page_head.html"
+    kent_head_title = _("Catalogue settings")
+    kent_head_subtitle = _("Control how the catalogue and its pages appear on the site.")
+    kent_head_history = True
     warn_unsaved_form = True
-    readonly_fields = ["pages_hint", "showcase_preview", "cover_preview"]
+    readonly_fields = ["visibility_hint", "pages_hint", "showcase_preview", "cover_preview"]
     fieldsets = [
         (
             _("Catalogue"),
             {
                 "classes": ["tab"],
-                "fields": ["is_visible", "pages_hint"],
+                "fields": ["is_visible", "visibility_hint", "pages_hint"],
                 "description": _(
                     "Empty texts keep the approved design wording. The section sits on the home "
                     "page after “Complete your desk”; its order can also be changed in Home sections."
@@ -363,17 +418,42 @@ class CatalogueAdmin(SingletonModelAdmin, ModelAdmin):
             field.widget.attrs["rows"] = 3
         return field
 
+    @display(description=_("Shown on the home page"))
+    def visibility_hint(self, obj):
+        on = bool(obj and obj.is_visible)
+        return format_html(
+            '<div class="kent-cat-visibility">'
+            '<span class="kent-badge {badgeclass}">{state}</span>'
+            '<a class="kent-link" href="{order}">{order_label}</a>'
+            "</div>",
+            badgeclass="kent-badge-new" if on else "kent-badge-muted",
+            state=_("Enabled") if on else _("Disabled"),
+            order=reverse("admin:core_homesection_changelist"),
+            order_label=_("Manage section order"),
+        )
+
     @display(description=_("Catalogue pages"))
     def pages_hint(self, obj):
         count = CataloguePage.objects.count()
         return format_html(
-            '<a class="kent-link" href="{}">{} ({})</a> · <a class="kent-link" href="{}" '
-            'target="_blank" rel="noopener">{}</a>',
-            reverse("admin:core_cataloguepage_changelist"),
-            _("Edit the catalogue pages"),
-            count,
-            _catalogue_site_url(),
-            _("View the catalogue on the site"),
+            '<div class="kent-cat-card">'
+            '<div class="kent-cat-card-head"><span class="material-symbols-outlined"'
+            ' aria-hidden="true">menu_book</span>{title}<b>{count} {pages}</b></div>'
+            '<div class="kent-cat-card-actions">'
+            '<a class="kent-btn kent-btn-primary kent-btn-sm" href="{edit}">'
+            '<span class="material-symbols-outlined" aria-hidden="true">edit</span>'
+            "{edit_label} ({count})</a>"
+            '<a class="kent-btn kent-btn-outline kent-btn-sm" href="{view}" target="_blank"'
+            ' rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">'
+            "open_in_new</span>{view_label}</a>"
+            "</div></div>",
+            title=_("Catalogue pages"),
+            count=count,
+            pages=_("pages"),
+            edit=reverse("admin:core_cataloguepage_changelist"),
+            edit_label=_("Edit the catalogue pages"),
+            view=_catalogue_site_url(),
+            view_label=_("View the catalogue on the site"),
         )
 
     @display(description=_("Current book photo"))

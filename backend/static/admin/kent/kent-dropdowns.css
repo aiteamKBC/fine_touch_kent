@@ -108,3 +108,41 @@ html:root .kent-period-form .select2-container .select2-selection--single .selec
 }
 html:root .kent-period-form .select2-container--focus .select2-selection { outline: 0; }
 html:root .kent-period-form:focus-within { outline: 2px solid var(--admin-focus); outline-offset: 2px; }
+
+/* Changelist filter selects: the focus ring frames the control from the OUTSIDE.
+   Unfold ships `focus:-outline-offset-2`, which draws an inset second stroke inside
+   the border; this keeps a single clean rounded rectangle on focus/open instead. */
+html:root select.admin-autocomplete:focus,
+html:root select.admin-autocomplete:focus-visible,
+html:root select.unfold-admin-autocomplete:focus,
+html:root select.unfold-admin-autocomplete:focus-visible {
+  outline-offset: 2px !important;
+}
+
+/* Unfold's select widget template (unfold/widgets/select.html) wraps every
+   <select> in <div class="grow relative …"> with a floating Material icon
+   <span>expand_more</span> absolutely positioned at the inline-end edge. When
+   Select2 takes the control over (filters, autocomplete, inline selects), it
+   draws ITS OWN chevron inside .select2-selection__arrow and its own rounded
+   border, so the floating expand_more now lands on the label text (in RTL the
+   inline-end sits under the first glyph) and its wrapper's border overlaps the
+   Select2 shell, producing the “icon on the word + duplicated rectangle” look.
+   Hide the Unfold floating icon whenever Select2 has adopted the control, and
+   let the Select2 shell fill the wrapper so only one rectangle is painted. */
+html:root select.select2-hidden-accessible ~ span.material-symbols-outlined,
+html:root span.select2-container ~ span.material-symbols-outlined {
+  display: none !important;
+}
+html:root select.select2-hidden-accessible ~ span.select2-container,
+html:root .grow.relative > span.select2-container {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+}
+/* The <select> itself is kept in the DOM for screen readers and form data; make
+   sure it never contributes a stray border or outline alongside the Select2 shell. */
+html:root select.select2-hidden-accessible {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}

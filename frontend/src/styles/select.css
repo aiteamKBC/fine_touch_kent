@@ -58,11 +58,8 @@ html:root button.kent-select-trigger {
   box-shadow: none;
 }
 button:where(.kent-select-trigger) {
-  /* The box itself has no weight of its own: a dropdown in a form (class “field”) takes the
-   * same corners, stroke and background as the text fields beside it; a dropdown on its own
-   * keeps this look. */
   padding: 12px 18px;
-  border: 1.5px solid var(--select-border);
+  border: none;
   border-radius: 12px;
   background-color: var(--select-field);
 }
@@ -89,7 +86,8 @@ html:root .kent-select-trigger:disabled {
   cursor: not-allowed;
 }
 html:root .kent-select-trigger[aria-invalid='true'] {
-  border-color: var(--danger);
+  outline: 1.5px solid var(--danger);
+  outline-offset: -1.5px;
 }
 html:root .kent-select-panel {
   position: fixed;

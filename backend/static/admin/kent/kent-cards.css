@@ -1,0 +1,96 @@
+/* ============================================================================
+   Changelist cards view (20261208).
+   Reflows the existing #result_list table into a responsive card grid. The table
+   stays the default; kent-cards.js adds a (table / cards) toggle, persists the
+   choice, and sets data-label on cells. All form inputs (inline toggles, select,
+   drag handles), selection, filters, pagination and actions keep working — only
+   the visual layout changes. Scoped per model via the body's `model-<name>` class.
+   ============================================================================ */
+
+/* ---- Toggle control ---- */
+.kent-view-toggle { display: inline-flex; flex: none; border: 1px solid var(--kent-line); border-radius: 9px; overflow: hidden; background: var(--kent-panel); }
+.kent-view-toggle button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; margin: 0; border: 0; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--kent-muted); background: transparent; cursor: pointer; }
+.kent-view-toggle button + button { border-inline-start: 1px solid var(--kent-line); }
+.kent-view-toggle button.is-active { background: var(--kent-walnut); color: var(--kent-button-ink, #fff); }
+html.dark .kent-view-toggle button.is-active { color: #1b1512; }
+.kent-view-toggle .material-symbols-outlined { font-size: 1.125rem; }
+.kent-view-toggle-row { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+
+/* ---- Cards mode: table → card grid ---- */
+/* Stretch the table's scroll wrapper to full width and drop its frame (cards are framed). */
+#changelist.kent-cards-mode div:has(> #result_list) { display: block !important; width: 100% !important; max-width: none !important; border: 0 !important; background: transparent !important; box-shadow: none !important; overflow: visible !important; }
+/* The table itself is the card grid; unfold renders one <tbody> per row, so the
+   thead/tbody wrappers collapse (display:contents) and every <tr> is a grid item. */
+#changelist.kent-cards-mode #result_list { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; width: 100% !important; max-width: none !important; min-width: 0 !important; padding: 4px; border: 0; background: transparent; box-shadow: none; }
+#changelist.kent-cards-mode #result_list thead { display: none; }
+#changelist.kent-cards-mode #result_list tbody { display: contents; }
+/* Row-actions "…" menu → top corner of each card */
+#changelist.kent-cards-mode .field-actions_holder { position: absolute; top: 8px; inset-inline-end: 8px; width: auto !important; padding: 0 !important; }
+#changelist.kent-cards-mode #result_list tbody tr { display: grid; gap: 8px 14px; align-items: center; padding: 16px; border: 1px solid var(--kent-line); border-radius: 14px; background: var(--kent-panel); box-shadow: var(--kent-shadow); }
+#changelist.kent-cards-mode #result_list tbody tr:hover { border-color: var(--kent-border-control, var(--kent-line)); background: var(--kent-panel); }
+#changelist.kent-cards-mode #result_list td { display: flex; align-items: center; gap: 4px; min-height: 0; padding: 0; border: 0 !important; white-space: normal; overflow: visible; }
+/* opt-in labels (set from the column header by kent-cards.js) */
+#changelist.kent-cards-mode #result_list td.kent-labelled::before { content: attr(data-label) ": "; color: var(--kent-muted); font-size: 0.8125rem; white-space: nowrap; }
+/* thumbnails fill the image cell */
+#changelist.kent-cards-mode #result_list td :is(img, .kent-thumb) { width: 100%; height: auto; max-height: 116px; object-fit: contain; border-radius: 8px; }
+
+/* ================= PIECE cards ================= */
+body.model-piece #changelist.kent-cards-mode #result_list tbody tr {
+  grid-template-columns: 92px minmax(0, 1fr);
+  grid-template-areas:
+    "name     name"
+    "image    f-collection"
+    "image    f-type"
+    "image    f-code"
+    "price    stock"
+    "status   edit";
+  row-gap: 6px;
+}
+body.model-piece #changelist.kent-cards-mode #result_list tbody tr { position: relative; }
+/* top corners: selection checkbox at the inline-start (right in RTL), "…" menu opposite */
+body.model-piece #changelist.kent-cards-mode .action-checkbox { position: absolute; top: 12px; inset-inline-start: 12px; margin: 0; z-index: 2; }
+body.model-piece #changelist.kent-cards-mode .field-primary_image { grid-area: image; justify-content: center; align-self: start; }
+body.model-piece #changelist.kent-cards-mode .field-name_display { grid-area: name; justify-content: center; text-align: center; font-weight: 600; font-size: 0.9375rem; padding-inline: 22px; }
+body.model-piece #changelist.kent-cards-mode .field-collection_display { grid-area: f-collection; }
+body.model-piece #changelist.kent-cards-mode .field-product_type { grid-area: f-type; }
+body.model-piece #changelist.kent-cards-mode .field-code { grid-area: f-code; }
+body.model-piece #changelist.kent-cards-mode .field-price_display { grid-area: price; font-weight: 700; font-size: 1.0625rem; }
+body.model-piece #changelist.kent-cards-mode .field-stock_badge { grid-area: stock; justify-content: flex-end; }
+body.model-piece #changelist.kent-cards-mode .field-status_badge { grid-area: status; }
+body.model-piece #changelist.kent-cards-mode .field-edit_button { grid-area: edit; justify-content: flex-end; }
+body.model-piece #changelist.kent-cards-mode :is(.field-collection_display, .field-product_type, .field-code) { font-size: 0.875rem; color: var(--kent-ink); }
+
+/* ================= COLLECTION cards ================= */
+body.model-collection #changelist.kent-cards-mode #result_list tbody tr {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "name     cover"
+    "slug     cover"
+    "pieces   products"
+    "featured active"
+    "edit     edit";
+  row-gap: 8px;
+}
+/* top-start corner (left in RTL): checkbox, with the drag handle beside it */
+body.model-collection #changelist.kent-cards-mode .action-checkbox { position: absolute; inset-inline-end: 12px; top: 14px; margin: 0; z-index: 2; }
+body.model-collection #changelist.kent-cards-mode [x-sort\:handle] { position: absolute; inset-inline-end: 40px; top: 8px; margin: 0; padding: 0 !important; width: auto !important; border: 0 !important; z-index: 2; }
+body.model-collection #changelist.kent-cards-mode .field-cover { grid-area: cover; justify-content: center; align-self: start; }
+body.model-collection #changelist.kent-cards-mode .field-name { grid-area: name; font-weight: 600; font-size: 1.0625rem; }
+body.model-collection #changelist.kent-cards-mode .field-slug { grid-area: slug; }
+body.model-collection #changelist.kent-cards-mode .field-piece_count_display { grid-area: pieces; justify-content: center; padding: 8px; border: 1px solid var(--kent-line); border-radius: 8px; flex-direction: column; gap: 2px; }
+body.model-collection #changelist.kent-cards-mode .field-products_count { grid-area: products; justify-content: center; padding: 8px; border: 1px solid var(--kent-line); border-radius: 8px; flex-direction: column; gap: 2px; }
+body.model-collection #changelist.kent-cards-mode .field-is_featured { grid-area: featured; justify-content: center; }
+body.model-collection #changelist.kent-cards-mode .field-is_active { grid-area: active; justify-content: center; }
+/* numeric order helper stays in the form but out of the card layout */
+body.model-collection #changelist.kent-cards-mode .field-order { position: absolute; width: 0; height: 0; padding: 0; margin: 0; overflow: hidden; border: 0 !important; }
+/* the count cells show their label above the number */
+body.model-collection #changelist.kent-cards-mode :is(.field-piece_count_display, .field-products_count).kent-labelled::before { font-size: 0.8125rem; }
+/* synthesized edit button (added by JS) */
+#changelist.kent-cards-mode .kent-card-edit { grid-area: edit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; border: 1px solid var(--kent-line); border-radius: 8px; color: var(--kent-ink); font-size: 0.875rem; font-weight: 500; background: var(--kent-field, var(--kent-panel)); }
+#changelist.kent-cards-mode .kent-card-edit:hover { border-color: var(--kent-gold); }
+#changelist.kent-cards-mode .kent-card-edit .material-symbols-outlined { font-size: 1.0625rem; }
+
+@media (max-width: 640px) {
+  #changelist.kent-cards-mode #result_list tbody { grid-template-columns: 1fr; }
+}

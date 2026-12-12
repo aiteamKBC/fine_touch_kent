@@ -454,12 +454,12 @@ html.dark .kent-btn-primary {
 /* ───────── Catalog lists (designs 21–22) ───────── */
 .kent-thumb {
   display: block;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 6px;
-  background: #ede4d8;
+  background: transparent;
 }
 html.dark .kent-thumb {
-  background: #e9e0d4;
+  background: transparent;
 }
 #result_list td {
   vertical-align: middle;

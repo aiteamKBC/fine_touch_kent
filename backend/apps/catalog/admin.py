@@ -1,7 +1,9 @@
+import json
+
 from django import forms
 from django.conf import settings
 from django.contrib import admin, messages
-from django.db.models import Count
+from django.db.models import Count, Prefetch
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.formats import number_format
@@ -30,8 +32,7 @@ COPY_REVIEW = "[COPY REVIEW]"
 
 def thumb(url, size=56):
     return format_html(
-        '<img src="{}" alt="" style="width:{}px;height:{}px;object-fit:contain;'
-        'background:#EDE8E1;border-radius:4px;padding:4px">',
+        '<img class="kent-thumb" src="{}" alt="" style="width:{}px;height:{}px">',
         url,
         size,
         size,
@@ -51,7 +52,7 @@ def wide_thumb(url, width=150, height=86):
 def primary_image_url(product):
     images = list(product.images.all())
     image = next((i for i in images if i.is_primary), images[0] if images else None)
-    return image.image.url if image else None
+    return image.get_url() if image else None
 
 
 def site_url(product, lang="ar"):
@@ -161,12 +162,13 @@ class ProductImageInline(TabularInline):
     extra = 0
     ordering_field = "order"
     hide_ordering_field = True
-    fields = ["preview", "image", "finish", "alt_ar", "alt_en", "is_primary", "order"]
+    fields = ["preview", "image", "image_url", "finish", "alt_ar", "alt_en", "is_primary", "order"]
     readonly_fields = ["preview"]
 
     @display(description=_("preview"))
     def preview(self, obj):
-        return thumb(obj.image.url, 72) if obj and obj.image else "—"
+        url = obj.get_url() if obj else None
+        return thumb(url, 72) if url else "—"
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == "finish":
@@ -418,7 +420,23 @@ class BaseProductAdmin(ModelAdmin):
 
     @display(description=_("collection"), ordering="collection__order")
     def collection_display(self, obj):
-        return obj.collection.name_en or obj.collection.name
+        # Carry the full set identity on the cell so the grouped view can read
+        # it (id, Arabic + English names, cover thumb, and an "open the set"
+        # link) without a second round-trip. The visible text stays the same.
+        c = obj.collection
+        cover = c.cover_image.url if c.cover_image else ""
+        url = reverse("admin:catalog_collection_change", args=[c.pk])
+        return format_html(
+            '<span class="kent-row-collection" data-collection-id="{}" '
+            'data-collection-name-ar="{}" data-collection-name-en="{}" '
+            'data-collection-cover="{}" data-collection-url="{}">{}</span>',
+            c.pk,
+            c.name_ar or "",
+            c.name_en or "",
+            cover,
+            url,
+            c.name_en or c.name,
+        )
 
     @display(description=_("price"), ordering="price_egp")
     def price_display(self, obj):
@@ -609,6 +627,12 @@ LIST_FILTER_OPTIONS = {
 class DeskSetAdmin(BaseProductAdmin):
     """Sets management (design 21): drag rows to order the sets on the site."""
 
+    kent_head_title = _("Sets with pieces")
+    kent_head_subtitle = _("All desk sets and their component pieces.")
+    kent_head_count_label = _("set(s)")
+    kent_head_add_url = "admin:catalog_deskset_add"
+    kent_head_add_label = _("Add a set")
+
     inlines = [SetComponentInline, SetImageInline]
     list_display = [
         "primary_image",
@@ -619,6 +643,7 @@ class DeskSetAdmin(BaseProductAdmin):
         "stock_badge",
         "status_badge",
         "edit_button",
+        "components_embed",
     ]
     list_display_links = ["primary_image"]
     list_filter = LIST_FILTERS
@@ -665,7 +690,27 @@ class DeskSetAdmin(BaseProductAdmin):
     ]
 
     def get_queryset(self, request):
-        return super().get_queryset(request).filter(is_full_set=True)
+        return (
+            super()
+            .get_queryset(request)
+            .filter(is_full_set=True)
+            # Clear the base admin's plain "images"/"components" prefetch first, so
+            # the custom Prefetch below is the only "components" lookup — otherwise
+            # Django raises "'components' lookup was already seen with a different
+            # queryset."
+            .prefetch_related(None)
+            .prefetch_related(
+                "images",
+                Prefetch(
+                    "components",
+                    queryset=SetComponent.objects.select_related(
+                        "piece", "piece__product_type"
+                    )
+                    .prefetch_related("piece__images")
+                    .order_by("order", "id"),
+                ),
+            )
+        )
 
     def get_changeform_initial_data(self, request):
         initial = super().get_changeform_initial_data(request)
@@ -718,10 +763,56 @@ class DeskSetAdmin(BaseProductAdmin):
             format_html_join("", "<div><dt>{}</dt><dd>{}</dd></div>", rows),
         )
 
+    @display(description="")
+    def components_embed(self, obj):
+        """Hidden: embed set + component pieces as JSON for the JS card view."""
+        img = primary_image_url(obj) or ""
+        edit_url = reverse("admin:catalog_deskset_change", args=[obj.pk])
+        total = sum(c.quantity for c in obj.components.all())
+        data = {
+            "id": obj.pk,
+            "nameAr": obj.name_ar or str(obj.name),
+            "nameEn": obj.name_en or "",
+            "img": img,
+            "count": total or obj.piece_count or 0,
+            "price": str(price_text(obj)),
+            "trackStock": obj.track_stock,
+            "stock": obj.stock_quantity,
+            "active": obj.is_active,
+            "editUrl": edit_url,
+            "collection": str(obj.collection.name) if obj.collection else "",
+            "pieces": [
+                {
+                    "name": str(c.piece.name),
+                    "img": primary_image_url(c.piece) or "",
+                    "type": str(c.piece.product_type.name) if c.piece.product_type else "",
+                    "price": str(price_text(c.piece)),
+                    "qty": c.quantity,
+                    "trackStock": c.piece.track_stock,
+                    "stock": c.piece.stock_quantity,
+                    "active": c.piece.is_active,
+                    "edit": reverse("admin:catalog_piece_change", args=[c.piece_id]),
+                }
+                for c in obj.components.all()
+            ],
+        }
+        return format_html(
+            '<span class="kent-set-pieces-data" style="display:none" data-set="{}"></span>',
+            json.dumps(data, ensure_ascii=False),
+        )
+
 
 @admin.register(Piece)
 class PieceAdmin(BaseProductAdmin):
     """Single pieces (design 22)."""
+
+    kent_head_title = _("Pieces")
+    kent_head_subtitle = _("Every collection and its pieces in one place.")
+    kent_head_count_label = _("piece(s)")
+    kent_head_add_url = "admin:catalog_piece_add"
+    kent_head_add_label = _("Add a piece")
+    list_before_template = "admin/kent/page_head.html"
+    ordering = ["collection__order", "collection__id", "order", "id"]
 
     inlines = [ProductImageInline]
     list_display = [

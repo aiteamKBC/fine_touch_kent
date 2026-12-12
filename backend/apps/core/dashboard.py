@@ -12,7 +12,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from apps.catalog.models import MISSING, Product
+from apps.catalog.models import MISSING, Product, ProductImage
 from apps.core.roles import is_admin_user
 from apps.leads.models import ContactMessage, LeadStatus, QuoteRequest
 from apps.orders.models import FulfillmentStatus, Order, PaymentMethod, PaymentStatus
@@ -249,6 +249,15 @@ FULFILLMENT_TONE = {
 }
 NOT_DELIVERED = (FulfillmentStatus.NEW, FulfillmentStatus.PROCESSING, FulfillmentStatus.SHIPPED)
 
+# Fulfilment status → icon in the delivery list.
+FULFILLMENT_ICON = {
+    FulfillmentStatus.NEW: "inventory_2",
+    FulfillmentStatus.PROCESSING: "settings",
+    FulfillmentStatus.SHIPPED: "local_shipping",
+    FulfillmentStatus.DELIVERED: "task_alt",
+    FulfillmentStatus.CANCELLED: "cancel",
+}
+
 
 def _delivery(user):
     """Where every real order stands (cash on delivery, or paid online), all time: one tile
@@ -265,6 +274,7 @@ def _delivery(user):
                 "label": status.label,
                 "value": counts.get(status, 0),
                 "tone": FULFILLMENT_TONE[status],
+                "icon": FULFILLMENT_ICON[status],
                 "url": _url("admin:orders_order_changelist", f"fulfillment_status__exact={status}"),
             }
             for status in FulfillmentStatus
@@ -272,6 +282,44 @@ def _delivery(user):
         "not_delivered": sum(counts.get(s, 0) for s in NOT_DELIVERED),
         "delivered": counts.get(FulfillmentStatus.DELIVERED, 0),
     }
+
+
+STOCK_PRODUCTS_LIMIT = 3
+
+
+def _stock_products(user):
+    """Low-stock products with their primary image, for the stock monitoring cards."""
+    if not user.has_perm("catalog.view_pricestock"):
+        return []
+    qs = (
+        Product.objects.filter(is_active=True, track_stock=True, stock_quantity__lte=LOW_STOCK)
+        .order_by("stock_quantity", "name")[:STOCK_PRODUCTS_LIMIT]
+    )
+    products = list(qs)
+    if not products:
+        return []
+    primary_images = {
+        pi.product_id: pi
+        for pi in ProductImage.objects.filter(
+            product__in=products, is_primary=True
+        ).select_related("product")
+    }
+    fallback_images = {}
+    missing = [p.pk for p in products if p.pk not in primary_images]
+    if missing:
+        for pi in ProductImage.objects.filter(product_id__in=missing).order_by("order", "id"):
+            fallback_images.setdefault(pi.product_id, pi)
+    result = []
+    for p in products:
+        img = primary_images.get(p.pk) or fallback_images.get(p.pk)
+        result.append({
+            "name": p.name,
+            "stock": p.stock_quantity,
+            "out": p.stock_quantity == 0,
+            "image_url": img.image.url if img else "",
+            "url": reverse("admin:catalog_pricestock_changelist") + f"?stock=low",
+        })
+    return result
 
 
 def dashboard_callback(request, context):
@@ -434,4 +482,10 @@ def dashboard_callback(request, context):
     )
     if user.has_perm("catalog.add_deskset"):
         context["kent_add_set_url"] = reverse("admin:catalog_deskset_add")
+    if user.has_perm("catalog.view_product"):
+        context["kent_catalog_counts"] = {
+            "sets": Product.objects.filter(is_full_set=True).count(),
+            "pieces": Product.objects.filter(is_full_set=False).count(),
+        }
+    context["kent_stock_products"] = _stock_products(user)
     return context

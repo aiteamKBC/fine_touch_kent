@@ -353,7 +353,7 @@
 }
 .selection-tile.is-loading {
   aspect-ratio: 16 / 9;
-  background: var(--surface);
+  background: var(--kent-product-media-bg);
 }
 .selection-tile-name {
   position: absolute;
@@ -1471,7 +1471,7 @@
   order: 2;
 }
 .collection-column-image {
-  background: var(--tile) !important;
+  background: var(--kent-product-media-bg) !important;
   border-radius: 6px;
 }
 
@@ -1546,9 +1546,8 @@
   display: block;
   aspect-ratio: 1.18;
   overflow: hidden;
-  background:
-    radial-gradient(60% 55% at 28% 18%, rgb(255 244 226 / 0.55), transparent 70%),
-    linear-gradient(180deg, #cfb99f 0%, #c5ad91 60%, #d8c9b5 60.4%, #e4d9ca 100%);
+  background: var(--kent-product-media-bg);
+  isolation: isolate;
 }
 .set-media-img {
   position: absolute;

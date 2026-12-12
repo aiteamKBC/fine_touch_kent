@@ -635,7 +635,7 @@ fieldset.signature-row legend {
   grid-row: span 2;
   border-radius: 7px;
   overflow: hidden;
-  background: var(--surface);
+  background: var(--kent-product-media-bg);
 }
 .checkout-reference .checkout-items .tile-img {
   width: 100%;
