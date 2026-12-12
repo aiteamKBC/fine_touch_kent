@@ -19,6 +19,7 @@ import { useQuote } from '@/stores/quote'
 import { NameplatePhoto } from './NameplatePhoto'
 import { ProductGallery } from './ProductGallery'
 import { ProductMedia, type MediaView } from './ProductMedia'
+import { TryOnDeskButton } from './TryOnDesk'
 import { SetAlbum, type AlbumPhoto } from './SetAlbum'
 
 /** Arabic counted nouns: 1 طقم, 2 طقمان, 3–10 أطقم, 11+ طقمًا. */
