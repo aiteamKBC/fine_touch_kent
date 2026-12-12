@@ -17,6 +17,7 @@ import '@/styles/comfort.css'
 import '@/styles/select.css'
 import '@/styles/modal.css'
 import '@/styles/typography.css'
+import '@/styles/wood-texture.css'
 
 captureUtm()
 

@@ -7,7 +7,7 @@
   --bg: #1e1915;
   --surface: #29221d;
   --surface-2: #2f2721;
-  --tile: #ece4d8;
+  --tile: #e5d8ca;
   --fg: #f3ece2;
   --fg-muted: #bfb2a2;
   --line: rgba(243, 236, 226, 0.12);
@@ -39,7 +39,7 @@
   --bg: #f7f2ec;
   --surface: #f1eae2;
   --surface-2: #ece3d9;
-  --tile: #efe7dd;
+  --tile: #e5d8ca;
   --fg: #2b211b;
   --fg-muted: #6e6258;
   --line: rgba(43, 33, 27, 0.12);
@@ -63,6 +63,11 @@
   --footer-fg: #f3ece2;
   --footer-muted: #cbbdad;
   --shadow-modal: 0 30px 80px rgba(43, 33, 27, 0.18);
+}
+
+/* Product-media backdrop — fixed across both themes (spec §unified). */
+:root {
+  --kent-product-media-bg: #E5D8CA;
 }
 
 /* Site typefaces (type system 2026-12-07). Families follow the language of the text:

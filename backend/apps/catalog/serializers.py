@@ -53,6 +53,8 @@ class CollectionRefSerializer(serializers.ModelSerializer):
 
 def product_image_payload(img: ProductImage, product: Product) -> dict | None:
     payload = image_payload(img, "image", img.alt or product.name)
+    if payload is None and img.image_url:
+        payload = {"src": img.image_url, "alt": img.alt or product.name}
     if payload is None:
         return None
     return {
@@ -149,7 +151,9 @@ class ProductTileSerializer(serializers.ModelSerializer):
 
     def get_image(self, obj):
         primary, _ = self._tile_images(obj)
-        return product_image_payload(primary, obj) if primary else None
+        if primary:
+            return product_image_payload(primary, obj)
+        return image_payload(obj, "card_image", obj.name)
 
     def get_hover_image(self, obj):
         _, hover = self._tile_images(obj)

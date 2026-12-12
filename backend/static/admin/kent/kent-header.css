@@ -32,9 +32,39 @@ html:root .kent-topbar .kent-header-preview { display:inline-flex; align-items:c
 html:root .kent-topbar .kent-header-preview:hover { background:#ead6b4; }
 html:root .kent-topbar :focus-visible { outline-color:#e2c99f!important; }
 html:root .kent-topbar .kent-sidebar-toggle { display:none; }
-html:root .kent-admin-page-heading { display:flex; align-items:center; gap:16px; padding:16px clamp(16px, 2vw, 48px); color:var(--kent-ink); }
-html:root .kent-admin-page-heading h1 { line-height:1.6; }
-html:root .kent-admin-page-heading > div:last-child { margin-inline-start:auto; }
+/* Page heading: one consistent, deliberate header band on every admin page.
+   Breadcrumb and its page actions sit grouped together on the leading side,
+   so a single action (e.g. the add "+" button) never floats off alone. */
+html:root .kent-admin-page-heading {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:64px;
+  padding:10px clamp(16px, 2vw, 48px);
+  background:var(--admin-surface);
+  border-bottom:1px solid var(--admin-border-subtle);
+  color:var(--kent-ink);
+}
+html:root .kent-admin-page-heading h1 { line-height:1.4; }
+/* Breadcrumb group hugs its content instead of stretching the row. */
+html:root .kent-admin-page-heading > div.grow { flex:0 1 auto; min-width:0; margin-inline-end:12px; }
+/* Keep the action group next to the breadcrumb, not pinned to the far edge. */
+html:root .kent-admin-page-heading > div:last-child { margin-inline-start:0; }
+html:root .kent-admin-page-heading > div[x-data],
+html:root .kent-admin-page-heading > div.ml-auto { margin-inline-start:0 !important; }
+/* Drop the stray divider that cluttered the breadcrumb start; keep the
+   sidebar-collapse control but render it as a tidy, aligned icon button. */
+html:root .kent-admin-page-heading span.w-px { display:none; }
+html:root .kent-admin-page-heading .cursor-pointer:has(> [x-on\:click='sidebarToggle()']) {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:38px; height:38px; margin-inline-end:4px; border-radius:7px;
+  color:var(--admin-text-muted);
+}
+html:root .kent-admin-page-heading .cursor-pointer:has(> [x-on\:click='sidebarToggle()']):hover {
+  background:var(--admin-surface-secondary); color:var(--admin-text);
+}
+/* Action buttons in the heading share one height and baseline. */
+html:root .kent-admin-page-heading .addlink { margin:0; }
 /* Use the available admin canvas instead of a narrow centered dashboard. */
 html:root #main > div:has(> #content) {
   padding-inline: clamp(16px, 2vw, 48px);

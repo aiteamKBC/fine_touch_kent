@@ -1,22 +1,26 @@
-/* Readable, steady admin layouts, with the existing Kent light/dark palette. */
-html:root body { font-size:1rem; line-height:1.75; }
-html:root :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']),select,textarea) { font-size:1rem!important; line-height:1.7; min-height:46px; }
-html:root :is(.kent-btn,.kent-header-preview,.kent-header-search,.kent-header-icon,.kent-filter-link,.kent-order-search button) { min-height:44px; }
-html:root :is(.kent-header-icon,.kent-filter-link,.kent-order-search button) { min-width:44px; }
-html:root #nav-sidebar-apps a { min-height:48px; font-size:1rem; line-height:1.65; padding-block:10px; }
-html:root .kent-overview .kent-table :is(th,td) { font-size:1rem; padding:16px; line-height:1.8; }
-html:root :is(.kent-order-fulfillment,.kent-overview .kent-stat small,.kent-overview .kent-badge,.kent-overview-attention li small,.help,.helptext) { font-size:0.9375rem; line-height:1.8; }
+/* Readable, steady admin layouts, with the existing Kent light/dark palette.
+   Compact density pass (20261208): slightly smaller type, tighter spacing, applied
+   uniformly across every admin page. Colours and structure are unchanged. */
+html:root body { font-size:0.9375rem; line-height:1.6; }
+html:root :is(input:not([type='checkbox']):not([type='radio']):not([type='hidden']),select,textarea) { font-size:0.9375rem!important; line-height:1.5; min-height:40px; }
+html:root :is(.kent-btn,.kent-header-preview,.kent-header-search,.kent-header-icon,.kent-filter-link,.kent-order-search button) { min-height:40px; }
+html:root :is(.kent-header-icon,.kent-filter-link,.kent-order-search button) { min-width:40px; }
+html:root #nav-sidebar-apps a { min-height:40px; font-size:0.9375rem; line-height:1.45; padding-block:7px; }
+html:root .kent-overview .kent-table :is(th,td) { font-size:0.9375rem; padding:11px 14px; line-height:1.6; }
+html:root :is(.kent-order-fulfillment,.kent-overview .kent-stat small,.kent-overview .kent-badge,.kent-overview-attention li small,.help,.helptext) { font-size:0.875rem; line-height:1.6; }
 html:root .kent-overview .kent-badge { white-space:normal; }
-html:root .kent-overview-grid { gap:24px; }
-html:root .kent-overview .kent-stats { gap:20px; }
-html:root .kent-overview .kent-stat { padding:30px 22px; gap:14px; }
-html:root .kent-overview-attention li+li { margin-top:12px; }
-html:root .kent-overview-panel-head { padding:20px; gap:16px; }
-html:root #result_list :is(th,td) { font-size:1rem; line-height:1.75; padding-block:14px; }
-html:root :is(label,.form-row) { line-height:1.8; }
+html:root .kent-overview-grid { gap:18px; }
+html:root .kent-overview .kent-stats { gap:16px; }
+html:root .kent-overview .kent-stat { padding:22px 18px; gap:12px; }
+html:root .kent-overview-attention li+li { margin-top:8px; }
+html:root .kent-overview-panel-head { padding:14px 18px; gap:14px; }
+html:root #result_list :is(th,td) { font-size:0.9375rem; line-height:1.6; padding-block:10px; }
+html:root :is(label,.form-row) { line-height:1.6; }
 html:root :focus-visible { outline:3px solid var(--kent-walnut)!important; outline-offset:3px; }
 html:root #nav-sidebar :focus-visible { outline-color:var(--kent-nav-accent)!important; }
 html:root input::placeholder,html:root textarea::placeholder { color:var(--kent-muted); opacity:1; }
 html:root .kent-header-tools { flex-wrap:wrap; }
 @media(max-width:1100px) { html:root .kent-overview-grid { grid-template-columns:minmax(0,1fr); } }
 @media(prefers-reduced-motion:reduce) { html:root,html:root * { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+/* Kent is a flat theme — strip Unfold's shadow-xs from every container site-wide. */
+html:root .shadow-xs { box-shadow:none; }

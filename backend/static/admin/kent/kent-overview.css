@@ -250,3 +250,71 @@ html:root body .kent-overview-updates .material-symbols-outlined { font-size: 1.
   html:root body .kent-overview .kent-stat-label { font-size: 0.875rem; padding-top: 22px; }
   html:root body .kent-overview .kent-page-title h1 { font-size: 1.375rem; }
 }
+
+/* ── Demo badge ── */
+.kent-demo-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.875rem; font-weight: 500; background: var(--kent-panel-head); color: var(--kent-muted); border: 1px solid var(--kent-line); border-radius: 20px; padding: 3px 14px 3px 10px; vertical-align: middle; margin-inline-start: 10px; }
+.kent-demo-badge .material-symbols-outlined { font-size: 1rem; }
+/* ── Catalog mini section ── */
+.kent-catalog-mini { min-width: 240px; flex: 0 0 auto; }
+.kent-catalog-mini .kent-overview-panel-head h2 { display: flex; align-items: center; gap: 8px; }
+.kent-catalog-mini .kent-overview-panel-head .material-symbols-outlined { color: var(--kent-gold); font-size: 1.375rem; }
+.kent-catalog-mini-body { display: flex; align-items: center; gap: 10px; padding: 2px 18px 16px; font-size: 0.9375rem; font-weight: 500; flex-wrap: wrap; }
+.kent-catalog-sep { color: var(--kent-muted); }
+.kent-catalog-mini-body .kent-link { margin-inline-start: auto; display: flex; align-items: center; gap: 4px; font-size: 0.875rem; font-weight: 400; }
+.kent-catalog-mini-body .kent-link .material-symbols-outlined { font-size: 1rem; }
+/* ── Actions row: quick actions + catalog side by side ── */
+html:root body .kent-overview-actions-row { display: flex; gap: 16px; align-items: stretch; }
+html:root body .kent-overview-actions-row .kent-quick-panel { flex: 1 1 0; min-width: 0; }
+/* ── Delivery total badge ── */
+.kent-delivery-total { display: inline-flex; align-items: center; font-size: 0.875rem; font-weight: 500; background: var(--kent-panel-head); color: var(--kent-muted); border-radius: 14px; padding: 1px 10px; margin-inline-start: 8px; }
+/* ── Attention chevron ── */
+.kent-attention-chevron { font-size: 1.25rem; color: var(--kent-muted); margin-inline-start: auto; }
+html[dir="ltr"] .kent-attention-chevron { transform: rotate(180deg); }
+/* ── Stock monitoring cards ── */
+.kent-stock-cards { display: flex; gap: 16px; padding: 2px 16px 16px; overflow-x: auto; }
+.kent-stock-card { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 160px; flex: 1 1 0; border: 1px solid var(--kent-line); border-radius: 10px; padding: 14px 10px; text-align: center; color: var(--kent-ink); }
+.kent-stock-card:hover { background: var(--kent-panel-head); }
+.kent-stock-card-img { width: 100%; max-width: 160px; aspect-ratio: 4/3; border-radius: 8px; overflow: hidden; background: var(--kent-panel-head); }
+.kent-stock-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.kent-stock-card strong { font-size: 0.9375rem; font-weight: 600; }
+.kent-stock-card .kent-badge { font-size: 0.8125rem; }
+.kent-badge-low { background: #f5dfba; color: #8b5717; }
+.kent-stock-monitor-link { display: flex; justify-content: center; padding: 0 16px 16px; }
+.kent-stock-monitor-link .kent-btn { height: 36px; font-size: 0.875rem; }
+/* ── Bottom grid ── */
+html:root body .kent-overview-bottom { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; }
+/* ── Panel head icons ── */
+.kent-overview-panel-head h2 .material-symbols-outlined { color: var(--kent-gold); font-size: 1.25rem; vertical-align: text-bottom; margin-inline-end: 4px; }
+/* ── Overview redesign (20261208): delivery as a vertical list, quick actions as a
+   compact top row, and a two-column main grid (wide orders column + narrow aside). ── */
+html:root body .kent-overview-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 16px; }
+html:root body .kent-overview-primary, html:root body .kent-overview-aside { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+/* Quick actions: one compact button row */
+html:root body .kent-quick-row { display: flex; flex-wrap: wrap; gap: 12px; padding: 2px 16px 16px; }
+html:root body .kent-quick-row a { flex: 1 1 160px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--kent-line); border-radius: 10px; color: var(--kent-ink); font-weight: 500; }
+html:root body .kent-quick-row a:hover { background: var(--kent-panel-head); border-color: var(--kent-border-control, var(--kent-line)); }
+html:root body .kent-quick-row .material-symbols-outlined { color: var(--kent-gold); font-size: 1.375rem; font-weight: 300; }
+html:root body .kent-quick-row strong { font-weight: 500; font-size: 0.9375rem; }
+/* Delivery: vertical list, one row per status */
+html:root body .kent-delivery-v-head { flex-wrap: wrap; align-items: flex-start; }
+html:root body .kent-delivery-list { list-style: none; margin: 0; padding: 2px 12px 12px; }
+html:root body .kent-delivery-list li a { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 9px; color: var(--kent-ink); }
+html:root body .kent-delivery-list li a:hover { background: var(--kent-panel-head); }
+html:root body .kent-delivery-list li + li { border-top: 1px solid var(--kent-line); }
+html:root body .kent-delivery-list .kent-delivery-label { flex: 1; font-size: 0.9375rem; }
+html:root body .kent-delivery-list b { font-size: 1.125rem; font-weight: 600; }
+html:root body .kent-delivery-list .material-symbols-outlined { font-size: 1.5rem; color: var(--kent-gold); font-weight: 300; }
+html:root body .kent-delivery-list .kent-delivery-new .material-symbols-outlined { color: #c47a2c; }
+html:root body .kent-delivery-list .kent-delivery-sent .material-symbols-outlined { color: #a8894f; }
+html:root body .kent-delivery-list .kent-delivery-done .material-symbols-outlined { color: #5d6b43; }
+html:root body .kent-delivery-list .kent-delivery-muted .material-symbols-outlined { color: var(--kent-muted); }
+@media (max-width: 1100px) {
+  html:root body .kent-overview-main { grid-template-columns: 1fr; }
+  html:root body .kent-overview-bottom { grid-template-columns: 1fr; }
+  html:root body .kent-overview-actions-row { flex-direction: column; }
+}
+@media (max-width: 640px) {
+  .kent-stock-cards { flex-direction: column; }
+  .kent-stock-card { min-width: 0; }
+  .kent-demo-badge { display: none; }
+}

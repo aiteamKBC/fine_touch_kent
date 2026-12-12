@@ -112,7 +112,7 @@
 html:root .kset-select button.kent-select-trigger {
   width: 100%;
   min-height: 48px;
-  border-color: var(--kset-border);
+  border: none;
   border-radius: 7px;
   background: transparent;
   font-size: 1rem;
@@ -173,19 +173,17 @@ html:root .kset-select button.kent-select-trigger {
   background: var(--kset-accent);
 }
 
-/* Row cards */
+/* Cards – 3 per row, vertical (image on top, text below) */
 .kset-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(14px, 1.4vw, 18px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.6vw, 22px);
 }
 .kset-card {
-  display: grid;
-  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(16px, 2vw, 28px);
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: 12px;
+  padding: 14px 14px 18px;
   border: 1px solid var(--kset-border);
   border-radius: 12px;
   background: var(--kset-card);
@@ -195,7 +193,7 @@ html:root .kset-select button.kent-select-trigger {
   box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
 }
 .kset-card.is-loading {
-  min-height: 176px;
+  min-height: 280px;
   animation: kset-pulse 1.4s ease-in-out infinite;
 }
 @keyframes kset-pulse {
@@ -206,31 +204,41 @@ html:root .kset-select button.kent-select-trigger {
 .kset-media {
   display: block;
   overflow: hidden;
-  aspect-ratio: 23 / 15;
+  aspect-ratio: 4 / 3;
   border-radius: 8px;
-  background: #ece3d6;
+  background: var(--kent-product-media-bg);
+  isolation: isolate;
 }
 .kset-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 .kset-body {
   display: grid;
-  justify-items: start;
-  align-content: center;
-  gap: 4px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 12px;
   min-width: 0;
-  padding-inline-start: clamp(16px, 2vw, 28px);
-  border-inline-start: 1px solid var(--kset-border);
+  padding: 10px 4px 0;
 }
 .kset-text {
+  grid-column: 1;
   min-width: 0;
+}
+.kset-price {
+  grid-column: 2;
+  grid-row: 1;
+}
+.kset-btn {
+  grid-column: 1 / -1;
+  margin-top: 6px;
 }
 .kset-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
   font-weight: var(--display-weight, 400);
   line-height: 1.35;
 }
@@ -240,50 +248,32 @@ html:root .kset-select button.kent-select-trigger {
 .kset-subtitle {
   margin: 0;
   color: var(--fg-muted);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
-.kset-price {
-  margin: 6px 0 10px;
+.kset-price.kset-price {
+  margin: 0;
   color: var(--fg);
-  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
   font-weight: 600;
+  white-space: nowrap;
 }
-.kset-btn {
+.kset-btn.kset-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  min-width: min(100%, 168px);
-  min-height: 42px;
-  padding: 6px 20px;
+  gap: 14px;
+  width: 100%;
+  min-height: 38px;
+  padding: 5px 16px;
   border: 1px solid color-mix(in srgb, var(--fg) 70%, transparent);
   border-radius: 7px;
   color: var(--fg);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   transition: background-color 160ms ease;
 }
 .kset-btn:hover {
   background: color-mix(in srgb, currentColor 8%, transparent);
-}
-
-/* A lone last set spans the row: photo | name | price | button */
-.kset-card.is-wide {
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
-}
-.kset-card.is-wide .kset-body {
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) auto;
-  align-items: center;
-  gap: clamp(16px, 3vw, 48px);
-}
-.kset-card.is-wide .kset-price {
-  margin: 0;
-  padding-inline-start: clamp(16px, 3vw, 48px);
-  border-inline-start: 1px solid var(--kset-border);
-}
-.kset-card.is-wide .kset-btn {
-  margin-inline-end: clamp(8px, 4vw, 96px);
 }
 
 /* Corporate band */
@@ -360,22 +350,7 @@ html:root .kset-select button.kent-select-trigger {
     grid-column: 1 / -1;
   }
   .kset-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .kset-card.is-wide {
-    grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
-  }
-  .kset-card.is-wide .kset-body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 4px;
-  }
-  .kset-card.is-wide .kset-price {
-    margin: 6px 0 10px;
-    padding: 0;
-    border: 0;
-  }
-  .kset-card.is-wide .kset-btn {
-    margin: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .kset-corporate {
     grid-template-columns: auto minmax(0, 1fr);
@@ -408,21 +383,12 @@ html:root .kset-select button.kent-select-trigger {
   .kset-tabs button {
     padding-bottom: 8px;
   }
+  .kset-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
-
 @media (max-width: 459px) {
   .kset-filters {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .kset-card,
-  .kset-card.is-wide {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .kset-body {
-    padding: 4px 4px 6px;
-    border: 0;
-  }
-  .kset-btn {
-    width: 100%;
   }
 }

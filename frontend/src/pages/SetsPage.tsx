@@ -37,8 +37,6 @@ export default function SetsPage() {
     setParams(next, { replace: true })
   }
 
-  // An odd last set spans the whole row, as in the design.
-  const lastWide = results.length % 2 === 1
   const Crumb = lang === 'ar' ? ChevronLeft : ChevronRight
 
   return (
@@ -132,11 +130,11 @@ export default function SetsPage() {
       ) : (
         <div className="kset-grid" aria-live="polite" aria-busy={sets.isFetching}>
           {!sets.data &&
-            [0, 1, 2, 3].map((i) => (
+            [0, 1, 2, 3, 4, 5].map((i) => (
               <span key={i} className="kset-card is-loading" aria-hidden="true" />
             ))}
-          {results.map((p, i) => (
-            <SetRowCard key={p.slug} product={p} wide={lastWide && i === results.length - 1} />
+          {results.map((p) => (
+            <SetRowCard key={p.slug} product={p} />
           ))}
         </div>
       )}

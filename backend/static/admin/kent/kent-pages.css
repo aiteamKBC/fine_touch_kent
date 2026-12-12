@@ -1,0 +1,279 @@
+/* ============================================================================
+   Kent model-page redesign (20261208).
+   Adds the designs' page header (title / subtitle / count / action) to model
+   pages, and the Pages and Trust-stats card layouts. Loaded on every admin page;
+   rules are scoped to .kent-model-head and the relevant body.model-* classes, so
+   pages without them are untouched.
+   ============================================================================ */
+
+/* ───────── Page header (moved above the tabs by kent-pages.js) ───────── */
+.kent-model-head {
+  margin: 2px 0 20px;
+}
+.kent-model-head .kent-page-title h1 {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 1.75rem;
+}
+.kent-model-head .kent-page-title p {
+  font-size: 0.9375rem;
+}
+.kent-head-count {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 99px;
+  background: var(--kent-panel-head);
+  color: var(--kent-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.kent-model-head .kent-btn {
+  height: 40px;
+}
+/* Our header carries the primary action, so hide Unfold's default "+" add link. */
+body.kent-has-head .addlink {
+  display: none !important;
+}
+
+/* The designs show a single fixed layout per page, so the table/cards toggle is
+   hidden on the redesigned model pages (the right default view is kept). */
+body.model-page .kent-view-toggle-row,
+body.model-truststat .kent-view-toggle-row,
+body.model-homesection .kent-view-toggle-row,
+body.model-order .kent-view-toggle-row {
+  display: none;
+}
+
+/* Pages and trust stats: two cards per row, as in the designs. */
+body.model-page #changelist.kent-cards-mode #result_list,
+body.model-truststat #changelist.kent-cards-mode #result_list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 860px) {
+  body.model-page #changelist.kent-cards-mode #result_list,
+  body.model-truststat #changelist.kent-cards-mode #result_list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────── Pages: card grid (default view) ───────── */
+body.model-page #changelist.kent-cards-mode #result_list tbody tr {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 22px;
+}
+body.model-page #changelist.kent-cards-mode .action-checkbox {
+  position: absolute;
+  top: 20px;
+  inset-inline-end: 20px;
+  margin: 0;
+  z-index: 2;
+}
+body.model-page #changelist.kent-cards-mode .field-title {
+  order: 1;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--kent-ink);
+  padding-inline: 38px 32px;
+  position: relative;
+  min-height: 30px;
+}
+body.model-page #changelist.kent-cards-mode .field-title::before {
+  content: "description";
+  font-family: "Material Symbols Outlined";
+  font-weight: 300;
+  font-size: 1.375rem;
+  line-height: 1;
+  position: absolute;
+  inset-inline-start: 0;
+  top: 2px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--kent-panel-head);
+  color: var(--kent-gold);
+}
+body.model-page #changelist.kent-cards-mode .field-title a {
+  color: inherit;
+}
+body.model-page #changelist.kent-cards-mode :is(.field-slug, .field-updated_at) {
+  order: 2;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  font-size: 0.9375rem;
+  color: var(--kent-ink);
+  border-top: 1px solid var(--kent-line);
+}
+body.model-page #changelist.kent-cards-mode .field-slug {
+  margin-top: 16px;
+}
+body.model-page #changelist.kent-cards-mode td.kent-labelled::before {
+  color: var(--kent-muted);
+  font-size: 0.9375rem;
+}
+body.model-page #changelist.kent-cards-mode .field-edit_button {
+  order: 3;
+  margin-top: 16px;
+  justify-content: stretch;
+}
+body.model-page #changelist.kent-cards-mode .field-edit_button .kent-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--kent-line);
+  border-radius: 9px;
+  color: var(--kent-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  background: var(--kent-field, var(--kent-panel));
+}
+body.model-page #changelist.kent-cards-mode .field-edit_button .kent-edit-btn:hover {
+  border-color: var(--kent-gold);
+}
+body.model-page #changelist.kent-cards-mode .field-edit_button .material-symbols-outlined {
+  font-size: 1.125rem;
+}
+
+/* ───────── Trust stats: editable cards ───────── */
+body.model-truststat #changelist.kent-cards-mode #result_list tbody tr {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+}
+body.model-truststat #changelist.kent-cards-mode .action-checkbox {
+  position: absolute;
+  top: 20px;
+  inset-inline-end: 20px;
+  margin: 0;
+  z-index: 2;
+}
+body.model-truststat #changelist.kent-cards-mode [x-sort\:handle] {
+  position: absolute;
+  top: 18px;
+  inset-inline-end: 46px;
+  margin: 0;
+  padding: 0 !important;
+  width: auto !important;
+  border: 0 !important;
+  z-index: 2;
+  color: var(--kent-muted);
+}
+body.model-truststat #changelist.kent-cards-mode :is(.field-label, .field-value) {
+  order: 2;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+body.model-truststat #changelist.kent-cards-mode .field-label {
+  order: 1;
+  padding-inline-end: 76px;
+}
+body.model-truststat #changelist.kent-cards-mode :is(.field-label, .field-value)::before {
+  content: attr(data-label);
+  color: var(--kent-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+body.model-truststat #changelist.kent-cards-mode :is(.field-label, .field-value) input {
+  width: 100%;
+}
+/* "Temporary value" pill, shown for [STAT_*] placeholders */
+body.model-truststat #changelist.kent-cards-mode .field-placeholder_flag {
+  order: 3;
+  justify-content: flex-start;
+  min-height: 0;
+}
+body.model-truststat #changelist.kent-cards-mode .field-placeholder_flag:empty {
+  display: none;
+}
+.kent-temp-badge {
+  height: 24px;
+  font-size: 0.8125rem;
+}
+/* Small link to the full change form (keeps the English label reachable). */
+body.model-truststat #changelist.kent-cards-mode .field-edit_button {
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 18px;
+  margin: 0;
+  min-height: 0;
+  z-index: 2;
+}
+.kent-card-edit-ico {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--kent-muted);
+  border: 1px solid var(--kent-line);
+}
+.kent-card-edit-ico:hover {
+  color: var(--kent-ink);
+  border-color: var(--kent-gold);
+}
+.kent-card-edit-ico .material-symbols-outlined {
+  font-size: 1.125rem;
+}
+
+/* ───────── Home sections: custom-title input & drag ───────── */
+body.model-homesection #result_list .field-title input[type="text"] {
+  width: 100%;
+  min-width: 180px;
+}
+
+/* ───────── Catalogue settings: visibility & pages cards ───────── */
+.kent-cat-visibility {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.kent-cat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--kent-line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--kent-bg, var(--admin-background)) 45%, var(--kent-panel));
+  max-width: 560px;
+}
+.kent-cat-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--kent-ink);
+}
+.kent-cat-card-head .material-symbols-outlined {
+  color: var(--kent-gold);
+  font-weight: 300;
+}
+.kent-cat-card-head b {
+  margin-inline-start: auto;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--kent-muted);
+}
+.kent-cat-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

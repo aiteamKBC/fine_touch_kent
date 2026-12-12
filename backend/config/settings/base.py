@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     "apps.catalog",
     "apps.leads",
     "apps.orders",
+    "apps.reviews",
     "apps.notifications",
     "apps.assistant",
     "apps.tryon",
@@ -303,7 +304,8 @@ UNFOLD_NAVIGATION = [
         ],
     },
     {
-        "title": _("Catalog"),
+        "title": _("Products"),
+        "separator": True,
         "items": [
             _nav(_("Sets"), "admin:catalog_deskset_changelist", "layers", "catalog.view_deskset"),
             _nav(
@@ -325,6 +327,8 @@ UNFOLD_NAVIGATION = [
         ],
     },
     {
+        "title": _("Orders & requests"),
+        "separator": True,
         "items": [
             {
                 **_nav(
@@ -345,6 +349,21 @@ UNFOLD_NAVIGATION = [
                 ),
                 "badge": "apps.orders.admin.new_orders_badge",
             },
+            {
+                **_nav(
+                    _("Customer reviews"),
+                    "admin:reviews_review_changelist",
+                    "star",
+                    "reviews.view_review",
+                ),
+                "badge": "apps.reviews.admin.reviews_need_reply_badge",
+            },
+        ],
+    },
+    {
+        "title": _("Site & content"),
+        "separator": True,
+        "items": [
             _nav(
                 _("Home page"),
                 "admin:core_homesection_changelist",
@@ -366,6 +385,12 @@ UNFOLD_NAVIGATION = [
                 "core.view_page",
                 also=("admin:core_mediaslot_changelist", "admin:core_truststat_changelist"),
             ),
+        ],
+    },
+    {
+        "title": _("Administration"),
+        "separator": True,
+        "items": [
             _nav(
                 _("Settings"),
                 "admin:core_sitesettings_changelist",
@@ -390,7 +415,7 @@ UNFOLD_NAVIGATION = [
     },
     {
         "title": _("System"),
-        "collapsible": True,
+        "separator": True,
         "items": [
             _nav(
                 _("Failed tasks"),

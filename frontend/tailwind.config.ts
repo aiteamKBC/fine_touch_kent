@@ -20,7 +20,7 @@ export default {
         bg: v('bg'),
         surface: v('surface'),
         'surface-2': v('surface-2'),
-        tile: v('tile'),
+        tile: v('kent-product-media-bg'),
         fg: v('fg'),
         'fg-muted': v('fg-muted'),
         line: v('line'),

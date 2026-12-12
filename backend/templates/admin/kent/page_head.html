@@ -1,0 +1,12 @@
+{% comment %}
+Kent page header for model pages (approved admin redesigns).
+Rendered by list_before_template (changelists) and change_form_before_template
+(change forms). Picks the model admin from whichever context exists, then defers
+to _page_head_inner.html. Carried in a <template>; kent-pages.js moves it above
+the tab bar so it sits between the breadcrumb and the tabs as in the designs.
+{% endcomment %}
+{% if cl %}
+  {% include "admin/kent/_page_head_inner.html" with ma=cl.model_admin is_list=True %}
+{% elif adminform %}
+  {% include "admin/kent/_page_head_inner.html" with ma=adminform.model_admin is_list=False %}
+{% endif %}

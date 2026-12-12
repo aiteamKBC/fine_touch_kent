@@ -119,7 +119,7 @@
     display: block;
     overflow: hidden;
     border-radius: 4px;
-    background: var(--tile);
+    background: var(--kent-product-media-bg);
   }
   .tile-img {
     position: absolute;
@@ -129,6 +129,17 @@
     object-fit: contain;
     mix-blend-mode: multiply;
     filter: brightness(1.04);
+  }
+  .tile:not(:has(img))::after,
+  .set-media:not(:has(img))::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--kent-product-media-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke='%23b8a48e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='10' width='36' height='28' rx='3'/%3E%3Ccircle cx='17' cy='21' r='4'/%3E%3Cpath d='M42 32l-9-9-18 15'/%3E%3C/svg%3E") center / 48px no-repeat;
+    opacity: 0.5;
   }
 
   .btn {

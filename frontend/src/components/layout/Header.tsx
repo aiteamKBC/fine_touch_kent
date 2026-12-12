@@ -10,6 +10,7 @@ import { LangSwitch } from './LangSwitch'
 import { ThemeToggle } from './ThemeToggle'
 import { Wordmark } from './Wordmark'
 import { useHomeContent } from '@/lib/homeContent'
+import { useProduct } from '@/lib/queries'
 import { ReadingToggle } from './ReadingToggle'
 import { ViewSwitch } from './ViewSwitch'
 
@@ -32,7 +33,7 @@ export function Header({ home = false }: { home?: boolean }) {
     { id: 'home', label: t('nav.home'), to: lp(lang) },
     {
       id: 'sets',
-      label: tr('الأطقم والمجموعات', 'Sets & collections'),
+      label: t('nav.sets'),
       to: lp(lang, '/sets'),
       section: ['/sets', '/collections'],
     },
@@ -49,12 +50,7 @@ export function Header({ home = false }: { home?: boolean }) {
       to: lp(lang) + '#home-catalogue',
       section: [],
     },
-    {
-      id: 'services',
-      label: t('nav.services'),
-      to: lp(lang, '/corporate'),
-      section: ['/corporate', '/personalization'],
-    },
+    // Services stay in the services band, corporate banner and footer (spec §7), not the top nav.
     { id: 'about', label: t('nav.about'), to: lp(lang, '/about'), section: ['/about'] },
     { id: 'contact', label: t('nav.contact'), to: lp(lang, '/contact'), section: ['/contact'] },
   ]
@@ -113,10 +109,22 @@ export function Header({ home = false }: { home?: boolean }) {
         }))
     : defaultItems
   const current = pathname.replace(/^\/(ar|en)(?=\/|$)/, '') || '/'
-  const inSection = (item: NavItem) =>
-    item.section
+  // A full-set detail page lives at /products/{slug}, the same path space as a single piece.
+  // We read the current product (shared react-query cache, no extra request) so the bar can tell
+  // a set apart: on a set it lights "الأطقم", never "القطع".
+  const detailSlug = current.match(/^\/products\/([^/]+)$/)?.[1]
+  const { data: detailProduct } = useProduct(detailSlug)
+  const onSetDetail = Boolean(detailSlug) && detailProduct?.is_full_set === true
+  const inSection = (item: NavItem) => {
+    if (onSetDetail && item.section) {
+      // The set belongs to the Sets section, not Pieces, though both share /products.
+      if (item.section.includes('/sets')) return true
+      if (item.section.includes('/products')) return false
+    }
+    return item.section
       ? item.section.some((path) => current === path || current.startsWith(path + '/'))
       : current === '/'
+  }
   function navigation() {
     return items.map((item) => {
       const active = inSection(item)

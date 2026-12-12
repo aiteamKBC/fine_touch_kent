@@ -1,41 +1,37 @@
 {% load i18n kent_admin %}
 {% get_current_language as admin_language %}
 {% kent_header as kh %}
-<div class="kent-sidebar-tools">
+<div class="kent-sidebar-tools" x-data="{ notifyOpen: false }">
                             <button type="button" class="kent-header-search" aria-label="{% translate 'Search the admin' %}" x-on:click="$dispatch('opencommand')">
                                 <span class="material-symbols-outlined" aria-hidden="true">search</span>
                                 <span class="kent-header-search-text">{% translate "Search the admin" %}</span>
                             </button>
-                            <form action="{% url 'set_language' %}" method="post" class="kent-language-switch" aria-label="Language / اللغة">
-                                {% csrf_token %}
-                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                                <button type="submit" name="language" value="ar" lang="ar" aria-pressed="{% if admin_language == 'ar' %}true{% else %}false{% endif %}">ع</button>
-                                <button type="submit" name="language" value="en" lang="en" aria-pressed="{% if admin_language == 'en' %}true{% else %}false{% endif %}">EN</button>
-                            </form>
-                            <button type="button" class="kent-header-icon" title="{% translate 'Light / dark' %}"
-                                    x-on:click="adminTheme = (adminTheme === 'dark' || (adminTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'light' : 'dark'">
-                                <span class="material-symbols-outlined" aria-hidden="true" x-text="adminTheme === 'dark' ? 'light_mode' : 'dark_mode'">dark_mode</span>
-                                <span class="sr-only">{% translate "Light / dark" %}</span>
-                            </button>
-                            <details class="kent-notify">
-                                <summary class="kent-header-icon" title="{% translate 'Notifications' %}">
+                            <div class="kent-tools-row">
+                                <form action="{% url 'set_language' %}" method="post" class="kent-language-switch" aria-label="Language / اللغة">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    <button type="submit" name="language" value="ar" lang="ar" aria-pressed="{% if admin_language == 'ar' %}true{% else %}false{% endif %}">ع</button>
+                                    <button type="submit" name="language" value="en" lang="en" aria-pressed="{% if admin_language == 'en' %}true{% else %}false{% endif %}">EN</button>
+                                </form>
+                                <button type="button" class="kent-header-icon kent-notify-toggle" title="{% translate 'Notifications' %}"
+                                        x-on:click="notifyOpen = !notifyOpen" :aria-expanded="notifyOpen ? 'true' : 'false'" aria-controls="kent-notify-panel">
                                     <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
                                     {% if kh.new_leads %}<span class="kent-notify-count" aria-hidden="true">{{ kh.new_leads }}</span>{% endif %}
                                     <span class="sr-only">{% translate "Notifications" %}: {{ kh.new_leads }}</span>
-                                </summary>
-                                <div class="kent-notify-panel">
-                                    <p class="kent-notify-title">{% translate "Notifications" %}</p>
-                                    <ul>
-                                        {% for item in kh.notifications %}
-                                            <li><a href="{{ item.url }}" class="{% if not item.count %}is-zero{% endif %}"><span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span><span>{{ item.label }}</span><b>{{ item.count }}</b></a></li>
-                                        {% empty %}
-                                            <li class="kent-notify-empty">{% translate "Nothing new." %}</li>
-                                        {% endfor %}
-                                    </ul>
-                                </div>
-                            </details>
+                                </button>
+                            </div>
                             <a class="kent-header-preview" href="{{ kh.site_url }}/{{ admin_language }}" title="{% translate 'Open the customer site' %}">
                                 <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
                                 <span class="kent-header-preview-text">{% if admin_language == 'ar' %}عرض المتجر{% else %}View store{% endif %}</span>
                             </a>
+                            <div class="kent-notify-panel" id="kent-notify-panel" x-show="notifyOpen" x-cloak x-transition>
+                                <p class="kent-notify-title">{% translate "Notifications" %}</p>
+                                <ul>
+                                    {% for item in kh.notifications %}
+                                        <li><a href="{{ item.url }}" class="{% if not item.count %}is-zero{% endif %}"><span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span><span>{{ item.label }}</span><b>{{ item.count }}</b></a></li>
+                                    {% empty %}
+                                        <li class="kent-notify-empty">{% translate "Nothing new." %}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
                         </div>

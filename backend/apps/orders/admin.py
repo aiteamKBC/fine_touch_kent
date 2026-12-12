@@ -101,6 +101,10 @@ class PaymentAttemptInline(TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(ModelAdmin):
+    list_before_template = "admin/kent/page_head.html"
+    kent_head_title = _("Purchase orders")
+    kent_head_subtitle = _("Review order details, payment and fulfillment.")
+    kent_head_count_label = _("orders")
     inlines = [OrderItemInline, PaymentAttemptInline]
 
     def get_inlines(self, request, obj=None):

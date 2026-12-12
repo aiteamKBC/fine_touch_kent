@@ -1,16 +1,16 @@
 /* Final home references. Route-scoped tokens keep every other screen intact. */
 :root.kent-home-route {
-  --home-gutter: clamp(20px, 4vw, 112px);
+  --home-gutter: clamp(16px, 2.8vw, 48px);
   --home-header-height: 80px;
-  --bg: #f7f3ec;
+  --bg: #f5efe5;
   --surface: #fffcf7;
-  --surface-2: #eee6da;
-  --fg: #2b241f;
-  --fg-muted: #6d6055;
-  --line: #d9cbbb;
+  --surface-2: #e9e0d3;
+  --fg: #30251e;
+  --fg-muted: #6d5d4f;
+  --line: #d8ccba;
   --line-strong: #8c7c6d;
-  --btn-primary-bg: #4a3528;
-  --btn-primary-fg: #f4eee4;
+  --btn-primary-bg: #4b3527;
+  --btn-primary-fg: #fffcf7;
   --olive: #4f5842;
   --olive-bg: #e8ebdd;
   --gold: #b59a6a;
@@ -26,28 +26,28 @@
   --font-body: var(--font-kent-body);
   --font-display: var(--font-kent-display);
   --font-site: var(--font-kent-body);
-  --footer-bg: #1c1916;
+  --footer-bg: #241e19;
   --footer-fg: #f4eee4;
   --footer-muted: #c2b6a7;
-  --kh-new-bg: #4a3528;
+  --kh-new-bg: #4b3527;
   --kh-new-muted: #e0d3c2;
-  --kh-new-accent: #d8c3a5;
-  --kh-band-bg: #eee6da;
-  --kh-band-icon: #4a3528;
-  --kh-qa-bg: #eee6da;
-  --kh-qa-surface: #f7f3ec;
+  --kh-new-accent: #d5be98;
+  --kh-band-bg: #e9e0d3;
+  --kh-band-icon: #4b3527;
+  --kh-qa-bg: #e9e0d3;
+  --kh-qa-surface: #f5efe5;
   --kh-qa-input: #fffcf7;
 }
 :root.kent-home-route[data-theme='dark'] {
-  --bg: #1c1916;
-  --surface: #28231e;
-  --surface-2: #342c25;
-  --fg: #f4eee4;
-  --fg-muted: #c2b6a7;
-  --line: #51463b;
+  --bg: #241d18;
+  --surface: #2d251f;
+  --surface-2: #352c24;
+  --fg: #f3ebdd;
+  --fg-muted: #c5b7a5;
+  --line: #514337;
   --line-strong: #8d7d6b;
-  --btn-primary-bg: #d8c3a5;
-  --btn-primary-fg: #2b241f;
+  --btn-primary-bg: #d5be98;
+  --btn-primary-fg: #2d241d;
   --olive: #a5ae8b;
   --olive-bg: #30382a;
   --gold: #c4a878;
@@ -56,13 +56,13 @@
   --kh-primary-hover: #e4d1b4;
   --success: #a5ae8b;
   --danger: #eab4a8;
-  --kh-new-bg: #342920;
-  --kh-new-muted: #c2b6a7;
-  --kh-new-accent: #c4a878;
-  --kh-band-bg: #28231e;
-  --kh-band-icon: #c4a878;
+  --kh-new-bg: #30231c;
+  --kh-new-muted: #c5b7a5;
+  --kh-new-accent: #d5be98;
+  --kh-band-bg: #2d251f;
+  --kh-band-icon: #d5be98;
   --kh-qa-bg: #241e19;
-  --kh-qa-surface: #28231e;
+  --kh-qa-surface: #2d251f;
   --kh-qa-input: #211c18;
 }
 .kent-home-route body {
@@ -99,7 +99,7 @@
   box-shadow: 0 6px 18px rgb(0 0 0 / 22%);
 }
 html.kent-home-route:root .kh-hero {
-  min-height: clamp(560px, 78svh, 960px);
+  min-height: 0;
 }
 .kent-home-route .site-mobile-menu {
   height: calc(100dvh - var(--home-header-height) - var(--preview-bar-h));
@@ -112,13 +112,15 @@ html.kent-home-route:root .kh-hero {
   padding-inline: var(--home-gutter);
   gap: 20px;
 }
+/* Match the inner-page navbar so the bar doesn't change between pages: the links group together
+   (not spread edge-to-edge) and use the same size as every other page. */
 .kent-home-route .site-desktop-nav > ul {
-  justify-content: space-evenly;
-  gap: clamp(16px, 1.5vw, 40px);
+  justify-content: center;
+  gap: clamp(18px, 2vw, 40px);
 }
 .kent-home-route .site-header .site-nav-link {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: clamp(1.0625rem, 1.15vw, 1.3125rem);
+  font-weight: 400;
 }
 .kent-home-route .site-quote-btn {
   background: var(--btn-primary-bg);
@@ -171,7 +173,9 @@ html.kent-home-route:root .kh-hero {
   max-width: 100%;
 }
 .kh-wrap {
-  width: min(1320px, calc(100% - 64px));
+  /* All home sections share the sets section's width (was 1320; the sets grid used 1480),
+     so every section lines up to the same gutters on the wood. */
+  width: min(1480px, calc(100% - 64px));
   margin-inline: auto;
 }
 .kh-section {
@@ -187,6 +191,36 @@ html.kent-home-route:root .kh-hero {
 }
 .kh-heading p {
   margin: 4px 0 0;
+}
+/* Centred section heads (spec §9 + reference mockup): title flanked by short rules,
+   subtitle under it, and the "view all" action becomes a centred button below the grid. */
+.kent-home .kh-heading-center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+  margin-bottom: 32px;
+}
+.kent-home .kh-heading-center h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+}
+.kh-heading-center h2::before,
+.kh-heading-center h2::after {
+  content: '';
+  flex: none;
+  width: clamp(28px, 6vw, 72px);
+  height: 1px;
+  background: var(--line-strong);
+}
+.kh-heading-center p {
+  max-width: 640px;
+}
+.kh-section-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
 }
 .kh-text-link {
   display: inline-flex;
@@ -223,11 +257,11 @@ html.kent-home-route:root .kh-hero {
   transition: background-color 160ms ease;
 }
 .kh-champagne {
-  background: #d8c3a5;
-  color: #2b241f;
+  background: #d5be98;
+  color: #2d241d;
 }
 .kh-champagne:hover {
-  background: #e4d1b4;
+  background: #e3d0ad;
 }
 .kh-outline {
   border-color: var(--line-strong);
@@ -244,8 +278,10 @@ html.kent-home-route:root .kh-hero {
 }
 .kh-hero {
   position: relative;
-  aspect-ratio: auto;
-  min-height: clamp(560px, 78svh, 960px);
+  /* Match the 16:9 film so it fills the hero edge to edge, no crop and no bars. */
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  max-height: 100svh;
   background: #28231e;
   color: #f4eee4;
   overflow: hidden;
@@ -321,24 +357,43 @@ html.kent-home-route:root .kh-hero {
     transition: none;
   }
 }
+/* The looping film covers the poster image once it starts, and fades in gently. */
+.kh-hero > .kh-hero-video {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  /* The film fills the whole hero, edge to edge, with no dark margin. */
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  animation: kh-hero-video-in 0.9s ease 0.15s forwards;
+}
+@keyframes kh-hero-video-in {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Respect reduced-motion: show the still poster, not an autoplaying film. */
+  .kh-hero > .kh-hero-video {
+    display: none;
+  }
+}
 .kh-hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    270deg,
-    rgba(28, 25, 22, 0.9),
-    rgba(28, 25, 22, 0.08) 60%,
-    transparent
-  );
+  /* Top layer: the directional gradient that keeps the headline side readable.
+     Bottom layer: a light, even veil across the whole section. */
+  background:
+    linear-gradient(270deg, rgba(28, 25, 22, 0.9), rgba(28, 25, 22, 0.08) 60%, transparent),
+    rgba(28, 25, 22, 0.3);
 }
 [dir='ltr'] .kh-hero::after {
-  background: linear-gradient(
-    90deg,
-    rgba(28, 25, 22, 0.9),
-    rgba(28, 25, 22, 0.08) 60%,
-    transparent
-  );
+  background:
+    linear-gradient(90deg, rgba(28, 25, 22, 0.9), rgba(28, 25, 22, 0.08) 60%, transparent),
+    rgba(28, 25, 22, 0.3);
 }
 .kh-hero-inner {
   position: relative;
@@ -448,6 +503,22 @@ html.kent-home-route:root .kh-hero {
   font-weight: 600;
   letter-spacing: normal;
 }
+/* The newest set's photo is a white-background studio shot: show the WHOLE set,
+   never cropped, on a clean light panel (so a dark/black set stays fully visible
+   against the brown card). Matches the sets-grid card treatment. */
+.kh-new-media {
+  display: block;
+  background: var(--kent-product-media-bg);
+  isolation: isolate;
+  overflow: hidden;
+}
+.kh-new-media > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  mix-blend-mode: multiply;
+}
 .kh-corporate {
   background: #eee6da;
   color: #2b241f;
@@ -470,11 +541,15 @@ html.kent-home-route:root .kh-hero {
   font-style: normal;
   font-weight: 400;
 }
+/* The sets section runs a little wider than the rest, so each set card is roomier
+   and the whole set (with its separate piece) reads clearly. */
+#home-sets.kh-wrap {
+  width: min(1480px, calc(100% - 64px));
+}
 .kh-set {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
   background: var(--surface);
@@ -483,16 +558,22 @@ html.kent-home-route:root .kh-hero {
 .kh-set-media {
   position: relative;
   display: block;
-  aspect-ratio: 2.3;
+  /* Matches the set-cover art (2.1:1), so the whole set shows without cropping. */
+  aspect-ratio: 2.1;
   overflow: hidden;
-  background: var(--surface-2);
+  background: var(--kent-product-media-bg);
+  isolation: isolate;
   cursor: pointer;
 }
 .kh-set-media > img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 72%;
+  /* contain, never crop: the frame holds the whole set (incl. the separate piece). */
+  object-fit: contain;
+  object-position: center;
+  /* The set cover is shot on white; multiply melts that white into the #E5D8CA
+     backdrop (white × #E5D8CA = #E5D8CA exactly), so every set sits on one tone. */
+  mix-blend-mode: multiply;
   transition: transform 400ms ease;
 }
 .kh-set-media:hover > img {
@@ -655,11 +736,15 @@ html.kent-home-route:root .kh-hero {
   padding-inline: 20px;
 }
 .kh-signature {
-  --kh-focus: #d8c3a5;
-  background: #3c3b2f;
-  color: #f4eee4;
+  --kh-focus: #d5be98;
+  background: #403d30;
+  color: #f3ebdd;
   padding-block: 32px;
   scroll-margin-top: 140px;
+  /* Not full-bleed: a centred band the width of a section, so the wood shows on both sides. */
+  width: min(1480px, calc(100% - 64px));
+  margin-inline: auto;
+  border-radius: 12px;
 }
 .kh-signature-inner {
   display: grid;
@@ -723,10 +808,9 @@ html.kent-home-route:root .kh-hero {
 .kh-categories a {
   display: block;
   isolation: isolate;
-  background: #eee6da;
+  background: var(--kent-product-media-bg);
   color: #2b241f;
   text-align: center;
-  border: 1px solid #d9cbbb;
   border-radius: 8px;
   overflow: hidden;
 }
@@ -759,7 +843,7 @@ html.kent-home-route:root .kh-hero {
 .kh-piece-media {
   display: block;
   /* Warm studio backdrop; isolation keeps the blend inside this frame. */
-  background: #eee6da;
+  background: var(--kent-product-media-bg);
   border-radius: 6px;
   overflow: hidden;
   isolation: isolate;
@@ -788,6 +872,21 @@ html.kent-home-route:root .kh-hero {
     url('/images/ref/craft-wood.webp') center/cover;
   color: #f4eee4;
   padding-block: 32px;
+  /* Not full-bleed: a centred band the width of a section, so the wood shows on both sides. */
+  width: min(1480px, calc(100% - 64px));
+  margin-inline: auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Both colour bands are centred cards on the wood now: their inner wrap fills the card and uses
+   padding instead of its own max-width, so content keeps a comfortable inset (no double margin). */
+.kh-signature > .kh-signature-inner,
+.kh-materials > .kh-wrap {
+  width: auto;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: clamp(24px, 3vw, 44px);
 }
 .kh-materials > .kh-wrap > p {
   color: #c2b6a7;
@@ -957,15 +1056,20 @@ html.kent-home-route:root .kh-hero {
     display: flex;
     flex-direction: column;
   }
-  .kh-hero > img {
+  .kh-hero > img,
+  .kh-hero > .kh-hero-video {
     position: absolute;
     height: 100%;
+    /* On phones the hero is tall; cover keeps the film full-bleed with no bars. */
     object-fit: cover;
+    object-position: center center;
   }
   .kh-hero::after,
   [dir='ltr'] .kh-hero::after {
     display: block;
-    background: linear-gradient(180deg, rgb(28 25 22 / 20%), rgb(28 25 22 / 90%));
+    background:
+      linear-gradient(180deg, rgb(28 25 22 / 20%), rgb(28 25 22 / 90%)),
+      rgba(28, 25, 22, 0.3);
   }
   .kh-hero-inner {
     align-items: flex-end;
@@ -1125,9 +1229,13 @@ html.kent-home-route:root .kh-hero {
   .kh-section {
     margin-block: 28px;
   }
-  .kh-hero {
-    aspect-ratio: 5.1;
-    min-height: 280px;
+  /* Match the hero to the 16:9 film so it fills edge to edge with no crop and no
+     bars; the pieces stay fully in frame while the film plays. */
+  .kh-hero,
+  html.kent-home-route:root .kh-hero {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    max-height: 100svh;
   }
   .kh-hero h1 {
     font-size: 3.5rem;
@@ -1318,6 +1426,28 @@ html.kent-home-route:root .kh-hero {
   gap: clamp(32px, 5vw, 72px);
   padding-block: clamp(24px, 4vw, 48px);
 }
+/* Vertical divider between the help intro and the FAQ list: a hairline that fades out at the
+   top and bottom (reference image 2026-12-09). align-self:stretch makes the intro column span
+   the full row height, so the line matches the taller FAQ list, not just the intro text. */
+.kh-help-intro {
+  position: relative;
+  align-self: stretch;
+  padding-inline-start: clamp(28px, 4vw, 56px);
+}
+.kh-help-intro::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--line-strong) 14%,
+    var(--line-strong) 86%,
+    transparent 100%
+  );
+}
 .kh-help-eyebrow {
   display: flex;
   align-items: center;
@@ -1425,6 +1555,13 @@ html.kent-home-route:root .kh-hero {
   .kh-help {
     grid-template-columns: 1fr;
   }
+  /* Stacked layout: drop the vertical divider so it doesn't dangle beside the intro. */
+  .kh-help-intro {
+    padding-inline-start: 0;
+  }
+  .kh-help-intro::before {
+    display: none;
+  }
   .kh-help-lead {
     margin-bottom: 20px;
   }
@@ -1435,4 +1572,25 @@ html.kent-home-route:root .kh-hero {
   .kh-help .faq-v2 p {
     padding-inline: 18px;
   }
+}
+
+/* ── Admin-aligned card language (2026-12-08) ──────────────────────────────────
+   Mirrors the new admin console look (clean cream panels, 1px line, soft 14px
+   corners, gentle shadow) so the storefront home reads as the same product.
+   Scoped to the home route; content, order and functionality are untouched. */
+.kent-home .kh-set,
+.kent-home .kh-promo,
+.kent-home .kh-categories a,
+.kent-home .kh-piece {
+  border-radius: 14px;
+}
+.kent-home .kh-set {
+  box-shadow: 0 4px 16px rgb(43 33 27 / 6%);
+}
+.kent-home .kh-categories a,
+.kent-home .kh-piece {
+  box-shadow: 0 2px 10px rgb(43 33 27 / 5%);
+}
+:root.kent-home-route[data-theme='dark'] .kent-home :is(.kh-set, .kh-piece, .kh-categories a) {
+  box-shadow: 0 6px 20px rgb(0 0 0 / 28%);
 }

@@ -421,7 +421,11 @@ class ProductImage(TimeStampedModel):
         verbose_name=_("finish"),
         help_text=_("Empty = applies to all finishes."),
     )
-    image = models.ImageField(_("image"), upload_to=product_image_path, max_length=255)
+    image = models.ImageField(_("image"), upload_to=product_image_path, max_length=255, blank=True)
+    image_url = models.URLField(
+        _("image URL"), max_length=500, blank=True,
+        help_text=_("External image link — used only when no file is uploaded."),
+    )
     alt = models.CharField(_("alt text"), max_length=200, blank=True)
     order = models.PositiveIntegerField(_("order"), default=0, db_index=True)
     is_primary = models.BooleanField(_("primary"), default=False)
@@ -431,12 +435,22 @@ class ProductImage(TimeStampedModel):
         verbose_name = _("Product image")
         verbose_name_plural = _("Product images")
 
+    def clean(self):
+        super().clean()
+        if not self.image and not self.image_url:
+            raise ValidationError(_("Provide either an uploaded image or an external URL."))
+
+    def get_url(self):
+        if self.image:
+            return self.image.url
+        return self.image_url or None
+
     def __str__(self):
-        return f"{self.product} · {self.image.name.rsplit('/', 1)[-1]}"
+        name = self.image.name.rsplit("/", 1)[-1] if self.image else self.image_url or "—"
+        return f"{self.product} · {name}"
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
-        # Only one primary image per product.
         if self.is_primary:
             ProductImage.objects.filter(product_id=self.product_id, is_primary=True).exclude(
                 pk=self.pk

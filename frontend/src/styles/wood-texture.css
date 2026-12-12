@@ -1,0 +1,74 @@
+/*
+ * Wood-grain backdrop for the whole storefront (every page), bound to the theme toggle
+ * (html[data-theme]). Light-birch ↔ light · dark-walnut ↔ dark.
+ *
+ * <body class="bg-bg"> normally paints an OPAQUE --bg colour that would cover a z-index:-1
+ * pseudo-element, so we make the body transparent site-wide and let body::before show the wood.
+ * No page wrapper or #main sets its own background, so this reveals the wood on every route.
+ *
+ * Content panels/cards/fields/footer stay opaque, so text is never read on raw wood.
+ * The grain is lifted with a filter on the decorative layer only (it holds no text).
+ */
+
+/* Flash-safe base: if the wood image hasn't painted yet, the gap is the theme colour, not white. */
+html {
+  background-color: var(--bg);
+}
+
+:root,
+:root[data-theme='light'] {
+  --wood-image: url('../assets/textures/wood-light.jpg');
+  /* Light mode sits on the soft cream #E9E0D3 the client chose: a touch brighter than the raw
+     birch and more neutral (saturate<1), so it reads as a calm parchment while the grain still
+     shows as light/dark streaks (the wood character). Avg lands ~#eae0d3. */
+  --wood-filter: brightness(1.04) saturate(0.50);
+}
+:root[data-theme='dark'] {
+  --wood-image: url('../assets/textures/wood-dark.jpg');
+  /* Tone the walnut DOWN to the footer's deep #1c1916 so the page and the footer read as
+     one continuous wood surface (no lighter-page seam above the footer). brightness matches
+     the footer's lightness; saturate keeps just enough warmth that the grain still reads as
+     wood rather than flat charcoal. Avg lands ~#1f170d — the footer tone, one cut deeper. */
+  --wood-filter: brightness(0.69) saturate(0.68);
+}
+
+/* The backdrop SCROLLS WITH THE PAGE (position:absolute, spanning the full document height),
+   so the wood and the content move together as one surface instead of the content sliding over
+   a pinned pane. auto/100vh shows a whole plank height and tiles it side-by-side, so the real
+   grain reads like natural wood panelling instead of one blown-up smooth patch from cover-zoom. */
+body.bg-bg {
+  position: relative;
+  min-height: 100vh;
+}
+body.bg-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--wood-image);
+  background-position: center top;
+  background-size: auto 100vh;
+  background-repeat: repeat;
+  filter: var(--wood-filter, none);
+}
+
+/* Reveal the backdrop on every route: body's opaque bg-bg is what would cover it.
+   Everything readable still rides on its own opaque surface (cards, fields, footer). */
+body.bg-bg {
+  background-color: transparent;
+}
+html.kent-home-route .kent-home {
+  background: transparent;
+}
+
+/* The help / FAQ band ("نساعدكم على الاختيار") drops its lighter panel so it reads as the SAME
+   wood surface as the rest of the page; the FAQ boxes go transparent too and keep only their
+   hairline border for structure, so the wood shows through them (reference image 2026-12-09). */
+html.kent-home-route .kh-contact-band {
+  background: transparent;
+}
+html.kent-home-route .kh-help .faq-v2 li {
+  background: transparent;
+  box-shadow: none;
+}

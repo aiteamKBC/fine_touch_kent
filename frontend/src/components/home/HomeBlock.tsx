@@ -11,16 +11,19 @@ import { useHomeContent } from '@/lib/homeContent'
 
 export function HomeLayout({ children }: { children: ReactNode }) {
   const { block } = useHomeContent()
+  // Section order follows the approved home reference (2026-12-09): the featured sets lead
+  // right after the services band, the corporate/new promos follow, the signature invite, then
+  // shop-by-piece, the catalogue, and the brand story ("عن كنت") near the end before materials.
   const defaults = [
     'hero',
     'services',
-    'promos',
     'sets',
-    'story',
+    'promos',
     'signature',
     'categories',
     'pieces',
     'catalogue',
+    'story',
     'materials',
     'contact',
   ]
